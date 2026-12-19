@@ -276,19 +276,19 @@ body.b main{padding-top:1px}
 #transcript .voiceBars,#transcript .voiceMic{display:none}
 #transcript.listening .voiceBars{display:flex;align-items:center;gap:2.5px;flex-shrink:0;height:30px;overflow:hidden;justify-content:flex-start}
 #transcript.listening .voiceBars:first-child{transform:scaleX(-1)}
-#transcript .voiceBars i{display:block;flex:0 0 3px;height:4px;border-radius:6px;background:var(--wave);opacity:calc(1 - var(--n)*.074);transition:height 55ms linear}
-#transcript.talking:not(.measuring) .voiceBars i{height:calc(22px - var(--n)*1.6px);animation:voicePulse .42s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.17s)}
- @media(prefers-reduced-motion:reduce){#transcript.talking:not(.measuring) .voiceBars i{animation:none}#transcript.measuring .voiceBars i{transition:none;height:4px!important}}
+#transcript .voiceBars i{display:block;flex:0 0 3px;height:4px;border-radius:6px;background:var(--wave);opacity:calc(1 - var(--n)*.074);}
+#transcript.listening .voiceBars i{height:calc(22px - var(--n)*1.6px);animation:voicePulse .42s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.17s)}
+
 @keyframes voicePulse{0%,100%{transform:scaleY(.77)}25%{transform:scaleY(.48)}52%{transform:scaleY(1)}82%{transform:scaleY(.23)}}
 #transcript.listening.waiting .voiceMic{display:block;width:22px;height:22px;color:var(--wave)}
 #transcript.listening #heard::after{content:"";display:inline-block;width:2px;height:.92em;vertical-align:-.08em;background:var(--wave);margin-left:3px;animation:voiceCursor .75s infinite alternate}
 @keyframes voiceCursor{to{opacity:.22}}
 #transcript .tail{mask-image:linear-gradient(to right,transparent,#000 14px)}
 #quiz.speaking #heard.wrapped{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;overflow:auto;text-wrap:balance;scrollbar-width:thin}
-@media(prefers-reduced-motion:reduce){#transcript .voiceBars i,#transcript.listening #heard::after{animation:none}}
+@media(prefers-reduced-motion:reduce){#transcript.listening .voiceBars i,#transcript.listening #heard::after{animation:none}}
 </style></head><body class="b"><main><header id="appHeader"><div class="navPair" id="resultNav" hidden><button id="homeBtn" type="button" aria-label="หน้าหลัก" title="หน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></button><button type="button" id="resultPrev" aria-label="ย้อนกลับ" title="ย้อนกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h17"/></svg></button></div><span class="brand"><i>가</i> ฝึกคำศัพท์ภาษาเกาหลี</span></header><section id="home"><div class="hero"><h1>เลือกหมวดคำศัพท์</h1><div class="info">8 หมวด　·　123 ข้อ</div>
 <svg class="stack" viewBox="0 0 120 94"><g transform="rotate(-16 52 50)"><rect x="22" y="12" width="55" height="70" rx="10" fill="#a8c7ff"/><path d="M31 26h29M31 34h19" stroke="white" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(12 75 50)"><rect x="45" y="17" width="55" height="70" rx="10" fill="#315be4"/><text x="72" y="63" text-anchor="middle" fill="white" font-size="32" font-weight="bold">한</text></g><path fill="#ffae24" d="M103 0q1 12 13 13-12 1-13 13-1-12-13-13Q102 12 103 0M10 62q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9"/></svg>
-<svg class="rabbit" viewBox="0 0 130 115"><g stroke="#563732" stroke-width="2.7" fill="#fffefa"><path d="M34 45C4 -3 41 -13 51 33Q61 30 71 33C84 -17 116 0 88 44C128 87 88 96 66 96S-3 89 34 45Z"/><path d="M42 36l-7-16m46 16 7-16" stroke="#ffbbaa" stroke-width="6" stroke-linecap="round"/><path d="M55 68q4 6 7 0 4 6 7 0" fill="none"/><path d="M19 80Q42 78 62 88Q85 77 105 80L102 115H22Z" fill="#68b7ac"/><path d="M62 89v26"/><ellipse cx="20" cy="96" rx="9" ry="8"/><ellipse cx="104" cy="96" rx="9" ry="8"/></g><path stroke="#432d29" stroke-width="6" stroke-linecap="round" d="M44 58v3m36-3v3"/><path stroke="#ffaf99" stroke-width="7" stroke-linecap="round" d="M31 68h7m47 0h7"/><path fill="#ef8532" d="M112 22q1 12 13 13-12 1-13 13-1-12-13-13Q111 34 112 22M12 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></div><div class="mode-picker" role="group" aria-label="เลือกโหมดการฝึก"><button id="memoryMode" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg>โหมดท่องจำ</button><button id="speechMode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>โหมดฝึกพูด</button></div><div id="permissionNotice" class="notice" role="status" aria-live="polite" hidden></div><p id="homeHint">ดูภาพและคำแปลภาษาไทย แล้วลองนึกคำตอบเป็นภาษาเกาหลี</p><div id="menu" class="menu"></div><div id="homePermissionHelp" class="permission-help" hidden><button id="homeSettings" class="secondary full">⚙️ ตั้งค่าไมโครโฟน</button><div id="homePermissionPanel" class="permission-panel" hidden><strong>อนุญาตให้ใช้ไมโครโฟน</strong><p class="local-warning" hidden>ไฟล์ที่เปิดจากเครื่องอาจใช้ไมโครโฟนไม่ได้ ควรเปิดจากเว็บไซต์ HTTPS ด้วย Chrome หรือ Safari</p><div class="steps"><p><b>Android / Samsung Galaxy</b></p><ol><li>การตั้งค่าโทรศัพท์ → แอป → Chrome หรือ Samsung Internet → สิทธิ์ → ไมโครโฟน → อนุญาตขณะใช้แอป</li><li>ใน Chrome: ⋮ → การตั้งค่า → การตั้งค่าเว็บไซต์ → ไมโครโฟน → อนุญาตให้เว็บไซต์ขอใช้ไมโครโฟน</li></ol><p><b>iPhone</b>: การตั้งค่า → แอป → Safari → ไมโครโฟน → ถาม หรือ อนุญาต</p></div><a href="https://support.google.com/chrome/answer/2693767?hl=th" target="_blank" rel="noopener noreferrer">วิธีตั้งค่าไมโครโฟนใน Chrome</a><button id="homeRequest" class="primary full">🎙️ ขออนุญาตไมโครโฟนอีกครั้ง</button><button id="homeClose" class="ghost full">ปิดคำแนะนำ</button></div></div><footer id="version">v32</footer></section><section id="quiz" hidden><div id="practiceHeader" hidden><div class="navPair"><button id="practiceBack" type="button" aria-label="หน้าหลัก" title="หน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></button><button type="button" id="quizPrev" aria-label="ย้อนกลับ" title="ย้อนกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h17"/></svg></button></div><strong id="speechTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg> โหมดฝึกพูด</strong><strong id="memoryTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg> โหมดท่องจำ</strong><svg class="rabbit" viewBox="0 0 130 115"><g stroke="#563732" stroke-width="2.7" fill="#fffefa"><path d="M34 45C4 -3 41 -13 51 33Q61 30 71 33C84 -17 116 0 88 44C128 87 88 96 66 96S-3 89 34 45Z"/><path d="M42 36l-7-16m46 16 7-16" stroke="#ffbbaa" stroke-width="6" stroke-linecap="round"/><path d="M55 68q4 6 7 0 4 6 7 0" fill="none"/><path d="M19 80Q42 78 62 88Q85 77 105 80L102 115H22Z" fill="#68b7ac"/><path d="M62 89v26"/><ellipse cx="20" cy="96" rx="9" ry="8"/><ellipse cx="104" cy="96" rx="9" ry="8"/></g><path stroke="#432d29" stroke-width="6" stroke-linecap="round" d="M44 58v3m36-3v3"/><path stroke="#ffaf99" stroke-width="7" stroke-linecap="round" d="M31 68h7m47 0h7"/><path fill="#ef8532" d="M112 22q1 12 13 13-12 1-13 13-1-12-13-13Q111 34 112 22M12 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></div><div class="meta"><span id="deckName"></span><span id="position"></span></div><div class="sr"><span id="round"></span> <span id="missCount"></span></div><progress id="progress" aria-label="ความคืบหน้า"></progress><div class="panel"><img id="photo" class="photo" alt="ภาพประกอบคำศัพท์"><div id="thai" class="thai" lang="th"></div><div id="answer" hidden class="answer" lang="ko" aria-live="polite"></div><div id="transcript" hidden><strong id="heard" lang="ko" aria-live="polite"></strong></div></div><div id="controlGrid"><button id="reveal" class="primary full">ดูคำตอบ</button><div id="speechBox" class="speech-box" hidden><div id="tries" hidden role="img"><i></i><i></i><i></i></div><button id="mic" class="primary full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><span id="micText">เริ่มพูด</span></button><button id="stopMic" class="ghost full" hidden>หยุดฟัง</button><button id="skipSpeech" class="unknown full skip">ดูคำตอบแล้วฝึกพูด</button></div><div id="answerArea" hidden><div class="audioRow">
+<svg class="rabbit" viewBox="0 0 130 115"><g stroke="#563732" stroke-width="2.7" fill="#fffefa"><path d="M34 45C4 -3 41 -13 51 33Q61 30 71 33C84 -17 116 0 88 44C128 87 88 96 66 96S-3 89 34 45Z"/><path d="M42 36l-7-16m46 16 7-16" stroke="#ffbbaa" stroke-width="6" stroke-linecap="round"/><path d="M55 68q4 6 7 0 4 6 7 0" fill="none"/><path d="M19 80Q42 78 62 88Q85 77 105 80L102 115H22Z" fill="#68b7ac"/><path d="M62 89v26"/><ellipse cx="20" cy="96" rx="9" ry="8"/><ellipse cx="104" cy="96" rx="9" ry="8"/></g><path stroke="#432d29" stroke-width="6" stroke-linecap="round" d="M44 58v3m36-3v3"/><path stroke="#ffaf99" stroke-width="7" stroke-linecap="round" d="M31 68h7m47 0h7"/><path fill="#ef8532" d="M112 22q1 12 13 13-12 1-13 13-1-12-13-13Q111 34 112 22M12 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></div><div class="mode-picker" role="group" aria-label="เลือกโหมดการฝึก"><button id="memoryMode" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg>โหมดท่องจำ</button><button id="speechMode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>โหมดฝึกพูด</button></div><div id="permissionNotice" class="notice" role="status" aria-live="polite" hidden></div><p id="homeHint">ดูภาพและคำแปลภาษาไทย แล้วลองนึกคำตอบเป็นภาษาเกาหลี</p><div id="menu" class="menu"></div><div id="homePermissionHelp" class="permission-help" hidden><button id="homeSettings" class="secondary full">⚙️ ตั้งค่าไมโครโฟน</button><div id="homePermissionPanel" class="permission-panel" hidden><strong>อนุญาตให้ใช้ไมโครโฟน</strong><p class="local-warning" hidden>ไฟล์ที่เปิดจากเครื่องอาจใช้ไมโครโฟนไม่ได้ ควรเปิดจากเว็บไซต์ HTTPS ด้วย Chrome หรือ Safari</p><div class="steps"><p><b>Android / Samsung Galaxy</b></p><ol><li>การตั้งค่าโทรศัพท์ → แอป → Chrome หรือ Samsung Internet → สิทธิ์ → ไมโครโฟน → อนุญาตขณะใช้แอป</li><li>ใน Chrome: ⋮ → การตั้งค่า → การตั้งค่าเว็บไซต์ → ไมโครโฟน → อนุญาตให้เว็บไซต์ขอใช้ไมโครโฟน</li></ol><p><b>iPhone</b>: การตั้งค่า → แอป → Safari → ไมโครโฟน → ถาม หรือ อนุญาต</p></div><a href="https://support.google.com/chrome/answer/2693767?hl=th" target="_blank" rel="noopener noreferrer">วิธีตั้งค่าไมโครโฟนใน Chrome</a><button id="homeRequest" class="primary full">🎙️ ขออนุญาตไมโครโฟนอีกครั้ง</button><button id="homeClose" class="ghost full">ปิดคำแนะนำ</button></div></div><footer id="version">v34</footer></section><section id="quiz" hidden><div id="practiceHeader" hidden><div class="navPair"><button id="practiceBack" type="button" aria-label="หน้าหลัก" title="หน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></button><button type="button" id="quizPrev" aria-label="ย้อนกลับ" title="ย้อนกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h17"/></svg></button></div><strong id="speechTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg> โหมดฝึกพูด</strong><strong id="memoryTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg> โหมดท่องจำ</strong><svg class="rabbit" viewBox="0 0 130 115"><g stroke="#563732" stroke-width="2.7" fill="#fffefa"><path d="M34 45C4 -3 41 -13 51 33Q61 30 71 33C84 -17 116 0 88 44C128 87 88 96 66 96S-3 89 34 45Z"/><path d="M42 36l-7-16m46 16 7-16" stroke="#ffbbaa" stroke-width="6" stroke-linecap="round"/><path d="M55 68q4 6 7 0 4 6 7 0" fill="none"/><path d="M19 80Q42 78 62 88Q85 77 105 80L102 115H22Z" fill="#68b7ac"/><path d="M62 89v26"/><ellipse cx="20" cy="96" rx="9" ry="8"/><ellipse cx="104" cy="96" rx="9" ry="8"/></g><path stroke="#432d29" stroke-width="6" stroke-linecap="round" d="M44 58v3m36-3v3"/><path stroke="#ffaf99" stroke-width="7" stroke-linecap="round" d="M31 68h7m47 0h7"/><path fill="#ef8532" d="M112 22q1 12 13 13-12 1-13 13-1-12-13-13Q111 34 112 22M12 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></div><div class="meta"><span id="deckName"></span><span id="position"></span></div><div class="sr"><span id="round"></span> <span id="missCount"></span></div><progress id="progress" aria-label="ความคืบหน้า"></progress><div class="panel"><img id="photo" class="photo" alt="ภาพประกอบคำศัพท์"><div id="thai" class="thai" lang="th"></div><div id="answer" hidden class="answer" lang="ko" aria-live="polite"></div><div id="transcript" hidden><strong id="heard" lang="ko" aria-live="polite"></strong></div></div><div id="controlGrid"><button id="reveal" class="primary full">ดูคำตอบ</button><div id="speechBox" class="speech-box" hidden><div id="tries" hidden role="img"><i></i><i></i><i></i></div><button id="mic" class="primary full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><span id="micText">เริ่มพูด</span></button><button id="stopMic" class="ghost full" hidden>หยุดฟัง</button><button id="skipSpeech" class="unknown full skip">ดูคำตอบแล้วฝึกพูด</button></div><div id="answerArea" hidden><div class="audioRow">
 <button type="button" id="listen" class="secondary full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8.25 8.25 0 1 0-2 8M20 4v6h-6"/></svg> ฟังอีกครั้ง</button>
 <button type="button" id="autoVoice" aria-label="เล่นเสียงอัตโนมัติ" aria-pressed="true">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -447,7 +447,7 @@ voiceBox.prepend(wave);
 heardNode.insertAdjacentHTML('beforebegin','<svg class="voiceMic" aria-hidden="true" viewBox="-22 -22 44 44" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"><rect x="-7" y="-18" width="14" height="24" rx="7"/><path d="M-13 -2v1a13 13 0 0 0 26 0v-1M0 12v7m-6 0h12"/></svg>');
 voiceBox.append(wave.cloneNode(true));
 const stripes=voiceBox.querySelectorAll('.voiceBars');
-let pulseTimeout;
+
 function fitSpeech(){
  const h=heardNode,b=voiceBox;
  if(!b.clientWidth)return;
@@ -472,86 +472,12 @@ function transcript(text='',live=false){
  b.hidden=mode!=='speech';
  b.classList.toggle('listening',live);
  b.classList.toggle('waiting',live&&!text);
- if(!live){clearTimeout(pulseTimeout);b.classList.remove('talking')}
+
  heardNode.textContent=text||(live?'':'—');
  heardNode.classList.toggle('idle',heardNode.textContent==='—');
  fitSpeech();
 }
-let meter=null;
-function releaseMeter(){
- const m=meter; meter=null;
- if(m){
-  cancelAnimationFrame(m.frame);
-  m.stream?.getTracks().forEach(track=>track.stop());
-  m.ctx?.close().catch(()=>{});
- }
- clearTimeout(pulseTimeout);
- voiceBox.classList.remove('talking','measuring');
- for(const strip of stripes)for(const bar of strip.children)bar.style.removeProperty('height');
-}
-function prepareMeter(r){
- releaseMeter();
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC||!navigator.mediaDevices?.getUserMedia||micPermission!=='granted')return;
- const m=meter={owner:r};
- try{m.ctx=new AC();m.ctx.resume().catch(()=>{});}
- catch{releaseMeter()}
-}
-async function startMeter(r){
- const m=meter;
- if(!m||m.owner!==r)return;
- try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-  if(meter!==m||recognition!==r){stream.getTracks().forEach(t=>t.stop());return}
-  m.stream=stream;
-  m.source=m.ctx.createMediaStreamSource(stream);
-  const analyser=m.ctx.createAnalyser();
-  analyser.fftSize=1024;
-  m.source.connect(analyser);
-  const samples=new Float32Array(analyser.fftSize);
-  const history=new Float32Array(9);
-  const bars=Array.from(stripes,s=>Array.from(s.children));
-  let last=0,level=0,noise=.002,quiet=0;
-  function sample(now){
-   if(meter!==m)return;
-   if(m.ctx.state!=='running'||!stream.active){releaseMeter();return}
-   m.frame=requestAnimationFrame(sample);
-   if(now-last<32)return;
-   last=now;
-   analyser.getFloatTimeDomainData(samples);
-   let sum=0;
-   for(let x of samples)sum+=x*x;
-   const rms=Math.sqrt(sum/samples.length);
-   if(rms<noise*3)noise+=.04*(rms-noise);
-   const gate=Math.max(.005,noise*2.5);
-   const target=rms>gate?Math.min(1,Math.sqrt((rms-gate)*11)):0;
-   if(target){m.signal=true;quiet=0}
-   else quiet++;
-   if(!m.signal)return;
-   voiceBox.classList.add('measuring');
-   level+=(target-level)*(target>level?.75:.42);
-   if(quiet>=5){level=0;history.fill(0)}
-   history.copyWithin(1,0,8);history[0]=level;
-   for(let i=0;i<9;i++){
-    const amp=history[i]*(.74+.26*Math.sin(now*.022-i*1.55));
-    const h=(4+amp*(24-i*1.7)).toFixed(1)+'px';
-    for(const side of bars)side[i].style.height=h;
-   }
-  }
-  m.frame=requestAnimationFrame(sample);
- }catch{if(meter===m)releaseMeter()}
-}
-function speechMotion(r,active){
- if(recognition!==r||!voiceBox.classList.contains('listening'))return;
- clearTimeout(pulseTimeout);
- voiceBox.classList.toggle('talking',active);
-}
-function voicePulse(){
- if(meter?.signal||recognition?.inSpeech)return;
- clearTimeout(pulseTimeout);voiceBox.classList.add('talking');
- pulseTimeout=setTimeout(()=>voiceBox.classList.remove('talking'),450);
-}
-function settleSpeech(){releaseMeter();if(voiceBox.classList.contains('listening'))transcript(heardNode.textContent)}
+function settleSpeech(){if(voiceBox.classList.contains('listening'))transcript(heardNode.textContent)}
 if(window.ResizeObserver)new ResizeObserver(fitSpeech).observe(voiceBox);
 else window.addEventListener('resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
@@ -609,10 +535,18 @@ function requiredSpeechForms(c){
   if(parts.length!==2)return null;
   const [base,present]=parts;
   const first=[base],second=[present];
-  const season=base.match(/^(봄|여름|가을|겨울)은\s+(.+)$/);
-  if(season){first.push(season[2]);second.push(season[1]+'은 '+present);}
-  if(base==='사진을 찍다'){first.push('사진 찍다');second.push('사진 찍어요');}
-  if(base==='그림을 그리다'){first.push('그림 그리다');second.push('그림 그려요');}
+  const phrase=base.match(/^(.+?[이가은는을를])\s+(.+)$/);
+  if(phrase){
+   const [,noun,predicate]=phrase;
+   const shortPresent=present.startsWith(noun+' ')?present.slice(noun.length+1):present;
+   second.splice(0,second.length,shortPresent,noun+' '+shortPresent);
+   if(/^(봄|여름|가을|겨울)은$/.test(noun))first.push(predicate);
+   if(/[을를]$/.test(noun)){
+    const bare=noun.slice(0,-1);
+    first.push(bare+' '+predicate);
+    second.push(bare+' '+shortPresent);
+   }
+  }
   return [first,second].map(forms=>forms.map(normalizeKorean));
 }
 function isCorrectSpeech(text,c){
@@ -636,7 +570,7 @@ function wrongAnswer(){
 function clearRecognitionTimer(){if(recognitionTimer!==null){clearTimeout(recognitionTimer);recognitionTimer=null;}}
 function stopRecognition(){settleSpeech();let r=recognition;if(r){$('micText').textContent='เริ่มพูด';speechStatus('')}recognition=null;clearRecognitionTimer();if(r){try{r.abort()}catch(e){}}if($('mic')){$('mic').disabled=false;$('stopMic').hidden=true;$('skipSpeech').disabled=false;}}
 function retryUI(message,allowFallback=false,permissionIssue=false){stopRecognition();syncTries();speechStatus(message,'bad');if(permissionIssue)showSettings('quiz');}
-let meterFallback=false, carry=null;
+let carry=null;
 function speechTargets(card){
  const pair=requiredSpeechForms(card);
  if(!pair)return [...acceptedAnswers(card)];
@@ -681,30 +615,30 @@ function beginSpeech(){
  let r;
  try{r=new API();r.lang='ko-KR';r.continuous=false;r.interimResults=true;r.maxAlternatives=5}
  catch{retryUI('เริ่มรับเสียงไม่ได้ กรุณาลองใหม่');return}
- recognition=r;
+ recognition=r;transcript(prior,true);
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent='กำลังเชื่อมต่อ · ยกเลิก';
  speechStatus('กำลังเปิดไมโครโฟน…');
- if(!meterFallback)prepareMeter(r);
- let ready=false,closed=false,heardSpeech=false;
+
+ let ready=false,closed=false,audioEnded=false;
  const current=()=>recognition===r&&!closed&&queue[index]===card&&!$('quiz').hidden;
  function listening(){
-  if(!current()||ready)return;
+  if(!current()||ready||audioEnded)return;
   ready=true;transcript(prior,true);hideSettings('quiz');
   $('stopMic').textContent='หยุดฟัง';$('micText').textContent='กำลังฟัง…';speechStatus('');
-  if(!meterFallback)startMeter(r);
+
  }
  function missed(message){
   if(!current())return;
-  if(meter?.signal||heardSpeech||r.hadSignal)meterFallback=true;
+
   if(prior)carry={card,text:prior};
   stopRecognition();syncTries();transcript(prior);
   speechStatus(message||'ฟังไม่ชัด ลองพูดอีกครั้ง');
  }
  r.onaudiostart=listening;
  r.onstart=()=>{if(!('onaudiostart' in API.prototype))listening()};
- r.onspeechstart=()=>{if(!current())return;listening();heardSpeech=true;r.inSpeech=true;speechMotion(r,true)};
- r.onspeechend=()=>{if(current()){r.inSpeech=false;speechMotion(r,false)}};
- r.onaudioend=()=>{if(!current())return;r.hadSignal=meter?.signal;releaseMeter();$('stopMic').textContent='กำลังประมวลผล · ยกเลิก'};
+ r.onspeechstart=()=>{if(!current())return;listening();};
+
+ r.onaudioend=()=>{if(!current())return;audioEnded=true;settleSpeech();$('stopMic').textContent='กำลังประมวลผล · ยกเลิก'};
  r.onresult=e=>{
   if(!current())return;
   listening();
@@ -712,7 +646,7 @@ function beginSpeech(){
   const best=parts.map(item=>item[0]?.transcript||'').join(' ').trim();
   const complete=parts.every(item=>item.isFinal);
   const combined=(prior+' '+best).trim();
-  if(!complete){transcript(prior&&normalizeKorean(best).startsWith(normalizeKorean(prior))?best:combined,true);if(best){heardSpeech=true;voicePulse()}return}
+  if(!complete){transcript(prior&&normalizeKorean(best).startsWith(normalizeKorean(prior))?best:combined,!audioEnded);return}
   const {answer:matched,baseWord}=matchKorean(parts,card,prior);
   if(matched){closed=true;transcript(matched);finishListening(r,'✓ ');return}
   if(!normalizeKorean(best))return missed();
@@ -733,7 +667,7 @@ function beginSpeech(){
  r.onerror=e=>{
   if(!current())return;
   if(e.error==='no-speech')return missed('ไม่ได้ยินเสียง ลองพูดอีกครั้ง');
-  if(e.error==='audio-capture')meterFallback=true;
+
   if(['not-allowed','service-not-allowed'].includes(e.error))micPermission='unknown';
   const messages={'not-allowed':permissionMessage(),'service-not-allowed':'กรุณาเปิดเว็บไซต์ HTTPS ด้วย Chrome หรือ Safari โดยตรง','audio-capture':'เปิดไมโครโฟนไม่ได้ ลองอีกครั้ง','network':'เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต','language-not-supported':'อุปกรณ์นี้ไม่รองรับการรู้จำเสียงภาษาเกาหลี','aborted':'หยุดการฟังแล้ว กดเพื่อลองใหม่'};
   retryUI(messages[e.error]||'เกิดข้อผิดพลาด กรุณาลองใหม่',true,['not-allowed','service-not-allowed','audio-capture'].includes(e.error));
