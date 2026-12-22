@@ -20,16 +20,18 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
 .lang button{flex:1;text-align:center;min-height:34px;background:none;color:inherit;font:inherit;padding:2px;border-radius:20px;box-shadow:none}
 .list button{display:block;text-align:left;width:100%;background:white;color:inherit;box-shadow:none;padding:0 13px;min-height:43px;border-radius:11px;font-size:16px;font-weight:500}
 .list button:hover{background:#fff3ea}
-#quiz #answer.singleThai .pair{grid-template-columns:1fr;display:grid}
-#quiz #answer.singleThai .pair>span{width:100%;border:0}
+#quiz #answer .pair .toneMark{color:#dc1616;font-weight:900}
+#quiz #answer .pair>span>span[lang=en]{font-family:Arial,sans-serif;word-break:normal}
+#quiz #answer .pair>span>span[lang=en]:not(.numbered):not(.long){font-size:clamp(17px,5.3vw,26px)}
+#quiz #answer .pair>span>span[lang=en].long{font-size:clamp(14px,4.3vw,21px)}
+#quiz #answer .pair>span>span[lang=en].numbered.compact{font-size:clamp(13px,4vw,19px)}
+
 #quiz #thai:empty{min-height:1em}
 #quiz .panel #thai.thai{overflow-wrap:anywhere;max-height:none;height:auto}
 #home .deck strong{overflow-wrap:anywhere}
 #quiz #controlGrid button,#quiz .actions button{line-height:1.2;white-space:normal}
 @media(max-width:380px){.study{font-size:12px;gap:7px}.lang{font-size:13px}.brand{font-size:13px}#appHeader .picker{padding:0 9px;font-size:13px}.menu .deck strong{font-size:13px}}
 @media(max-height:820px){body.b{padding-top:10px}#appHeader,.study{margin-bottom:10px}}
-#quiz #answer.singleThai.twoForms::after{display:none}
-#quiz #answer.singleThai .pair>span{grid-column:1/-1}
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
  const split=str.indexOf(':'),size=Number(str.slice(0,split)),bytes=new Uint8Array(size);
@@ -52,6 +54,7 @@ const templates=["<main><header id=\"appHeader\"><div class=\"navPair\" id=\"res
 // Shared across both study languages, including remounts.
 const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 // iOS: keep each normal recognition turn alive through native end (WebKit 321436).
+const thaiRoman={"ไป": "pai", "เจอ": "joe", "ซื้อ": "seuu/", "ดู": "duu", "กิน": "kin", "อ่าน": "aan\\", "มี/อยู่": "mii·yuu\\", "ไม่มี/ไม่อยู่": "mai^ mii·mai^ yuu\\", "ฟัง": "fang", "ดื่ม": "deuum\\", "เรียน": "rian", "ชอบ": "chawp^", "นอน": "nawn", "เปิด": "poet\\", "ถ่ายรูป": "thaai\\ ruup^", "ให้": "hai^", "ออกกำลังกาย": "awk\\ kam lang kaai", "ว่ายน้ำ": "waai^ naam/", "เที่ยว": "thiao^", "ไม่ชอบ": "mai^ chawp^", "ขึ้น/ขี่": "kheun^·khii\\", "อาศัยอยู่/อยู่": "aa saiv yuu\\·yuu\\", "เล่น/เที่ยว": "len^·thiao^", "มา": "maa", "รู้": "ruu/", "ไม่รู้": "mai^ ruu/", "พักผ่อน": "phak/ phawn\\", "ทำ/สร้าง": "tham·saang^", "เขียน": "khianv", "รอ": "raw", "วาดรูป": "waat^ ruup^", "ทำงาน": "tham ngaan", "โทร": "thoo", "ทำอาหาร": "tham aa haanv", "เล่นฟุตบอล": "len^ fut/ bawn", "เดินเล่น": "doen len^", "เดินดู/เที่ยวชม": "doen duu·thiao^ chom", "ทำความสะอาด": "tham khwaam sa\\ aat\\", "คุย": "khui", "ดี": "dii", "เยอะ": "yoe/", "เล็ก": "lek/", "ใหญ่": "yai\\", "อร่อย": "a\\ roi\\", "สนุก": "sa\\ nuk\\", "สวย": "suaiv", "ยาก": "yaak^", "ร้อน": "rawn/", "หนาว": "naaov", "อบอุ่น": "op\\ un\\", "เย็นสบาย": "yen sa\\ baai", "ไม่อร่อย": "mai^ a\\ roi\\", "ราคาถูก": "raa khaa thuuk\\", "แพง": "phaeng", "ไม่สนุก": "mai^ sa\\ nuk\\", "ง่าย": "ngaai^", "ยุ่ง": "yung^", "เผ็ด": "phet\\", "สั้น": "san^", "ยาว": "yaao", "ใกล้": "klai^", "ไกล": "klai", "เบา": "bao", "หนัก": "nak\\", "หิว": "hiuv", "อิ่ม": "im\\", "สบาย": "sa\\ baai", "ไม่สบาย/ไม่สะดวก": "mai^ sa\\ baai·mai^ sa\\ duak\\", "สะอาด": "sa\\ aat\\", "สกปรก": "sok\\ ka\\ prok\\", "เงียบ": "ngiap^", "เสียงดัง": "siangv dang", "ดีใจ": "dii jai", "เศร้า": "sao^", "หวาน": "waanv", "เค็ม": "khem", "เจ็บ/ป่วย": "jep\\·puai\\", "เหนื่อย": "neuai\\", "อากาศแจ่มใส": "aa kaat\\ jaem\\ saiv", "อากาศครึ้ม": "aa kaat\\ khreum/", "ฝนตก": "fonv tok\\", "หิมะตก": "hi\\ ma/ tok\\", "ลมพัด": "lom phat/", "อากาศดี": "aa kaat\\ dii", "ฤดูใบไม้ผลิอากาศอบอุ่น": "reu/ duu bai mai/ phli\\ aa kaat\\ op\\ un\\", "ฤดูร้อนอากาศร้อน": "reu/ duu rawn/ aa kaat\\ rawn/", "ฤดูใบไม้ร่วงอากาศเย็นสบาย": "reu/ duu bai mai/ ruang^ aa kaat\\ yen sa\\ baai", "ฤดูหนาวอากาศหนาว": "reu/ duu naaov aa kaat\\ naaov", "ค่อนข้างเย็น": "khawn^ khaang^ yen", "ข้างบน": "khaang^ bon", "ข้างล่าง": "khaang^ laang^", "ข้างๆ/ข้างขวา": "khaang^ khaang^·khaang^ khwaav", "ข้างๆ/ข้างซ้าย": "khaang^ khaang^·khaang^ saai/", "ข้างหน้า": "khaang^ naa^", "ข้างหลัง": "khaang^ langv", "ข้างใน": "khaang^ nai", "ข้างนอก": "khaang^ nawk^"};
 const appleCues=['เริ่ม','시작','Start','スタート','开始','開始','Bắt đầu'];
 const appleHints=['ไม่ได้รับเสียง ลองปิด Safari แล้วเปิดใหม่','음성 응답이 없습니다. Safari를 완전히 종료한 뒤 다시 열어 보세요.','No speech received. Quit and reopen Safari.','音声が届きません。Safariを終了して開き直してください。','未收到语音。请完全退出并重新打开 Safari。','未收到語音。請完全結束並重新開啟 Safari。','Không nhận được giọng nói. Hãy thoát hẳn rồi mở lại Safari.'];
 const cueTasks=new WeakMap();
@@ -73,6 +76,49 @@ function primeAppleSpeech(r,lang,enabled,start){
  cueTasks.set(r,()=>clear(true));
  u.onend=u.onerror=()=>{if(clear(false))start()};
  try{synth.speak(u)}catch{if(clear(false))start()}
+}
+// Keep native media elements out of the iOS speech loop. Reuse the original MP3 bytes.
+let lessonContext;
+function unlockLessonAudio(){
+ if(!appleMobile)return;
+ try{
+  lessonContext??=new (window.AudioContext||window.webkitAudioContext)();
+  if(lessonContext.state!=='running')lessonContext.resume().catch(()=>{});
+ }catch{}
+}
+if(appleMobile)document.addEventListener('click',()=>{
+ if(!lessonContext||lessonContext.state==='suspended')unlockLessonAudio()
+},true);
+function lessonClip(){
+ if(!appleMobile||!lessonContext)return new Audio();
+ const ctx=lessonContext;
+ let source=null,seq=0,watch;
+ const clip={
+  pause(){
+   ++seq;clearTimeout(watch);
+   if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
+  },
+  removeAttribute(){this.src=''},load(){},
+  async play(){
+   this.pause();
+   const id=seq;
+   watch=setTimeout(()=>{if(id===seq)clip.onerror?.()},6500);
+   try{
+    if(ctx.state!=='running')await ctx.resume();
+    if(id!==seq)return;
+    const bytes=Uint8Array.from(atob(this.src.split(',')[1]),c=>c.charCodeAt(0));
+    const buffer=await ctx.decodeAudioData(bytes.buffer);
+    if(id!==seq)return;
+    source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);
+    source.onended=()=>{
+     if(id!==seq)return;
+     clearTimeout(watch);source.disconnect();source=null;clip.onended?.()
+    };
+    source.start();
+   }catch(err){if(id===seq){clearTimeout(watch);throw err}}
+  }
+ };
+ return clip
 }
 const micGate=(()=>{
  const ended=new WeakSet();
@@ -106,10 +152,10 @@ function relaxedCandidates(parts,prior){
  if(!parts.length||parts.some(r=>r.isFinal===false))return [];
  let list=prior?[prior,'']:[''];
  for(const part of parts){
-  const pieces=Array.from(part).slice(0,40).map(x=>x.transcript?.trim()).filter(Boolean);
+  const pieces=Array.from(part).slice(0,60).map(x=>x.transcript?.trim()).filter(Boolean);
   const next=new Set();
-  for(let rank=0;rank<list.length+pieces.length-1&&next.size<120;rank++){
-   for(let j=0;j<=rank&&next.size<120;j++){
+  for(let rank=0;rank<list.length+pieces.length-1&&next.size<180;rank++){
+   for(let j=0;j<=rank&&next.size<180;j++){
     const i=rank-j;
     if(i<list.length&&j<pieces.length)next.add((list[i]+' '+pieces[j]).trim());
    }
@@ -236,7 +282,7 @@ function syncTries(){
 function updateMissCount(){$('missCount').textContent=L.miss+' ('+miss.length+')';}
 
 function playEmbedded(key,notice){
- const c=koreanClip=new Audio();
+ const c=koreanClip=lessonClip();
  const fail=()=>{if(koreanClip!==c)return;stopAudio();notice.textContent=L.audio;notice.hidden=false};
  c.onended=()=>{if(koreanClip===c)stopAudio()};c.onerror=fail;
  c.src='data:audio/mpeg;base64,'+koreanVoices[key];
@@ -437,12 +483,13 @@ function speechTargets(card){
   ...['아','으','그','저','저기'].map(pause=>pause+base+now)
  ]));
 }
-const speechCandidateLimit=40;
+const speechCandidateLimit=60;
 
 function relaxedKorean(parts,card,prior,pair){
  const fillers='(?:음+|으+|어+|아+|네|그|저기|저){0,2}';
  const alternatives={
   가다:['가따'],보다:['보따'],사다:['사따'],하다:['하따'],만나다:['만나따'],
+  해요:['하여요','헤요'],마셔요:['마시어요'],써요:['쓰어요'],와요:['오아요'],배워요:['배우어요'],
   가요:['가여'],봐요:['바요','보아요'],줘요:['주어요'],돼요:['되요'],
   읽어요:['일거요','이러요'],먹어요:['머거요'],없어요:['업써요','업서요'],
   듣다:['듣따','듯따'],있다:['잇따'],있어요:['이써요','잇어요'],
@@ -456,6 +503,8 @@ function relaxedKorean(parts,card,prior,pair){
     opts.add(x);
     if(present&&x.endsWith('요'))opts.add(x.slice(0,-1)+'여');
     if(!present&&x.endsWith('다'))opts.add(x.slice(0,-1)+'따');
+    if(present&&x.endsWith('요'))opts.add(x.slice(0,-1)+'유');
+    if(present&&x.endsWith('해요'))opts.add(x.slice(0,-2)+'헤여');
     if(x.includes('해'))opts.add(x.replace('해','헤'));
     if(x.includes('에'))opts.add(x.replace('에','애'));
     if(x.includes('애'))opts.add(x.replace('애','에'));
@@ -545,14 +594,23 @@ function beginSpeech(automatic=false,retried=false){
  function watchInput(){
   if(!appleMobile||activity||!current())return;
   clearRecognitionTimer();
-  recognitionTimer=setTimeout(()=>{if(current()&&!activity)missed(appleHints[lang])},15000);
+  recognitionTimer=setTimeout(()=>{if(current()&&!activity)reconnect(appleHints[lang])},retried?7000:5500);
+ }
+ function boundWait(ms){
+  if(!appleMobile||!current())return;
+  clearRecognitionTimer();
+  recognitionTimer=setTimeout(()=>{
+   if(!current())return;
+   if(!pendingResult)return reconnect(appleHints[lang]);
+   expire();
+  },Math.min(ms,Math.max(100,18000-(performance.now()-startedAt))));
  }
  function input(){
   if(!current()||activity)return;
   activity=true;
   if(appleMobile){
    clearRecognitionTimer();
-   recognitionTimer=setTimeout(expire,Math.max(1500,18000-(performance.now()-startedAt)));
+   boundWait(7000);
   }
  }
  function earlyExit(){return appleMobile&&!activity&&performance.now()-startedAt<2000}
@@ -574,7 +632,7 @@ function beginSpeech(automatic=false,retried=false){
  r.onstart=()=>{if(appleMobile||!('onaudiostart' in API.prototype))listening()};
  r.onspeechstart=()=>{if(!current())return;input();listening();};
 
- r.onaudioend=()=>{if(!current())return;audioEnded=true;settleSpeech();$('stopMic').textContent=L.process};
+ r.onaudioend=()=>{if(!current())return;audioEnded=true;boundWait(1450);settleSpeech();$('stopMic').textContent=L.process};
  let partial='',heardBase='';
  const phraseForms=requiredSpeechForms(card);
  function matchTurn(parts){
@@ -627,6 +685,7 @@ function beginSpeech(automatic=false,retried=false){
   if(appleMobile&&!replaying&&!micGate.ended.has(r)&&best){
    const snapshot=parts.map(part=>Object.assign(Array.from(part,x=>({transcript:x.transcript,confidence:x.confidence})),{isFinal:part.isFinal}));
    const handle=r.onresult;pendingResult=()=>handle({results:snapshot});
+   boundWait(complete?850:audioEnded?1450:3800);
    transcript((prior+' '+best).trim(),!audioEnded);
    if(complete){settleSpeech();$('stopMic').textContent=L.process}
    if(complete)return;
@@ -659,6 +718,7 @@ function beginSpeech(automatic=false,retried=false){
  }
  r.onerror=e=>{
   if(!current())return;
+  if(appleMobile&&pendingResult&&['no-speech','network','aborted','audio-capture'].includes(e.error))return expire();
   if(['audio-capture','aborted','network'].includes(e.error)&&(!ready||(appleMobile&&!activity)))
     return reconnect(e.error==='network'?L.network:L.connectFail);
   if(e.error==='no-speech')return earlyExit()?reconnect(L.fail):missed(L.fail);
@@ -693,7 +753,7 @@ function beginSpeech(automatic=false,retried=false){
  function startNative(){
  if(!current()||signal.aborted||document.hidden){if(current())missed(L.stopped);return}
  startedAt=performance.now();
- startup=setTimeout(()=>{if(current()&&!ready&&r.onresult)reconnect()},appleMobile?9000:4500);
+ startup=setTimeout(()=>{if(current()&&!ready&&r.onresult)reconnect()},appleMobile?5500:4500);
  try{r.start()}catch(err){
   clearTimeout(startup);micGate.ended.add(r);
   if(['NotAllowedError','SecurityError'].includes(err.name))retryUI(permissionMessage(),true,true);
@@ -701,7 +761,7 @@ function beginSpeech(automatic=false,retried=false){
   else reconnect();
  }
  }
- if(appleMobile)primeAppleSpeech(r,lang,autoVoice,startNative);
+ if(appleMobile&&retried)primeAppleSpeech(r,lang,autoVoice,startNative);
  else startNative();
 }
 $('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',stopRecognition);
@@ -843,7 +903,7 @@ function speak(automatic=false){
  stopAudio();audioSession('playback');
  const notice=$('audioNotice');notice.hidden=true;
  const parts=card.th.split('/').map(t=>t.trim());
- const clip=thaiClip=new Audio();
+ const clip=thaiClip=lessonClip();
  let part=0;
  function fail(){
   if(clip!==thaiClip)return;
@@ -868,13 +928,13 @@ function prepareSolution(value){
  el.setAttribute('aria-hidden','true');
  el.classList.toggle('masked',true);
  el.hidden=false;
- el.classList.add('twoForms');el.classList.toggle('singleThai',lang!==1);
+ el.classList.add('twoForms');
  el.textContent='';
  const pair=document.createElement('span');pair.className='pair';
- (lang===1?[value,queue[index].reading]:[value]).forEach((form,i)=>{
+ [value,lang===1?queue[index].reading:thaiRoman[value]].forEach((form,i)=>{
  const box=document.createElement('span'),word=document.createElement('span');
 
- word.lang=i?'ko':'th';
+ word.lang=i?(lang===1?'ko':'en'):'th';
  const options=form.split(i?'·':'/');
  const numbered=i===1&&options.length>1;
  if(numbered){box.classList.add('numberBox');word.className='numbered';}
@@ -885,7 +945,13 @@ function prepareSolution(value){
   if(v.length>=8)word.classList.add('compact');
   word.append(row);
  }else if(j)word.append(document.createElement('br'));
- if(i){v.split(' ').forEach((part,k)=>{if(k)row.append(' ');const unit=document.createElement('span');unit.style.whiteSpace='nowrap';unit.textContent=part;row.append(unit)})}
+ if(i){v.split(' ').forEach((part,k)=>{if(k)row.append(' ');const unit=document.createElement('span');unit.style.whiteSpace='nowrap';const tone=part.match(/[\\/^v]$/);
+   if(tone){
+    unit.textContent=part.slice(0,-1);
+    const mark=document.createElement('span');
+    mark.className='toneMark';mark.textContent=tone[0];unit.append(mark);
+   }else unit.textContent=part;
+   row.append(unit)})}
  else row.append(v.replace(/^(ฤดู.+?)(อากาศ)/,'$1 $2'));
  });
  if(!numbered&&form.length>12)word.className='long';
@@ -1038,7 +1104,7 @@ function wrongAnswer(){
  syncTries();verdict(false);
 }
 function clearRecognitionTimer(){if(recognitionTimer!==null){clearTimeout(recognitionTimer);recognitionTimer=null;}}
-const speechCandidateLimit=40;
+const speechCandidateLimit=60;
 let advanceTimer=null;
 function cancelAdvance(){
  if(advanceTimer===null)return;
@@ -1064,22 +1130,24 @@ let carry=null;
 
 function relaxedThai(parts,card,prior,targets){
  const fold=v=>normalizeThai(v).toLowerCase().replace(/[่้๊๋]/g,'').replace(/([าีูอ])\1+/g,'$1');
- const endings=/(?:นะ)?(?:ครับผม|ครับ|ค่ะ|คะ|คับ|ฮะ|จ้ะ|จ้า|นะ|ครับนะ|นะคับ|ขอรับ)$/;
+ const endings=/(?:นะ)?(?:ครับผม|ครับ|ค่ะ|คะ|คับ|ฮะ|จ้ะ|จ้า|นะ|ครับนะ|นะคับ|ขอรับ|ค้าบ|คร้าบ|ค่า|จ๊ะ|จ้ะ|ฮับ|ครับผมครับ)$/;
  const aliases={
   'ดู':['ดูครับผม','ดูซิ','ดูหน่อย','ดูเลย','ดูนะครับ','ดูดิ','ดูอ่ะ','ดูอะ'],
   'เจอ':['ได้เจอ','เจอกันแล้ว','พบเจอ','เจอเลย','เจอนะ','เจออะ','เจออ่ะ'],
-  'ไป':['ไปเลย','ไปกัน'],'มา':['มาเลย'],'กิน':['ทาน'],'โทร':['โทรศัพท์'],
+  'ไป':['ไปเลย','ไปกัน'],'มา':['มาเลย','มานี่','มาแล้ว'],'กิน':['ทาน','กินข้าว'],'นอน':['นอนหลับ'],'อ่าน':['อ่านหนังสือ'],'เขียน':['เขียนหนังสือ'],'ซื้อ':['ซื้อของ'],'ฟัง':['ฟังเพลง'],'โทร':['โทรศัพท์'],
   'ถ่ายรูป':['ถ่ายภาพ'],'คุย':['พูดคุย'],'เที่ยว':['ท่องเที่ยว'],
   'ข้างบน':['ด้านบน'],'ข้างล่าง':['ด้านล่าง'],'ข้างหน้า':['ด้านหน้า'],
   'ข้างหลัง':['ด้านหลัง'],'ข้างใน':['ด้านใน'],'ข้างนอก':['ด้านนอก']
  };
  const valid=new Set(targets.map(fold));
- for(const word of card.th.split('/'))for(const alias of aliases[word]||[])valid.add(fold(alias));
+ for(const word of card.th.split('/'))for(const alias of aliases[word.trim()]||[])valid.add(fold(alias));
  for(const raw of relaxedCandidates(parts,prior)){
   const text=normalizeThai(raw).replace(/^(?:เอ่อ|อืม|เออ|อ่า|อื้ม)/,'').replace(endings,'').replace(/ๆ+$/,'');
   if(!text||text.length>140)continue;
   const v=fold(text);
   if(valid.has(v))return raw;
+  const short=fold(text.replace(/(?:เลย|หน่อย|ด้วย|สิ|ซิ|อะ|อ่ะ|นะ)$/,''));
+  if(short&&valid.has(short))return raw;
   for(let n=2;n<=4;n++){
    const one=text.slice(0,text.length/n);
    if(one&&one.repeat(n)===text&&valid.has(fold(one)))return raw;
@@ -1149,14 +1217,23 @@ function beginSpeech(automatic=false,retried=false){
  function watchInput(){
   if(!appleMobile||activity||!current())return;
   clearRecognitionTimer();
-  recognitionTimer=setTimeout(()=>{if(current()&&!activity)missed(appleHints[lang])},15000);
+  recognitionTimer=setTimeout(()=>{if(current()&&!activity)reconnect(appleHints[lang])},retried?7000:5500);
+ }
+ function boundWait(ms){
+  if(!appleMobile||!current())return;
+  clearRecognitionTimer();
+  recognitionTimer=setTimeout(()=>{
+   if(!current())return;
+   if(!pendingResult)return reconnect(appleHints[lang]);
+   expire();
+  },Math.min(ms,Math.max(100,18000-(performance.now()-startedAt))));
  }
  function input(){
   if(!current()||activity)return;
   activity=true;
   if(appleMobile){
    clearRecognitionTimer();
-   recognitionTimer=setTimeout(expire,Math.max(1500,18000-(performance.now()-startedAt)));
+   boundWait(7000);
   }
  }
  function earlyExit(){return appleMobile&&!activity&&performance.now()-startedAt<2000}
@@ -1178,7 +1255,7 @@ function beginSpeech(automatic=false,retried=false){
  r.onstart=()=>{if(appleMobile||!('onaudiostart' in API.prototype))listening()};
  r.onspeechstart=()=>{if(!current())return;input();listening();};
 
- r.onaudioend=()=>{if(!current())return;audioEnded=true;settleSpeech();$('stopMic').textContent=L.process};
+ r.onaudioend=()=>{if(!current())return;audioEnded=true;boundWait(1450);settleSpeech();$('stopMic').textContent=L.process};
  let pendingResult=null,replaying=false;
  r.onresult=e=>{
   if(!current())return;
@@ -1190,6 +1267,7 @@ function beginSpeech(automatic=false,retried=false){
   if(appleMobile&&!replaying&&!micGate.ended.has(r)&&best){
    const snapshot=parts.map(part=>Object.assign(Array.from(part,x=>({transcript:x.transcript,confidence:x.confidence})),{isFinal:part.isFinal}));
    const handle=r.onresult;pendingResult=()=>handle({results:snapshot});
+   boundWait(complete?850:audioEnded?1450:3800);
    transcript((prior+' '+best).trim(),!audioEnded);
    if(complete){settleSpeech();$('stopMic').textContent=L.process}
    if(complete)return;
@@ -1232,6 +1310,7 @@ function beginSpeech(automatic=false,retried=false){
  }
  r.onerror=e=>{
   if(!current())return;
+  if(appleMobile&&pendingResult&&['no-speech','network','aborted','audio-capture'].includes(e.error))return expire();
   if(['audio-capture','aborted','network'].includes(e.error)&&(!ready||(appleMobile&&!activity)))
     return reconnect(e.error==='network'?L.network:L.connectFail);
   if(e.error==='no-speech')return earlyExit()?reconnect(L.fail):missed(L.fail);
@@ -1266,7 +1345,7 @@ function beginSpeech(automatic=false,retried=false){
  function startNative(){
  if(!current()||signal.aborted||document.hidden){if(current())missed(L.stopped);return}
  startedAt=performance.now();
- startup=setTimeout(()=>{if(current()&&!ready&&r.onresult)reconnect()},appleMobile?9000:4500);
+ startup=setTimeout(()=>{if(current()&&!ready&&r.onresult)reconnect()},appleMobile?5500:4500);
  try{r.start()}catch(err){
   clearTimeout(startup);micGate.ended.add(r);
   if(['NotAllowedError','SecurityError'].includes(err.name))retryUI(permissionMessage(),true,true);
@@ -1274,7 +1353,7 @@ function beginSpeech(automatic=false,retried=false){
   else reconnect();
  }
  }
- if(appleMobile)primeAppleSpeech(r,lang,autoVoice,startNative);
+ if(appleMobile&&retried)primeAppleSpeech(r,lang,autoVoice,startNative);
  else startNative();
 }
 $('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',stopRecognition);
@@ -1296,9 +1375,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V7';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V9';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V7':k==='count'?L.count.replace('%','123'):L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V9':k==='count'?L.count.replace('%','123'):L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
