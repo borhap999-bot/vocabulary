@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="apple-mobile-web-app-capable" content="yes"><title>Korean · Thai</title><style id="base"></style><style>
+<!doctype html><html lang="th" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="apple-mobile-web-app-capable" content="yes"><title>Korean · Thai</title><style id="base"></style><style>
 body.b{padding-top:16px}#appHeader{position:relative;margin-bottom:14px;z-index:5}
 .picker,.lang,.study{display:flex;align-items:center;font-weight:700;font-size:14px}
 .picker{padding:0 13px;gap:7px;border:1px solid #decbbd;background:white;color:#633d32;height:36px;border-radius:22px;margin-left:auto}
@@ -30,7 +30,7 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
 @media(max-height:820px){body.b{padding-top:10px}#appHeader,.study{margin-bottom:10px}}
 #quiz #answer.singleThai.twoForms::after{display:none}
 #quiz #answer.singleThai .pair>span{grid-column:1/-1}
-</style></head><body class="b"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
+</style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
  const split=str.indexOf(':'),size=Number(str.slice(0,split)),bytes=new Uint8Array(size);
  let used=0,bits=0,buf=0;
@@ -1161,9 +1161,13 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V4';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V5';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V4':k==='count'?L.count.replace('%','123'):L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V5':k==='count'?L.count.replace('%','123'):L[k]);
+ document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
+  el.setAttribute('translate','no');
+  el.classList.add('notranslate');
+ });
  const head=document.getElementById('appHeader');
  head.insertAdjacentHTML('beforeend',`<button class="picker" aria-expanded="false" aria-label="${L.display} · ${languages[lang]}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>${languages[lang]}<em></em></button>`);
  document.getElementById('home').insertAdjacentHTML('afterbegin',`<div class="study"><b>${L.study}</b><div class="lang">${[L.kr,L.th].map((v,i)=>`<button aria-pressed="${i===target}" class="${i===target?'active':''}">${v}</button>`).join('')}</div></div>`);
