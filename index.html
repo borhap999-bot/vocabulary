@@ -50,23 +50,33 @@ const templates=["<main><header id=\"appHeader\"><div class=\"navPair\" id=\"res
 
 // Keep the original exact matcher first. Bound the extra search for split results.
 // Shared across both study languages, including remounts.
+const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const micGate=(()=>{
  const ended=new WeakSet();
  let closing=null,available=0;
+ const pause=ms=>{available=Math.max(available,performance.now()+ms)};
+ function finish(r){
+  if(ended.has(r))return;
+  ended.add(r);
+  if(closing===r)closing=null;
+  pause(appleMobile?420:180);
+ }
  function release(r){
   if(ended.has(r))return;
   closing=r;
-  const done=()=>{
-   clearTimeout(timer);ended.add(r);
-   if(closing===r){closing=null;available=performance.now()+180}
-  };
-  const timer=setTimeout(done,1800);
+  let fallback;
+  const done=()=>{clearTimeout(timer);clearTimeout(fallback);finish(r)};
+  const abort=()=>{try{r.abort()}catch{}};
+  const timer=setTimeout(done,appleMobile?2100:1800);
   r.onresult=r.onaudiostart=r.onaudioend=r.onstart=r.onspeechstart=r.onnomatch=null;
   r.onerror=()=>{};r.onend=done;
-  try{r.abort()}catch{}
+  if(appleMobile){
+   fallback=setTimeout(()=>{if(closing===r)abort()},1350);
+   try{r.stop()}catch{abort()}
+  }else abort();
  }
- return {release,ended,delay:()=>closing?60:Math.max(0,Math.ceil(available-performance.now())),
-   played(){available=performance.now()+350}};
+ return {release,ended,finish,delay:()=>closing?60:Math.max(0,Math.ceil(available-performance.now())),
+   played(){pause(appleMobile?500:350)}};
 })();
 function relaxedCandidates(parts,prior){
  if(!parts.length||parts.some(r=>r.isFinal===false))return [];
@@ -87,7 +97,7 @@ function relaxedCandidates(parts,prior){
 function run0({DECKS,L,lang,locale,same,target,bind,signal,state,initialMode}){let observer;
 const $=id=>document.getElementById(id); let deck=null,queue=[],miss=[],index=0,round=1,revealed=false,mode="memory",recognition=null,recognitionTimer=null,micPermission="unknown",permissionTask=null,screenGeneration=0, audioTimer=null, audioWatch=null;
 function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function audioSession(type){try{if(navigator.audioSession)navigator.audioSession.type=type;}catch(e){}}
+function audioSession(type){if(appleMobile)return;try{if(navigator.audioSession)navigator.audioSession.type=type;}catch(e){}}
 function clearAudioTimers(){clearTimeout(audioTimer);clearTimeout(audioWatch);audioTimer=audioWatch=null;}
 let koreanClip=null;
 function stopAudio(){
@@ -276,7 +286,7 @@ if(window.ResizeObserver)(observer=new ResizeObserver(fitSpeech)).observe(voiceB
 else bind(window,'resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
 function reveal(playNow=true){carry=null;if(revealed)return;revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
-function skipSpeech(){if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;let r=recognition;if(r){finishListening(r,'↻ ');}else{stopRecognition();reveal();}}
+function skipSpeech(){if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;let r=recognition;if(r&&!appleMobile){finishListening(r,'↻ ');}else{stopRecognition();reveal();}}
 // Wait for the recording service to release the microphone before playing TTS.
 function finishListening(r,prefix,ended=false){if(recognition!==r)return;clearPendingAnswer();settleSpeech();const gen=screenGeneration,card=queue[index];clearRecognitionTimer();let done=false;
  const finish=()=>{if(done||recognition!==r||gen!==screenGeneration||queue[index]!==card||$('quiz').hidden)return;done=true;recognition=null;clearRecognitionTimer();$('mic').disabled=false;$('stopMic').hidden=true;reveal(false);$('micText').textContent=L.practice;speechStatus('');autoSpeak();};
@@ -383,7 +393,7 @@ function advanceCorrect(){
  // Give feedback even with muted or blocked audio. Never wait indefinitely.
  const deadline=Date.now()+6000;
  function waitForVoice(){
-  if(autoVoice&&(audioTimer!==null||koreanClip)&&Date.now()<deadline){
+  if(((autoVoice&&(audioTimer!==null||koreanClip))||(appleMobile&&micGate.delay()))&&Date.now()<deadline){
    answerTimer=setTimeout(waitForVoice,100);
   }else next();
  }
@@ -506,11 +516,26 @@ function beginSpeech(automatic=false,retried=false){
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent =L.stop;
  speechStatus(L.wait);
 
- let ready=false,closed=false,audioEnded=false;
+ let ready=false,closed=false,audioEnded=false,activity=false;
+ const startedAt=performance.now();
+ function watchInput(){
+  if(!appleMobile||retried||activity||!current())return;
+  clearRecognitionTimer();
+  recognitionTimer=setTimeout(()=>{if(current()&&!activity)reconnect()},6500);
+ }
+ function input(){
+  if(!current()||activity)return;
+  activity=true;
+  if(appleMobile&&!retried){
+   clearRecognitionTimer();
+   recognitionTimer=setTimeout(expire,Math.max(1500,18000-(performance.now()-startedAt)));
+  }
+ }
+ function earlyExit(){return appleMobile&&!activity&&performance.now()-startedAt<2000}
  const current=()=>recognition===r&&!closed&&queue[index]===card&&!$('quiz').hidden;
  function listening(){
   if(!current()||ready||audioEnded)return;
-  ready=true;transcript(prior,true);hideSettings('quiz');
+  ready=true;watchInput();transcript(prior,true);hideSettings('quiz');
   $('stopMic').textContent=L.stop;$('micText').textContent=L.live;speechStatus(prior?L.continue:'');
 
  }
@@ -522,8 +547,8 @@ function beginSpeech(automatic=false,retried=false){
   speechStatus(message||L.fail);
  }
  r.onaudiostart=listening;
- r.onstart=()=>{if(!('onaudiostart' in API.prototype))listening()};
- r.onspeechstart=()=>{if(!current())return;listening();};
+ r.onstart=()=>{if(appleMobile||!('onaudiostart' in API.prototype))listening()};
+ r.onspeechstart=()=>{if(!current())return;input();listening();};
 
  r.onaudioend=()=>{if(!current())return;audioEnded=true;settleSpeech();$('stopMic').textContent=L.process};
  let partial='',heardBase='';
@@ -572,6 +597,7 @@ function beginSpeech(automatic=false,retried=false){
   listening();
   const parts=Array.from(e.results);if(!parts.length){heardBase=partial='';clearPendingAnswer();transcript(prior,!audioEnded);return}
   const best=parts.map(item=>item[0]?.transcript||'').join(' ').trim();
+  if(best)input();
   const complete=parts.every(item=>item.isFinal);
   const combined=(prior+' '+best).trim();
   const {answer:matched,baseWord}=matchTurn(parts);
@@ -592,24 +618,25 @@ function beginSpeech(automatic=false,retried=false){
   carry=null;transcript(combined);wrongAnswer();
  };
  r.onnomatch=()=>missed();
- r.onend=()=>{micGate.ended.add(r);if(partial)return continueFrom(partial);if(!ready)return reconnect();missed()};
+ r.onend=()=>{micGate.finish(r);if(partial)return continueFrom(partial);if(!ready||earlyExit())return reconnect();missed()};
  function reconnect(message=L.connectFail){
   if(!current())return;
   if(retried||document.hidden)return missed(message);
   stopRecognition();if(prior)carry={card,text:prior};
-  deferMic(550,automatic,true);
+  deferMic(appleMobile?750:550,automatic,true);
  }
  r.onerror=e=>{
   if(!current())return;
-  if(['audio-capture','aborted','network'].includes(e.error)&&!ready)
+  if(['audio-capture','aborted','network'].includes(e.error)&&(!ready||(appleMobile&&!activity)))
     return reconnect(e.error==='network'?L.network:L.connectFail);
-  if(e.error==='no-speech')return missed(L.fail);
+  if(e.error==='no-speech')return earlyExit()?reconnect(L.fail):missed(L.fail);
 
   if(['not-allowed','service-not-allowed'].includes(e.error))micPermission='unknown';
   const messages={'not-allowed':permissionMessage(),'service-not-allowed':localFile()?L.https:L.unsupported,'audio-capture':L.connectFail,'network':L.network,'language-not-supported':L.unsupported,'aborted':L.stopped};
   retryUI(messages[e.error]||L.fail,true,['not-allowed','service-not-allowed','audio-capture'].includes(e.error));
  };
- recognitionTimer=setTimeout(()=>{if(current()&&partial)return continueFrom(partial);if(current())missed(L.fail)},18000);
+ function expire(){if(current()&&partial)return continueFrom(partial);if(current())missed(L.fail)}
+ recognitionTimer=setTimeout(expire,18000);
  const startup=setTimeout(()=>{if(current()&&!ready&&r.onresult)reconnect()},4500);
  const previousEnd=r.onend;
  r.onend=()=>{clearTimeout(startup);previousEnd()};
@@ -629,9 +656,9 @@ $('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpee
 function run1({DECKS,L,lang,locale,same,target,bind,signal,state,initialMode}){let observer;
 const $=id=>document.getElementById(id); let deck=null,queue=[],miss=[],index=0,round=1,revealed=false,utterance=null,mode="memory",recognition=null,recognitionTimer=null,micPermission="unknown",permissionTask=null,screenGeneration=0, audioTimer=null, audioWatch=null, audioPrimed=false;
 function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function audioSession(type){try{if(navigator.audioSession)navigator.audioSession.type=type;}catch(e){}}
+function audioSession(type){if(appleMobile)return;try{if(navigator.audioSession)navigator.audioSession.type=type;}catch(e){}}
 function clearAudioTimers(){clearTimeout(audioTimer);clearTimeout(audioWatch);audioTimer=audioWatch=null;}
-function stopAudio(){stopThaiClip();clearAudioTimers();utterance=null;try{if('speechSynthesis' in window)window.speechSynthesis.cancel();}catch(e){}}
+function stopAudio(){stopThaiClip();clearAudioTimers();utterance=null;try{if(!appleMobile&&'speechSynthesis' in window)window.speechSynthesis.cancel();}catch(e){}}
 // Initialize speech output in a real user click, without giving away the answer.
 const voiceKey='thaiWordStudy.autoVoice';
 let autoVoice=true;
@@ -851,7 +878,7 @@ if(window.ResizeObserver)(observer=new ResizeObserver(fitSpeech)).observe(voiceB
 else bind(window,'resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
 function reveal(playNow=true){carry=null;if(revealed)return;revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
-function skipSpeech(){if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;let r=recognition;if(r){finishListening(r,'↻ ');}else{stopRecognition();reveal();}}
+function skipSpeech(){if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;let r=recognition;if(r&&!appleMobile){finishListening(r,'↻ ');}else{stopRecognition();reveal();}}
 // Wait for the recording service to release the microphone before playing TTS.
 function finishListening(r,prefix){if(recognition!==r)return;settleSpeech();const gen=screenGeneration,card=queue[index];clearRecognitionTimer();let done=false;
  const finish=()=>{if(done||recognition!==r||gen!==screenGeneration||queue[index]!==card||$('quiz').hidden)return;done=true;recognition=null;clearRecognitionTimer();$('mic').disabled=false;$('stopMic').hidden=true;reveal(false);$('micText').textContent=L.practice;speechStatus('');autoSpeak();};
@@ -968,7 +995,7 @@ function advanceCorrect(){
  $('micText').textContent=L.correct;
  function next(){
   if(gen!==screenGeneration||position!==index||card!==queue[index]||mode!=='speech'||!revealed||$('quiz').hidden){cancelAdvance();return}
-  if(autoVoice&&(audioTimer!==null||thaiClip)&&Date.now()<deadline){advanceTimer=setTimeout(next,100);return}
+  if(((autoVoice&&(audioTimer!==null||thaiClip))||(appleMobile&&micGate.delay()))&&Date.now()<deadline){advanceTimer=setTimeout(next,100);return}
   cancelAdvance();mark(true);
  }
  advanceTimer=setTimeout(next,850);
@@ -1060,11 +1087,26 @@ function beginSpeech(automatic=false,retried=false){
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent =L.stop;
  speechStatus(L.wait);
 
- let ready=false,closed=false,audioEnded=false;
+ let ready=false,closed=false,audioEnded=false,activity=false;
+ const startedAt=performance.now();
+ function watchInput(){
+  if(!appleMobile||retried||activity||!current())return;
+  clearRecognitionTimer();
+  recognitionTimer=setTimeout(()=>{if(current()&&!activity)reconnect()},6500);
+ }
+ function input(){
+  if(!current()||activity)return;
+  activity=true;
+  if(appleMobile&&!retried){
+   clearRecognitionTimer();
+   recognitionTimer=setTimeout(expire,Math.max(1500,18000-(performance.now()-startedAt)));
+  }
+ }
+ function earlyExit(){return appleMobile&&!activity&&performance.now()-startedAt<2000}
  const current=()=>recognition===r&&!closed&&queue[index]===card&&!$('quiz').hidden;
  function listening(){
   if(!current()||ready||audioEnded)return;
-  ready=true;transcript(prior,true);hideSettings('quiz');
+  ready=true;watchInput();transcript(prior,true);hideSettings('quiz');
   $('stopMic').textContent=L.stop;$('micText').textContent=L.live;speechStatus('');
 
  }
@@ -1076,8 +1118,8 @@ function beginSpeech(automatic=false,retried=false){
   speechStatus(message||L.fail);
  }
  r.onaudiostart=listening;
- r.onstart=()=>{if(!('onaudiostart' in API.prototype))listening()};
- r.onspeechstart=()=>{if(!current())return;listening();};
+ r.onstart=()=>{if(appleMobile||!('onaudiostart' in API.prototype))listening()};
+ r.onspeechstart=()=>{if(!current())return;input();listening();};
 
  r.onaudioend=()=>{if(!current())return;audioEnded=true;settleSpeech();$('stopMic').textContent=L.process};
  r.onresult=e=>{
@@ -1085,6 +1127,7 @@ function beginSpeech(automatic=false,retried=false){
   listening();
   const parts=Array.from(e.results);if(!parts.length)return;
   const best=parts.map(item=>item[0]?.transcript||'').join(' ').trim();
+  if(best)input();
   const complete=parts.every(item=>item.isFinal);
   const combined=(prior+' '+best).trim();
   const top=normalizeThai(combined);
@@ -1114,24 +1157,25 @@ function beginSpeech(automatic=false,retried=false){
   if(season&&!revealed)speechStatus(L.both,'bad');
  };
  r.onnomatch=()=>missed();
- r.onend=()=>{micGate.ended.add(r);if(!ready)return reconnect();missed()};
+ r.onend=()=>{micGate.finish(r);if(!ready||earlyExit())return reconnect();missed()};
  function reconnect(message=L.connectFail){
   if(!current())return;
   if(retried||document.hidden)return missed(message);
   stopRecognition();if(prior)carry={card,text:prior};
-  deferMic(550,automatic,true);
+  deferMic(appleMobile?750:550,automatic,true);
  }
  r.onerror=e=>{
   if(!current())return;
-  if(['audio-capture','aborted','network'].includes(e.error)&&!ready)
+  if(['audio-capture','aborted','network'].includes(e.error)&&(!ready||(appleMobile&&!activity)))
     return reconnect(e.error==='network'?L.network:L.connectFail);
-  if(e.error==='no-speech')return missed(L.fail);
+  if(e.error==='no-speech')return earlyExit()?reconnect(L.fail):missed(L.fail);
 
   if(['not-allowed','service-not-allowed'].includes(e.error))micPermission='unknown';
   const messages={'not-allowed':permissionMessage(),'service-not-allowed':localFile()?L.https:L.unsupported,'audio-capture':L.connectFail,'network':L.network,'language-not-supported':L.unsupported,'aborted':L.stopped};
   retryUI(messages[e.error]||L.fail,true,['not-allowed','service-not-allowed','audio-capture'].includes(e.error));
  };
- recognitionTimer=setTimeout(()=>{if(current())missed(L.fail)},18000);
+ function expire(){if(current())missed(L.fail)}
+ recognitionTimer=setTimeout(expire,18000);
  const startup=setTimeout(()=>{if(current()&&!ready&&r.onresult)reconnect()},4500);
  const previousEnd=r.onend;
  r.onend=()=>{clearTimeout(startup);previousEnd()};
@@ -1161,9 +1205,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V5';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V6';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V5':k==='count'?L.count.replace('%','123'):L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V6':k==='count'?L.count.replace('%','123'):L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
@@ -1197,7 +1241,7 @@ mount(saved?.target??preference('target',2),preference('lang',7),saved);
  let pending=null;
  function reset(){pending=null}
  function requestView(event){
-  if(event?.target?.closest?.('.navPair'))return;
+  if(event?.target?.closest?.('.navPair')||(appleMobile&&event?.target?.closest?.('#mic,#speechMode,#quizRequest,#homeRequest')))return;
   if(document.hidden || document.fullscreenElement || document.webkitFullscreenElement ||
      window.matchMedia?.('(display-mode: fullscreen)').matches)return;
   if(pending && Date.now()-pending.time<1000)return;
