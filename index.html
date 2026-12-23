@@ -858,7 +858,7 @@ function acceptedAnswers(c){let raw=c.ko,parts=raw.split(/[-/]/).map(v=>v.trim()
 function isFullPhrase(c){return /^.+?[이가은는을를]\s+.+-/.test(c.ko)}
 // Keep alternate recognition results local to each dictionary/present pair.
 // Speech services can spell the same sound as a different dictionary word.
-const readCardForms=[['읽다','익따','익다','일따','일다','읽따'],['읽어요','일거요']];
+const readCardForms=[['읽다','익따','익다','이따','일따','일다','읽따'],['읽어요','일거요']];
 function heardBaseAlias(card){
  if(card.ko==='있다-있어요')return '이따';
  if(card.ko==='듣다-들어요')return '됐다';
@@ -1732,9 +1732,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V20';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V21';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V20':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V21':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
