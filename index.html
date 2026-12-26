@@ -76,6 +76,38 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
  visibility:visible;
  color:var(--a)
 }
+/* V25. Keep the idle dash and the live waveform centred beside the input switch. */
+#quiz.speaking #transcript{position:relative;padding-inline:44px}
+#quiz.speaking #keyboardButton{
+ position:absolute;right:0;top:0;width:44px;height:100%;min-height:0;
+ padding:0;background:transparent;border:none;box-shadow:none;border-radius:12px;color:var(--a)
+}
+#keyboardButton::before{
+ content:"";position:absolute;inset:4px 5px;background:#fff;border:1px solid #f1ceb2;border-radius:10px
+}
+#quiz #keyboardButton svg{position:relative;width:24px;height:24px}
+#keyboardButton:active::before{background:var(--soft)}
+#quiz #transcript button:focus-visible{outline:2px solid var(--a);outline-offset:-3px}
+#quiz.speaking #transcript.typing{padding:0;box-shadow:inset 0 0 0 1px #e9c7aa}
+#quiz.speaking #transcript.typing:focus-within{box-shadow:inset 0 0 0 1.5px var(--a)}
+#quiz.speaking #transcript.typing.invalid{box-shadow:inset 0 0 0 2px #cb1738}
+#quiz #transcript.typing :is(#heard,.voiceBars,.voiceMic){display:none}
+#quiz #answerEntry{display:flex;align-items:center;gap:4px;width:100%;height:100%;margin:0;padding:0 4px 0 12px}
+#quiz #typedAnswer{
+ flex:1 1 0%;min-width:0;width:100%;height:100%;font:600 clamp(16px,5vw,20px)/1.45 system-ui,"Noto Sans Thai",sans-serif;
+ border:0;border-radius:0;outline:none;appearance:none;background:transparent;padding:0;color:var(--ink);
+ caret-color:var(--a);text-align:start;touch-action:manipulation
+}
+#typedAnswer::placeholder{font-size:16px;font-weight:500;color:#865f50;opacity:1}
+#quiz #checkTyped{
+ flex:none;font-weight:700;font-family:inherit;font-size:14px;line-height:1.2;white-space:nowrap;
+ height:calc(100% - 8px);min-height:0;min-width:52px;padding:0 12px;border:0;border-radius:11px;
+ background:#008458;color:white;box-shadow:none;position:relative
+}
+#checkTyped::before{content:"";position:absolute;inset:-4px}
+#quiz #checkTyped:disabled{background:#ecdacc;color:#785447;opacity:1;cursor:default}
+#quiz #checkTyped:active:not(:disabled){background:#116740}
+#quiz.speaking.typingView{padding-bottom:calc(16px + var(--keyboard-gap,0px))!important}
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
  const split=str.indexOf(':'),size=Number(str.slice(0,split)),bytes=new Uint8Array(size);
@@ -560,6 +592,159 @@ function relaxedCandidates(parts,prior){
  }
  return list;
 }
+// V25. The text field submits a single final candidate to the same turn evaluator as speech.
+const entryText={
+ keyboard:['พิมพ์คำตอบ','키보드로 입력','Type your answer','キーボードで入力','用键盘输入','用鍵盤輸入','Nhập bằng bàn phím'],
+ answer:['พิมพ์คำตอบ','답을 입력하세요','Type your answer','答えを入力','输入答案','輸入答案','Nhập câu trả lời'],
+ check:['ตรวจ','확인','Check','確認','提交','提交','Kiểm tra'],
+ show:['ดูคำตอบ','정답 보기','Show answer','答えを見る','查看答案','查看答案','Xem đáp án'],
+ pair:['พิมพ์รูปพื้นฐานและรูปปัจจุบันพร้อมกันหรือทีละรูป','기본형과 현재형을 한 번에 또는 따로 입력하세요.','Enter the base and present forms together or one at a time.','基本形と現在形をまとめて、または順に入力してください。','请依次输入基本形和现在时，可一起或分开提交。','請依序輸入基本形和現在式，可一起或分開提交。','Nhập dạng gốc rồi dạng hiện tại, cùng lúc hoặc từng dạng.'],
+ present:['พิมพ์รูปปัจจุบัน','현재형을 입력하세요.','Enter the present form.','現在形を入力してください。','请输入现在时。','請輸入現在式。','Nhập dạng hiện tại.'],
+ more:['พิมพ์ต่อ','이어서 입력하세요.','Continue typing.','続きを入力してください。','请继续输入。','請繼續輸入。','Nhập tiếp.'],
+ both:['พิมพ์ทั้งฤดูกาลและสภาพอากาศ','계절과 날씨를 모두 입력하세요.','Enter both the season and the weather.','季節と天気の両方を入力してください。','请输入季节和天气。','請輸入季節和天氣。','Nhập cả mùa và thời tiết.'],
+ korean:['พิมพ์เป็นภาษาเกาหลี','한국어로 입력해 주세요.','Type in Korean.','韓国語で入力してください。','请用韩语输入。','請用韓語輸入。','Hãy nhập bằng tiếng Hàn.'],
+ thai:['พิมพ์เป็นภาษาไทย','태국어로 입력해 주세요.','Type in Thai.','タイ語で入力してください。','请用泰语输入。','請用泰語輸入。','Hãy nhập bằng tiếng Thái.'],
+ fallback:['ใช้ไมค์ไม่ได้ใช่ไหม แตะไอคอนแป้นพิมพ์เพื่อพิมพ์คำตอบได้เลย','마이크를 쓸 수 없으면 키보드 아이콘을 눌러 입력하세요.','If the mic is unavailable, tap the keyboard icon to type.','マイクが使えないときはキーボードのアイコンをタップしてください。','麦克风无法使用时，请点键盘图标输入。','麥克風無法使用時，請點鍵盤圖示輸入。','Nếu không dùng được mic, hãy nhấn biểu tượng bàn phím để nhập.']
+};
+function attachAnswerInput({$,L,lang,target,bind,signal,turn,interrupt,makeEvaluator,scoreAttempt,fitSpeech,speechStatus}){
+ const box=$('transcript'),root=$('quiz'),skip=$('skipSpeech');
+ const labels=Object.fromEntries(Object.entries(entryText).map(([k,v])=>[k,v[lang]]));
+ box.insertAdjacentHTML('beforeend',`
+  <button type="button" id="keyboardButton" aria-controls="answerEntry">
+   <svg viewBox="0 0 26 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9">
+    <rect x="1.8" y="4" width="22.4" height="16" rx="3.5"/>
+    <path stroke-width="2.15" d="M6 8.5h.1M9.5 8.5h.1M13 8.5h.1M16.5 8.5h.1M20 8.5h.1M6 12h.1M9.5 12h.1M13 12h.1M16.5 12h.1M20 12h.1M8.5 15.8h9"/>
+   </svg>
+  </button>
+  <form id="answerEntry" hidden autocomplete="off" novalidate>
+   <input type="text" id="typedAnswer" inputmode="text" enterkeyhint="done" maxlength="140" lang="${target?'th':'ko'}"
+    autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" translate="no" aria-describedby="speechStatus">
+   <button type="submit" id="checkTyped" disabled></button>
+  </form>`);
+ const button=$('keyboardButton'),form=$('answerEntry'),field=$('typedAnswer'),check=$('checkTyped');
+ button.title=labels.keyboard;
+ button.setAttribute('aria-label',labels.keyboard);
+ check.textContent=labels.check;
+ let preferred=false,composing=false,frame=0;
+ function updateField(){
+  const {pair,carry}=turn();
+  field.placeholder=carry?.baseDone?L.present:carry?labels.more:pair?L.base+' + '+L.present:labels.answer;
+  field.setAttribute('aria-label',field.placeholder);
+  check.disabled=!field.value.trim();
+ }
+ function instruction(){
+  const {pair,carry}=turn();
+  speechStatus(carry?.baseDone?labels.present:carry?labels.more:pair?labels.pair:'');
+ }
+ // Mobile browsers can shrink the visual viewport without resizing the page.
+ function position(){
+  if(frame||signal.aborted)return;
+  frame=requestAnimationFrame(()=>{
+   frame=0;
+   if(signal.aborted||form.hidden||root.hidden)return;
+   const view=window.visualViewport;
+   const height=view?view.height:innerHeight,top=view?view.offsetTop:0;
+   if(view&&Math.abs(view.scale-1)>.03)return;
+   root.style.setProperty('--keyboard-gap',Math.max(0,innerHeight-height)+'px');
+   if(document.activeElement!==field)return;
+   const entry=box.getBoundingClientRect(),answer=$('answer').getBoundingClientRect();
+   const end=(box.classList.contains('invalid')?$('speechStatus'):$('mic')).getBoundingClientRect().bottom;
+   const start=Math.max(answer.top-8,entry.bottom+10-height);
+   const bottom=Math.min(end+8,start+height);
+   const delta=Math.min(start-top,Math.max(0,bottom-top-height));
+   if(Math.abs(delta)>1)window.scrollBy(0,delta);
+  });
+ }
+ function focus(){
+  field.focus({preventScroll:true});
+  position();
+ }
+ function show(focusNow){
+  const state=turn();
+  if(!state.enabled||signal.aborted)return;
+  if(focusNow)interrupt();
+  preferred=true;
+  form.hidden=false;button.hidden=true;
+  root.classList.add('typingView');box.classList.add('typing');
+  skip.textContent=labels.show;
+  updateField();instruction();
+  if(focusNow)focus();
+ }
+ function hide(){
+  if(document.activeElement===field)field.blur();
+  form.hidden=true;button.hidden=false;composing=false;
+  root.classList.remove('typingView');root.style.removeProperty('--keyboard-gap');
+  box.classList.remove('typing','invalid');
+  skip.textContent=L.practice;
+  fitSpeech();
+ }
+ function reset(){
+  preferred=false;
+  field.value='';
+  hide();
+ }
+ function next(){
+  field.value='';composing=false;
+  if(preferred){$('quizPermissionHelp').hidden=true;show(false)}
+ }
+ function voice(){
+  preferred=false;
+  if(form.hidden)return;
+  hide();speechStatus('');
+ }
+ function submit(e){
+  e.preventDefault();
+  const {card,carry,enabled}=turn();
+  if(signal.aborted||!enabled||form.hidden)return;
+  // A tap can arrive while the Korean IME still owns the last syllable.
+  // Commit it before reading the field. A composing Enter only confirms the IME.
+  if(composing){
+   if(e.submitter!==check)return;
+   field.blur();composing=false;
+  }
+  const text=field.value.trim();
+  if(!text)return;
+  const prior=carry?.card===card?carry.text:'';
+  const outcome=makeEvaluator(card,prior)(asFinal([[{transcript:text}]]),true);
+  // A partially correct pair must never start another microphone session here.
+  const handled=scoreAttempt(card,prior,outcome,true,true);
+  if(!handled){
+   speechStatus(target?labels.thai:labels.korean,'bad');
+  }else if(outcome.answer||form.hidden){
+   field.value='';
+   if(!form.hidden)hide();
+   return;
+  }else if(outcome.prefix){
+   field.value='';
+   box.classList.remove('invalid');
+   updateField();instruction();focus();return;
+  }else if(target&&/^ฤดู.+?อากาศ/.test(card.th)&&!turn().revealed){
+   speechStatus(labels.both,'bad');
+  }
+  box.classList.add('invalid');
+  updateField();focus();field.select();
+ }
+ bind(button,'click',()=>show(true));
+ bind(form,'submit',submit);
+ bind(field,'compositionstart',()=>{composing=true});
+ bind(field,'compositionend',()=>{composing=false;updateField()});
+ bind(field,'input',()=>{
+  if(box.classList.contains('invalid')){box.classList.remove('invalid');instruction()}
+  check.disabled=!field.value.trim();
+ });
+ bind(field,'keydown',e=>{
+  if(e.isComposing||composing||e.keyCode===229)return;
+  if(e.key==='Escape'){e.preventDefault();voice();button.focus()}
+  if(e.key==='Enter'&&e.repeat)e.preventDefault();
+ });
+ bind(check,'pointerdown',e=>{if(!composing&&document.activeElement===field)e.preventDefault()});
+ bind(field,'focus',position);
+ bind(window,'resize',position);
+ if(window.visualViewport)bind(window.visualViewport,'resize',position);
+ signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
+ return {reset,next,hide,voice,active:()=>!form.hidden};
+}
+
 function run0({DECKS,L,lang,locale,same,target,bind,signal,state,initialMode}){let observer;
 const $=id=>document.getElementById(id); let deck=null,lessonSize=0,queue=[],miss=[],index=0,round=1,revealed=false,mode="memory",recognition=null,recognitionTimer=null,micPermission="unknown",permissionTask=null,screenGeneration=0, audioTimer=null, audioWatch=null;
 function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -674,11 +859,11 @@ function showStage(learned,total){
  }
  resultFrame=requestAnimationFrame(tick);
 }
-function screen(name){clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
+function screen(name){keyboard.reset();clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
 function start(d){savePage();stopAudio();deck=d;round=1;queue=shuffle(d.cards);lessonSize=queue.length;miss=[];index=0;screen('quiz');render();enter('quiz')}
 function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);const prompt=$('thai');prompt.textContent=same?'':words[c.idx][lang];prompt.lang=locale;prompt.style.fontSize=prompt.textContent.length>16?'19px':'';$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
 prepareSolution(c.ko);if(mode==='speech'&&requiredSpeechForms(c)&&speechAPI())speechStatus(L.pair);
-syncTries()}
+syncTries();keyboard.next()}
 function syncTries(){
  const t=$('tries');t.hidden=mode!=='speech'||revealed;
  t.setAttribute('data-used',String(Math.min(3,failures)));
@@ -790,8 +975,8 @@ const stripes=voiceBox.querySelectorAll('.voiceBars');
 
 function fitSpeech(){
  const h=heardNode,b=voiceBox;
- if(!b.clientWidth)return;
- const live=b.classList.contains('listening'),room=b.clientWidth-12;
+ if(!b.clientWidth||b.classList.contains('typing'))return;
+ const live=b.classList.contains('listening'),room=Math.max(1,b.clientWidth-88);
  h.classList.remove('tail','wrapped');h.style.fontSize='';h.style.flex='0 0 auto';h.style.maxWidth='none';
  const w=h.scrollWidth;
  h.style.maxWidth='';h.style.flex='0 1 auto';
@@ -821,7 +1006,7 @@ function settleSpeech(){if(voiceBox.classList.contains('listening'))transcript(h
 if(window.ResizeObserver)(observer=new ResizeObserver(fitSpeech)).observe(voiceBox);
 else bind(window,'resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
-function reveal(playNow=true){carry=null;if(revealed)return;$('answer').removeAttribute('data-spoken');revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
+function reveal(playNow=true){carry=null;if(revealed)return;keyboard.hide();$('answer').removeAttribute('data-spoken');revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
 function skipSpeech(){
  if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;
  stopRecognition();reveal();
@@ -857,12 +1042,12 @@ function requestMicPermission(){
   permissionTask=Promise.resolve(request).then(stream=>{stream.getTracks().forEach(track=>track.stop());micPermission='granted';return true;},()=>{micPermission='unknown';return false;}).finally(()=>{permissionTask=null;});
   return permissionTask;
 }
-function selectSpeechMode(){setMode('speech');if(!speechAPI()){showPermissionNotice(L.unsupported);showSettings('home');return;}
+function selectSpeechMode(){setMode('speech');if(!speechAPI()){showPermissionNotice(entryText.fallback[lang]);showSettings('home',false);return;}
   if(appleMobile||micPermission==='granted')return;
-  requestMicPermission().then(ok=>{if(!signal.aborted&&mode==='speech'&&!$('home').hidden){showPermissionNotice(ok?'':permissionMessage());if(ok)hideSettings('home');else showSettings('home');}});
+  requestMicPermission().then(ok=>{if(!signal.aborted&&mode==='speech'&&!$('home').hidden){showPermissionNotice(ok?'':entryText.fallback[lang]);if(ok)hideSettings('home');else showSettings('home');}});
 }
 function speechStatus(message,kind=''){let n=$('speechStatus');n.textContent=message;n.className='status'+(kind?' '+kind:'');n.hidden=!message;}
-function resetSpeechUI(){ $('skipSpeech').disabled=false;hideSettings('quiz'); $('mic').disabled=false;$('micText').textContent=L.mic;$('stopMic').hidden=true;transcript();speechStatus('');if(mode==='speech'&&!speechAPI()){speechStatus(L.unsupported,'bad');showSettings('quiz',false);}}
+function resetSpeechUI(){ $('skipSpeech').disabled=false;hideSettings('quiz'); $('mic').disabled=false;$('micText').textContent=L.mic;$('stopMic').hidden=true;transcript();speechStatus('');if(mode==='speech'&&!speechAPI()){speechStatus(entryText.fallback[lang],'bad');showSettings('quiz',false);}}
 function speechAPI(){return window.SpeechRecognition||window.webkitSpeechRecognition;}
 function normalizeKorean(value){return String(value).normalize('NFC').replace(/[^가-힣ㄱ-ㅎㅏ-ㅣ]/g,'');}
 function acceptedAnswers(c){let raw=c.ko,parts=raw.split(/[-/]/).map(v=>v.trim()),out=[];for(let p of parts){out.push(p.replace(/\s*\([^)]*\)/g,''));let m=p.match(/\(([^)]*)\)/);if(m){out.push(m[1]);out.push(p.replace(/[()]/g,''));}}if(raw==='밑 / 아래')out.push('밑에','아래에');if(raw.startsWith('옆 (')){out.push('옆에',raw.includes('오른쪽')?'오른쪽에':'왼쪽에');}if(['위','앞','뒤','안','밖'].includes(raw))out.push(raw+'에');return new Set(out.map(normalizeKorean).filter(Boolean));}
@@ -938,11 +1123,11 @@ let answerTimer=null;
 function clearPendingAnswer(){
  if(answerTimer===null)return;
  clearTimeout(answerTimer);answerTimer=null;
- for(const id of ['mic','known','unknown','listen'])$(id).disabled=false;
+ for(const id of ['mic','known','unknown','listen','keyboardButton'])$(id).disabled=false;
 }
 function advanceCorrect(){
  const gen=screenGeneration,card=queue[index],position=index;
- for(const id of ['mic','known','unknown','listen'])$(id).disabled=true;
+ for(const id of ['mic','known','unknown','listen','keyboardButton'])$(id).disabled=true;
  $('micText').textContent=L.correct;
  function next(){
   if(gen!==screenGeneration||position!==index||queue[index]!==card||mode!=='speech'||!revealed||$('quiz').hidden)return;
@@ -1148,13 +1333,15 @@ function beginSpeech(automatic=false,retried=false){
  automatic=automatic===true;
  if(signal.aborted||document.hidden||recognitionTimer!==null)return;
  if(mode!=='speech'||$('quiz').hidden||recognition||answerTimer!==null)return;
+ if(automatic&&keyboard.active())return;
+ if(!automatic)keyboard.voice();
  const API=speechAPI();
- if(!API){retryUI(L.unsupported);return}
+ if(!API){retryUI(entryText.fallback[lang],true);return}
  if(permissionTask){
   const gen=screenGeneration;
   $('mic').disabled=true;speechStatus(L.wait);
   permissionTask.then(ok=>{
-   if(signal.aborted||gen!==screenGeneration||$('quiz').hidden)return;
+   if(signal.aborted||gen!==screenGeneration||keyboard.active()||$('quiz').hidden)return;
    $('mic').disabled=false;
    if(ok)beginSpeech();else retryUI(permissionMessage(),true);
   });return;
@@ -1232,6 +1419,18 @@ function beginSpeech(automatic=false,retried=false){
   }
  });
 }
+const keyboard=attachAnswerInput({
+ $,L,lang,target,bind,signal,makeEvaluator,scoreAttempt,fitSpeech,speechStatus,
+ turn(){
+  const card=queue[index];
+  return {card,carry,revealed,pair:!!(card&&requiredSpeechForms(card)),
+   enabled:mode==='speech'&&!$('quiz').hidden&&!!card&&answerTimer===null};
+ },
+ interrupt(){
+  screenGeneration++;stopRecognition();stopAudio();hideSettings('quiz');$('audioNotice').hidden=true;
+  transcript(carry?.card===queue[index]?carry.text:'');syncTries();
+ }
+});
 $('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',stopRecognition);
 
 
@@ -1345,12 +1544,12 @@ function showStage(learned,total){
  }
  resultFrame=requestAnimationFrame(tick);
 }
-function screen(name){clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
+function screen(name){keyboard.reset();clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
 function start(d){savePage();stopAudio();deck=d;round=1;queue=shuffle(d.cards);lessonSize=queue.length;miss=[];index=0;screen('quiz');render();enter('quiz')}
 function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);const prompt=$('thai');prompt.textContent=same?'':words[c.idx][lang];prompt.lang=locale;prompt.style.fontSize=prompt.textContent.length>16?'19px':'';$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
 prepareSolution(c.th);
 if(mode==='speech'&&speechAPI()){checkThaiHints(speechAPI());if(shortWords(c).length)speechStatus(shortHints[lang])}
-syncTries()}
+syncTries();keyboard.next()}
 function syncTries(){
  const t=$('tries');t.hidden=mode!=='speech'||revealed;
  t.setAttribute('data-used',String(Math.min(3,failures)));
@@ -1444,8 +1643,8 @@ const stripes=voiceBox.querySelectorAll('.voiceBars');
 
 function fitSpeech(){
  const h=heardNode,b=voiceBox;
- if(!b.clientWidth)return;
- const live=b.classList.contains('listening'),room=b.clientWidth-12;
+ if(!b.clientWidth||b.classList.contains('typing'))return;
+ const live=b.classList.contains('listening'),room=Math.max(1,b.clientWidth-88);
  h.classList.remove('tail','wrapped');h.style.fontSize='';h.style.lineHeight='';h.style.flex='0 0 auto';h.style.maxWidth='none';
  const w=h.scrollWidth;
  h.style.maxWidth='';h.style.flex='0 1 auto';
@@ -1475,7 +1674,7 @@ function settleSpeech(){if(voiceBox.classList.contains('listening'))transcript(h
 if(window.ResizeObserver)(observer=new ResizeObserver(fitSpeech)).observe(voiceBox);
 else bind(window,'resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
-function reveal(playNow=true){carry=null;if(revealed)return;revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
+function reveal(playNow=true){carry=null;if(revealed)return;keyboard.hide();revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
 function skipSpeech(){
  if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;
  stopRecognition();reveal();
@@ -1511,12 +1710,12 @@ function requestMicPermission(){
   permissionTask=Promise.resolve(request).then(stream=>{stream.getTracks().forEach(track=>track.stop());micPermission='granted';return true;},()=>{micPermission='unknown';return false;}).finally(()=>{permissionTask=null;});
   return permissionTask;
 }
-function selectSpeechMode(){setMode('speech');checkThaiHints(speechAPI());if(!speechAPI()){showPermissionNotice(L.unsupported);showSettings('home');return;}
+function selectSpeechMode(){setMode('speech');checkThaiHints(speechAPI());if(!speechAPI()){showPermissionNotice(entryText.fallback[lang]);showSettings('home',false);return;}
   if(appleMobile||micPermission==='granted')return;
-  requestMicPermission().then(ok=>{if(!signal.aborted&&mode==='speech'&&!$('home').hidden){showPermissionNotice(ok?'':permissionMessage());if(ok)hideSettings('home');else showSettings('home');}});
+  requestMicPermission().then(ok=>{if(!signal.aborted&&mode==='speech'&&!$('home').hidden){showPermissionNotice(ok?'':entryText.fallback[lang]);if(ok)hideSettings('home');else showSettings('home');}});
 }
 function speechStatus(message,kind=''){let n=$('speechStatus');n.textContent=message;n.className='status'+(kind?' '+kind:'');n.hidden=!message;}
-function resetSpeechUI(){ $('skipSpeech').disabled=false;hideSettings('quiz'); $('mic').disabled=false;$('micText').textContent=L.mic;$('stopMic').hidden=true;transcript();speechStatus('');if(mode==='speech'&&!speechAPI()){speechStatus(L.unsupported,'bad');showSettings('quiz',false);}}
+function resetSpeechUI(){ $('skipSpeech').disabled=false;hideSettings('quiz'); $('mic').disabled=false;$('micText').textContent=L.mic;$('stopMic').hidden=true;transcript();speechStatus('');if(mode==='speech'&&!speechAPI()){speechStatus(entryText.fallback[lang],'bad');showSettings('quiz',false);}}
 function speechAPI(){return window.SpeechRecognition||window.webkitSpeechRecognition;}
 function normalizeThai(t){return cleanThai(t).replace(/ข้างๆ/g,'ข้างข้าง')}
 function thaiTargets(c){
@@ -1559,12 +1758,12 @@ let advanceTimer=null;
 function cancelAdvance(){
  if(advanceTimer===null)return;
  clearTimeout(advanceTimer);advanceTimer=null;
- for(const id of ['mic','listen','known','unknown'])$(id).disabled=false;
+ for(const id of ['mic','listen','known','unknown','keyboardButton'])$(id).disabled=false;
 }
 function advanceCorrect(){
  const gen=screenGeneration,card=queue[index],position=index;
  const deadline=Date.now()+6000;
- for(const id of ['mic','listen','known','unknown'])$(id).disabled=true;
+ for(const id of ['mic','listen','known','unknown','keyboardButton'])$(id).disabled=true;
  $('micText').textContent=L.correct;
  function next(){
   if(gen!==screenGeneration||position!==index||card!==queue[index]||mode!=='speech'||!revealed||$('quiz').hidden){cancelAdvance();return}
@@ -1685,13 +1884,15 @@ function beginSpeech(automatic=false,retried=false){
  automatic=automatic===true;
  if(signal.aborted||document.hidden||recognitionTimer!==null)return;
  if(mode!=='speech'||$('quiz').hidden||recognition||advanceTimer!==null)return;
+ if(automatic&&keyboard.active())return;
+ if(!automatic)keyboard.voice();
  const API=speechAPI();
- if(!API){retryUI(L.unsupported);return}
+ if(!API){retryUI(entryText.fallback[lang],true);return}
  if(permissionTask){
   const gen=screenGeneration;
   $('mic').disabled=true;speechStatus(L.wait);
   permissionTask.then(ok=>{
-   if(signal.aborted||gen!==screenGeneration||$('quiz').hidden)return;
+   if(signal.aborted||gen!==screenGeneration||keyboard.active()||$('quiz').hidden)return;
    $('mic').disabled=false;
    if(ok)beginSpeech();else retryUI(permissionMessage(),true);
   });return;
@@ -1765,6 +1966,18 @@ function beginSpeech(automatic=false,retried=false){
   }
  });
 }
+const keyboard=attachAnswerInput({
+ $,L,lang,target,bind,signal,makeEvaluator,scoreAttempt,fitSpeech,speechStatus,
+ turn(){
+  const card=queue[index];
+  return {card,carry,revealed,pair:false,
+   enabled:mode==='speech'&&!$('quiz').hidden&&!!card&&advanceTimer===null};
+ },
+ interrupt(){
+  screenGeneration++;stopRecognition();stopAudio();hideSettings('quiz');$('audioNotice').hidden=true;
+  transcript(carry?.card===queue[index]?carry.text:'');syncTries();
+ }
+});
 $('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',stopRecognition);
 
 
@@ -1784,9 +1997,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V24';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V25';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V24':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V25':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
@@ -1828,7 +2041,7 @@ mount(saved?.target??preference('target',2),preference('lang',7),saved);
  let pending=null;
  function reset(){pending=null}
  function requestView(event){
-  if(event?.target?.closest?.('.navPair')||(appleMobile&&event?.target?.closest?.('#mic,#stopMic,#speechMode,#quizRequest,#homeRequest')))return;
+  if(event?.target?.closest?.('.navPair,#keyboardButton,#answerEntry')||(appleMobile&&event?.target?.closest?.('#mic,#stopMic,#speechMode,#quizRequest,#homeRequest')))return;
   if(document.hidden || document.fullscreenElement || document.webkitFullscreenElement ||
      window.matchMedia?.('(display-mode: fullscreen)').matches)return;
   if(pending && Date.now()-pending.time<1000)return;
@@ -1848,7 +2061,7 @@ mount(saved?.target??preference('target',2),preference('lang',7),saved);
  document.addEventListener('click',requestView,true);
  document.addEventListener('touchend',e=>{
   const control=e.target.closest?.('button,a,input,select,textarea,label,[role="button"]');
-  if(!control || control.disabled)requestView();
+  if(!e.target.closest?.('#keyboardButton,#answerEntry')&&(!control || control.disabled))requestView();
  },{capture:true,passive:true});
  requestView();
 })();
