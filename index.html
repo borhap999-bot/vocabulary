@@ -592,7 +592,37 @@ function relaxedCandidates(parts,prior){
  }
  return list;
 }
-// V25. The text field submits a single final candidate to the same turn evaluator as speech.
+// V27. Written answers match the card, independent of all speech recognition aliases.
+function evaluateTyped(target,card,text,carry){
+ // Normalize equivalent Unicode spellings. Keep letters, tone marks and punctuation.
+ const clean=value=>value.normalize('NFC').trim().replace(/\s+/gu,' ');
+ const key=clean(text);
+ if(target===1){
+  const choices=card.th.split('/').map(clean);
+  // The lesson puts a space between the season and อากาศ on the answer card.
+  const match=choices.some(v=>key===v||key===v.replace(/^(ฤดู.+?)(อากาศ)/,'$1 $2'));
+  return match?{answer:key}:{wrong:key};
+ }
+ const [base,present]=card.ko.split('-').map(clean);
+ if(!present){
+  // A slash lists alternatives. The side named in parentheses is also a valid answer.
+  const choices=base.split('/').flatMap(v=>{
+   const item=clean(v),side=item.match(/^(.+?)\s*\(([^()]+)\)$/);
+   return side?[item,clean(side[1]),clean(side[2])]:[item];
+  });
+  return choices.includes(key)?{answer:key}:{wrong:key,typedBase:false};
+ }
+ // Only whole forms can be submitted separately. A previously credited spoken
+ // base may be completed by typing the exact present form, and vice versa.
+ const saved=carry?.card===card&&(carry.baseDone||clean(carry.text)===base);
+ if(key===base+' '+present||key===base+present||(saved&&key===present))
+  return {answer:base+' '+present};
+ if(key===base)return {prefix:base};
+ const typedBase=!!saved||key.startsWith(base+' ')||
+  (key.startsWith(base)&&key.slice(base.length).startsWith(present[0]));
+ return {wrong:saved&&!key.startsWith(base)?base+' '+key:key,typedBase};
+}
+
 const entryText={
  keyboard:['พิมพ์คำตอบ','키보드로 입력','Type your answer','キーボードで入力','用键盘输入','用鍵盤輸入','Nhập bằng bàn phím'],
  answer:['พิมพ์คำตอบ','답을 입력하세요','Type your answer','答えを入力','输入答案','輸入答案','Nhập câu trả lời'],
@@ -606,7 +636,7 @@ const entryText={
  thai:['พิมพ์เป็นภาษาไทย','태국어로 입력해 주세요.','Type in Thai.','タイ語で入力してください。','请用泰语输入。','請用泰語輸入。','Hãy nhập bằng tiếng Thái.'],
  fallback:['ใช้ไมค์ไม่ได้ใช่ไหม แตะไอคอนแป้นพิมพ์เพื่อพิมพ์คำตอบได้เลย','마이크를 쓸 수 없으면 키보드 아이콘을 눌러 입력하세요.','If the mic is unavailable, tap the keyboard icon to type.','マイクが使えないときはキーボードのアイコンをタップしてください。','麦克风无法使用时，请点键盘图标输入。','麥克風無法使用時，請點鍵盤圖示輸入。','Nếu không dùng được mic, hãy nhấn biểu tượng bàn phím để nhập.']
 };
-function attachAnswerInput({$,L,lang,target,bind,signal,turn,interrupt,makeEvaluator,scoreAttempt,fitSpeech,speechStatus}){
+function attachAnswerInput({$,L,lang,target,bind,signal,turn,interrupt,scoreAttempt,fitSpeech,speechStatus}){
  const box=$('transcript'),root=$('quiz'),skip=$('skipSpeech');
  const labels=Object.fromEntries(Object.entries(entryText).map(([k,v])=>[k,v[lang]]));
  box.insertAdjacentHTML('beforeend',`
@@ -699,7 +729,7 @@ function attachAnswerInput({$,L,lang,target,bind,signal,turn,interrupt,makeEvalu
   const text=field.value.trim();
   if(!text)return;
   const prior=carry?.card===card?carry.text:'';
-  const outcome=makeEvaluator(card,prior)(asFinal([[{transcript:text}]]),true);
+  const outcome=evaluateTyped(target,card,text,carry);
   // A partially correct pair must never start another microphone session here.
   const handled=scoreAttempt(card,prior,outcome,true,true);
   if(!handled){
@@ -1317,7 +1347,9 @@ function scoreAttempt(card,prior,outcome,complete,automatic){
  const prefix=complete?outcome.prefix:outcome.baseWord;
  if(prefix){followPrefix(card,prefix,prior,automatic);return true}
  if(!complete||!outcome.wrong)return false;
- if(!revealed&&(spokenBaseSaved(card)||containsBase(card,outcome.wrong)))keepDictionaryForm(card);
+ // A misspelled typed base must never be credited by the phonetic matcher.
+ const retainBase=outcome.typedBase??(spokenBaseSaved(card)||containsBase(card,outcome.wrong));
+ if(!revealed&&retainBase)keepDictionaryForm(card);
  else carry=null;
  transcript(outcome.wrong);wrongAnswer();
  if(target===1&&/^ฤดู.+?อากาศ/.test(card.th)&&!revealed)speechStatus(L.both,'bad');
@@ -1414,10 +1446,10 @@ function beginSpeech(automatic=false,retried=false){
  });
 }
 const keyboard=attachAnswerInput({
- $,L,lang,target,bind,signal,makeEvaluator,scoreAttempt,fitSpeech,speechStatus,
+ $,L,lang,target,bind,signal,scoreAttempt,fitSpeech,speechStatus,
  turn(){
   const card=queue[index];
-  return {card,carry,revealed,pair:!!(card&&requiredSpeechForms(card)),
+  return {card,carry,revealed,pair:!!card?.ko.includes('-'),
    enabled:mode==='speech'&&!$('quiz').hidden&&!!card&&answerTimer===null};
  },
  interrupt(){
@@ -1961,7 +1993,7 @@ function beginSpeech(automatic=false,retried=false){
  });
 }
 const keyboard=attachAnswerInput({
- $,L,lang,target,bind,signal,makeEvaluator,scoreAttempt,fitSpeech,speechStatus,
+ $,L,lang,target,bind,signal,scoreAttempt,fitSpeech,speechStatus,
  turn(){
   const card=queue[index];
   return {card,carry,revealed,pair:false,
@@ -1991,9 +2023,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V26';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V27';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V26':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V27':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
