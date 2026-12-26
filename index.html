@@ -70,6 +70,129 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
  #quiz.koMulti.speaking {padding-top:2px;padding-bottom:2px!important}
  #quiz.koMulti.speaking #controlGrid {grid-template-rows:repeat(3,var(--row,44px)) 33px}
 }
+/* Keep V22's home, navigation, and card palette. */
+.mode-picker.threeModes{grid-template-columns:.95fr 1.04fr 1.11fr;gap:2px}
+.mode-picker.threeModes button{min-width:0;font-size:clamp(12px,3.76vw,16px);letter-spacing:-.025em;gap:clamp(3px,1vw,7px);line-height:1.24;padding:6px 1px;word-break:keep-all}
+.mode-picker.threeModes button svg{width:clamp(16px,5.1vw,21px);height:clamp(16px,5.1vw,21px);flex:none}
+.mode-picker.threeModes:lang(ko) button{white-space:nowrap}
+.mode-picker.threeModes:lang(th) button,.mode-picker.threeModes:lang(vi) button{font-size:clamp(12px,3.5vw,16px)}
+#quiz:not(.arrange) .sOnly,#quiz.arrange :is(#controlGrid,#thai,#answer,#transcript,#quizPermissionHelp,#audioNotice,#speechBox,#answerArea),#quiz.arrange>.sr{display:none!important}
+#quiz.arrange{--s-gap:clamp(9px,1.8vh,16px);--s-chip:clamp(46px,6.8vh,58px);--s-card:clamp(60px,9.1vh,80px);--s-btn:clamp(49px,7vh,61px);padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+#quiz.arrange #practiceHeader{margin-bottom:clamp(7px,1.55vh,14px)}
+#quiz.arrange #practiceHeader strong{font-size:clamp(16px,4.55vw,19px);gap:6px}
+#quiz.arrange #practiceHeader .rabbit{width:49px;max-height:44px}
+#quiz.arrange .meta{margin-bottom:7px}
+#quiz.arrange #deckName{font-size:clamp(16px,4.5vw,19px)}
+#quiz.arrange #position{font-variant-numeric:tabular-nums}
+#quiz.arrange #progress{height:7px;margin-bottom:var(--s-gap)}
+#quiz#quiz.arrange .panel{padding:12px 12px 15px;margin-bottom:var(--s-gap)}
+#quiz.arrange .panel #photo.photo{width:auto;max-width:100%;height:auto;max-height:31vh;max-height:31svh;margin:auto;border-radius:16px;object-fit:contain}
+#orderFace{padding-inline:1px}
+#orderCaption{font-size:clamp(14px,4.2vw,18px);font-weight:650;color:#533b32;margin-top:8px;line-height:1.42;text-wrap:balance;word-break:keep-all}
+#orderMessage{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-weight:700;font-size:clamp(15px,4.25vw,19px);letter-spacing:-.025em;line-height:1.35;min-height:1.5em;margin:clamp(10px,1.9vh,18px) 0 clamp(9px,1.6vh,14px);text-wrap:balance;word-break:keep-all}
+#orderCaption:not([hidden])+#orderMessage{font-size:14px;font-weight:600;margin:6px 0 10px;color:var(--mut)}
+#quiz.arrange[data-order=yes] #orderMessage{color:#007650;font-weight:800}
+#quiz.arrange[data-order=no] #orderMessage{color:#bd243c;font-weight:700}
+#orderMessage svg{width:21px;height:21px;stroke-width:2.2;flex:none}
+#quiz.arrange [data-tone="0"]{--t:#deebff;--c:#285cbb}
+#quiz.arrange [data-tone="1"]{--t:#eee5ff;--c:#7541b9}
+#quiz.arrange [data-tone="2"]{--t:#ffebcb;--c:#a65307}
+#quiz.arrange [data-tone="3"]{--t:#d5f3e8;--c:#117963}
+#orderSlots{display:flex;align-items:stretch;gap:clamp(4px,1.4vw,8px);font-size:var(--fit,clamp(15px,4.6vw,23px));font-weight:750;line-height:1.2;letter-spacing:-.025em}
+#quiz.arrange #orderSlots>*{display:flex;justify-content:center;align-items:center;min-height:var(--s-chip);padding:0 5px;border-radius:12px;white-space:nowrap;font:inherit;letter-spacing:inherit;flex:1 0 auto;word-break:keep-all}
+#quiz.arrange #orderSlots .sBlank{flex:1 1 0;min-width:9%;color:#9c7967;border:1.6px dashed #ddc8b7;background:#fffcf8;font-size:16px}
+#quiz.arrange #orderSlots .sBlank.current{border-color:#cc7459;color:var(--a);background:#fff5ed}
+#quiz.arrange #orderSlots .sFilled{background:var(--t);color:var(--ink);box-shadow:inset 0 -2px #00000008}
+#quiz.arrange #orderSlots.twoLines{display:grid;grid-template-columns:1fr 1fr}
+#quiz.arrange #orderSlots.twoLines>*{min-height:42px}
+#orderExample{font-size:12px;color:var(--mut);line-height:1.5;margin:10px 0 0}
+#orderExample b{display:block;color:var(--ink);font-size:clamp(15px,4.7vw,20px);word-break:keep-all}
+#orderBank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vh,12px)}
+#quiz.arrange #orderBank button{position:relative;min-width:0;min-height:var(--s-card);font-size:clamp(19px,5.6vw,25px);padding:6px 0;border-radius:18px;color:var(--ink);font-weight:760;line-height:1.25;letter-spacing:-.025em;background:var(--t);box-shadow:inset 0 -3px #00000009;-webkit-tap-highlight-color:transparent}
+#orderBank .orderTile svg{display:none}
+#quiz.arrange #orderBank button[aria-pressed=true]{box-shadow:none;background:#fffdf9;color:#9a7d6d;border:1.5px dashed #dfcdbf}
+#orderBank button[aria-pressed=true] svg{display:block;position:absolute;top:5px;right:5px;width:16px;height:16px;stroke-width:2.5;color:var(--c)}
+#orderHappy{display:block;width:100%;height:auto;max-height:23vh;margin:0 auto;object-fit:contain;border-radius:20px}
+#orderActions{display:grid;grid-template-columns:1fr 1.62fr;gap:10px;margin-top:var(--s-gap)}
+#quiz.arrange #orderActions button{font-size:clamp(15px,4.25vw,18px);min-height:var(--s-btn);padding:8px 3px;gap:6px;line-height:1.4;color:#fff;background:#008458;letter-spacing:-.02em}
+#quiz.arrange #orderActions button:disabled{cursor:default}
+#quiz.arrange #orderActions #orderReset{background:#ffe6d5;color:#a53c24}
+#quiz.arrange #orderActions #orderReset:disabled{color:#916452;background:#fae9dd}
+#quiz.arrange #orderActions #orderCheck:disabled{background:#d5eee4;color:#38705d}
+#quiz.arrange #orderActions #orderNext{grid-column:1/-1;font-size:clamp(16px,4.8vw,20px)}
+#orderHint{color:#805f54;line-height:1.45;text-wrap:balance;text-align:center;font-size:clamp(12px,3.5vw,15px);margin:clamp(9px,1.6vh,16px) 0 0;word-break:keep-all}
+#quiz.arrange button:not(:disabled):active{transform:translateY(1px);filter:brightness(.96)}
+@media (prefers-reduced-motion:no-preference){
+ .sFilled,#orderHappy:not([hidden]){animation:put-in .16s ease-out}
+ @keyframes put-in{0%{opacity:.7;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+}
+@media (max-width:350px){
+ .mode-picker.threeModes button{font-size:12px;gap:2px}
+ .mode-picker.threeModes button svg{width:15px;height:15px}
+ .mode-picker.threeModes:not(:lang(ko)) button svg{display:none}
+ #quiz.arrange #orderActions button{gap:4px;font-size:14px}
+ #quiz.arrange #orderActions svg{width:17px}
+ #quiz.arrange #orderSlots>*{padding-inline:4px}
+ #quiz.arrange #orderBank button{font-size:18px}
+}
+@media(max-height:740px){
+ #quiz.arrange{--s-gap:10px;--s-card:clamp(50px,8.7vh,64px);--s-btn:47px;--s-chip:45px;padding-top:1px}
+ #quiz.arrange #practiceHeader{margin-bottom:6px}
+ #quiz#quiz.arrange .panel{padding:9px 10px 11px}
+ #quiz.arrange .panel #photo.photo{max-height:30vh;max-height:30svh}
+ #orderMessage{margin:9px 0}
+ #orderHint{margin-top:8px}
+}
+@media(max-height:650px){
+ #quiz.arrange{--s-gap:7px;--s-card:clamp(45px,8.5vh,54px);--s-btn:44px;--s-chip:43px}
+ #quiz.arrange #practiceHeader{margin-bottom:4px}
+ #quiz.arrange .meta{margin-bottom:4px}
+ #quiz.arrange .panel #photo.photo{max-height:27vh;max-height:27svh}
+ #orderBank{gap:7px}
+ #orderMessage{margin:6px 0}
+ #orderHint{margin-top:6px}
+ #orderCaption:not([hidden])+#orderMessage{margin:3px 0}
+ #orderCaption{margin-top:4px}
+}
+@media(max-height:590px){
+ #quiz.arrange .panel #photo.photo{max-height:24vh;max-height:24svh}
+ #orderHint{display:none}
+}
+@media (max-height:669px) and (orientation:portrait){
+ body.b:has(.threeModes):has(#home:not([hidden])){padding-top:max(5px,env(safe-area-inset-top,0px))}
+ body.b:has(.threeModes) #appHeader{margin-bottom:6px}
+ #home:has(.threeModes) .study{margin-bottom:7px}
+ #home:has(.threeModes) .hero{padding-block:9px;margin-bottom:8px}
+ #home:has(.threeModes) #homeHint{margin-block:7px}
+ #home:has(.threeModes) .menu{gap:7px}
+ #home:has(.threeModes) .menu .deck{min-height:98px;padding-block:5px}
+ #home:has(.threeModes) .menu .deck:nth-child(n+7){min-height:79px}
+ #home:has(.threeModes) .menu .deck small{margin-top:1px}
+ #home:has(.threeModes) .menu .emoji{width:30px;height:30px;margin-bottom:2px}
+ #home:has(.threeModes) .menu .emoji svg{max-width:29px;max-height:29px}
+ #home:has(.threeModes) #version{margin-top:6px;font-size:12px}
+}
+@media (max-height:605px) and (orientation:portrait){
+ #home:has(.threeModes) .lang{padding:2px}
+ #home:has(.threeModes) .lang button{min-height:30px}
+ #home:has(.threeModes) .hero{padding-block:7px;margin-bottom:6px}
+ #home:has(.threeModes) .hero h1{margin:0 0 3px;font-size:18px}
+ #home:has(.threeModes) .hero .info{font-size:12.5px}
+ .threeModes.mode-picker{padding:3px}
+ .mode-picker.threeModes button{min-height:40px}
+ #home:has(.threeModes) .menu .deck .level,#home:has(.threeModes) .menu .deck strong{font-size:13px;line-height:1.33}
+ #home:has(.threeModes) .menu .deck{min-height:90px;padding-block:4px}
+ #home:has(.threeModes) .menu .deck:nth-child(n+7){min-height:70px}
+ #home:has(.threeModes) .menu .deck small{font-size:12px}
+}
+
+
+/* Keep both cells laid out while the recognizer fills the answer one form at a time. */
+#quiz.speaking #answer.masked.twoForms[data-spoken]>.pair>span:first-child>span,
+#quiz.speaking #answer.masked.twoForms[data-spoken="both"]>.pair>span:last-child>span {
+ visibility:visible;
+ color:var(--a)
+}
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
  const split=str.indexOf(':'),size=Number(str.slice(0,split)),bytes=new Uint8Array(size);
@@ -554,6 +677,299 @@ function relaxedCandidates(parts,prior){
  }
  return list;
 }
+/* Scene for completed sentences. Times are in milliseconds, coordinates in the original 638 × 236 artwork. */
+function drawSentencePraise(ctx, time){
+ const t=time, pi=Math.PI, τ=pi*2;
+ const ink='#503530', fur='#fffefa', peach='#ffad98', mint='#65b9ae', jade='#479d92', amber='#f78b2b', gold='#ffb43d', rose='#f37660';
+ const smooth=(a,b)=>{const v=Math.min(1,Math.max(0,(t-a)/(b-a)));return v*v*(3-2*v)};
+ const bell=(a,b,c)=>smooth(a,b)-smooth(b,c);
+ const sine=(a,b)=>Math.sin(pi*smooth(a,b));
+ const lerp=(a,b,x)=>a+(b-a)*x;
+ const move=(x,y,angle=0,sx=1,sy=sx)=>{ctx.save();ctx.translate(x,y);ctx.rotate(angle*pi/180);ctx.scale(sx,sy)};
+ function path(d,fill=fur,w=4.8,color=ink){
+  const p=typeof d==='string'?new Path2D(d):d;
+  if(fill){ctx.fillStyle=fill;ctx.fill(p)}
+  if(w>0){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke(p)}
+ }
+ function line(d,w=4.8,color=ink){path(d,null,w,color)}
+ function oval(x,y,rx,ry,col,w=0){
+  const p=new Path2D();p.ellipse(x,y,rx,ry,0,0,τ);path(p,col,w);
+ }
+ const dot=(x,y,size,c)=>oval(x,y,size,size,c);
+ function shine(x,y,r,col,rot=0){
+  if(r<.02)return;
+  move(x,y,rot,r/20);
+  path('M0 -21 Q3 -3 20 0 Q3 3 0 21 Q-3 3 -20 0 Q-3 -3 0 -21Z',col,0);
+  ctx.restore();
+ }
+ function heart(x,y,r,col,rot){
+  if(r<.02)return;
+  move(x,y,rot,r/16);
+  path('M0 13 C-4 10 -17 2 -16 -7 C-15 -16 -5 -17 0 -10 C6 -17 16 -15 16 -6 C16 2 6 10 0 13 Z',col,0);
+  ctx.restore();
+ }
+ ctx.save();
+ ctx.setTransform(ctx.canvas.width/638,0,0,ctx.canvas.height/236,0,0);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.fillStyle='#fff9ef';ctx.fillRect(0,0,638,236);
+ const bg=new Path2D('M47 0 H591 Q638 0 638 47 V236 H0 V47 Q0 0 47 0 Z');
+ ctx.clip(bg);
+ ctx.fillStyle='#ffebcf';ctx.fillRect(0,0,638,236);
+ path('M-1 160 Q83 113 235 236 H-1ZM638 146 Q539 124 395 236 H638Z','#ffdcad',0);
+ const prep=bell(25,161,311), jump=bell(162,402,625);
+ const lean=smooth(168,484),
+       lift=smooth(171,455),
+       drift=bell(550,751,1050),breath=bell(870,1240,1750),
+       settle=bell(399,594,801);
+ const burst=bell(310,505,937),after=bell(856,1100,1485);
+ shine(96,115,12+3*after,amber,2);
+ shine(162,55,16+4*burst-2*settle,'#70ac9e',12-22*burst);
+ dot(199,81,5.2,'#72ab9d');
+ dot(125,143,5,amber);
+ shine(202-9*lean,120-3*lean,18+5*burst+2*breath,amber,-6+11*burst);
+ shine(477+4*lean,66-3*lean,15+3*after,'#df8868',1);
+ shine(435+42*lean,92+20*lean,19-9*lean+4*after,amber,7+18*burst);
+ dot(518+7*lean,94,5,'#db7d60');
+ shine(545,135,13+4*burst,'#69ab9f',10-13*burst);
+ dot(575,162,5.1,'#69ab9f');
+ // Body and head have separate timing so that the ears trail the upward movement.
+ const hx=317-17*lean-3*jump+1.2*settle,
+       hy=157+10*prep-4.5*lift-8*jump+5*settle-3*drift+1.8*breath,
+       tilt=-5.5*lean-2.3*jump+2*settle-.9*drift;
+ move(316-11*lean,201+3*prep-4*jump);
+ path('M-55 55 C-58 3 -53 -37 0 -38 C39 -38 49 0 47 55Z');
+ ctx.restore();
+ move(hx,hy,tilt,1+.030*prep-.018*jump,1-.082*prep+.010*jump-.015*settle-.012*breath);
+ const flop=bell(71,244,416)*11-bell(246,424,615)*5+bell(425,601,846)*5-bell(632,825,1115)*1.9;
+ // Offset ear tips without opening a seam along the head.
+ const ea=flop-1.6*lean,eb=flop*.86+3.2*lean+1.8*drift;
+ const outline=new Path2D();
+ outline.moveTo(-51,-48);
+ outline.bezierCurveTo(-88-ea*1.16,-101+ea*.52,-74-ea*1.12,-145+ea*.9,-47-ea*.85,-119+ea*.58);
+ outline.bezierCurveTo(-32-ea*.7,-106+ea*.52,-24,-88,-20,-71);
+ outline.quadraticCurveTo(-2,-76,16,-71);
+ outline.bezierCurveTo(21,-91,30+eb*.65,-110+eb*.5,44+eb*.9,-121+eb*.62);
+ outline.bezierCurveTo(70+eb*1.12,-143+eb*.9,81+eb*1.16,-101+eb*.5,47,-49);
+ outline.bezierCurveTo(77,-15,86,13,67,31);
+ outline.bezierCurveTo(43,55,-47,56,-68,30);
+ outline.bezierCurveTo(-85,10,-76,-16,-51,-48);
+ outline.closePath();
+ path(outline);
+ line('M'+(-50-ea*.97)+' '+(-94+ea*.61)+' L-36 -63 M'+(46+eb*.97)+' '+(-94+eb*.61)+' L33 -63',10.5,'#ffbdad');
+ const happy=smooth(170,332);
+ const blink=bell(69,154,314);
+ for(const side of [-1,1]){
+  const x=side*32.4-1.6,y=-22.5-4*happy+2*prep;
+  const openness=Math.max(0,(1-happy)*(1-blink));
+  const grow=1+happy*.15+burst*.07;
+  oval(side*49-1,-7.6-3.7*happy,12.3*grow,6.5*grow,peach);
+  if(happy>.01){
+   ctx.save();ctx.globalAlpha=happy*.74;
+   const cheek=side*49-1;
+   line('M'+(cheek-3)+' -13 l-2 4 M'+(cheek+4)+' -13 l-2 4',2.35,'#ffece1');
+   ctx.restore();
+  }
+  if(openness>0.03 && happy<.01){
+   oval(x,y,5.6,8.6*openness,ink);
+   dot(x-1.5,y-3.3*openness,1.65*openness,'white');
+  }
+  const lid=happy<.01?1-openness:1;
+  if(lid>.01){
+    move(x,y+2*lid,0,lid,lid);
+    let p=new Path2D();
+    const wide=8.7+2*happy;
+    p.moveTo(-wide,1.6*happy);
+    p.bezierCurveTo(-4.7,-14*happy+1,4.7,-14*happy+1,wide,1.6*happy);
+    line(p,5.5);ctx.restore();
+  }
+ }
+ const smile=(smooth(214,395))*(1+.11*burst-.06*settle);
+ move(-1.6,-5-1.5*happy,0,1+.05*happy);
+ if(smile>.02){
+  move(0,0,0,1,smile);
+  const mouth=new Path2D('M-10 0 C-10 18 10 18 10 0 L0 -3 Z');
+  path(mouth,ink,2.8);ctx.clip(mouth);oval(0,11.9,9.2,6.9,'#ff937d');ctx.restore();
+ }
+ line('M-12 -3 Q-6 6 0 -5 Q6 6 12 -3',4.4);
+ ctx.restore();ctx.restore();
+ // Lift the near paw in an arc. The thumb opens a little after the wrist.
+ const press=bell(306,453,645), bob=bell(607,797,1080);
+ const reach=smooth(168,448);
+ const hand=smooth(195,439);
+ const thumb=smooth(263,425);
+ const bx=317-26*lift-2.6*jump+1.5*drift, by=186+6*prep+15*lift-5*jump+3*settle+1.4*breath;
+ const angle=6*lift+1.5*jump-1.3*settle;
+ const ax=393+30*reach+4*press+9*sine(171,453)-2*settle+1.2*bob;
+ const ay=201+6*prep-40*reach-11*press+6*settle-4*bob+1.4*breath;
+ const turn=-16*sine(171,411)-6*press+4*settle-2*bob;
+ const scale=1+.089*press-.04*settle+.034*bob;
+
+
+ const h=hand,f=thumb;
+ const ix=(a,b)=>lerp(a,b,h);
+ const A=[ix(-15.4,-32),ix(4.6,8)], B=[ix(1,7),ix(14.8,34)];
+ const joint=smooth(255,388);
+ if(hand>.005){
+  const a=turn*pi/180;
+  const pt=(x,y)=>[ax+scale*(x*Math.cos(a)-y*Math.sin(a)),ay+scale*(x*Math.sin(a)+y*Math.cos(a))];
+  const fore=new Path2D();
+  fore.moveTo(bx+34,by+5);
+  fore.quadraticCurveTo(...pt(-45,7+21*h),...pt(...A));
+  fore.lineTo(...pt(-9,4));fore.lineTo(...pt(...B));
+  fore.quadraticCurveTo(...pt(-9,22+39*h),bx+32,by+33);
+  fore.closePath();path(fore);
+ }
+ // The other paw keeps the place in the book.
+ move(bx,by,angle);
+ path('M-78 -17 Q-38 -19 0 -2 Q36 -19 78 -17 L72 89 L-72 89 Z',mint);
+ path('M0 1 Q35 -15 75.4 -14.5 L70.5 86 H0Z','#5eb0a4',0);
+ path('M-8 -2 Q-2 -1 0 1 L0 85 L-8 85Z','#51a699',0);
+ line('M0 -2 V88',4.5);
+ line('M-68 -9 Q-41 -9 -20 -3',3.1,'#91d4c7');
+ line('M62 -9 L68 -10',3.1,'#87cdbf');
+ move(-77,13,-4);
+ path('M-16 0 C-16 -8 -9 -15 0 -15 C10 -15 16 -7 16 1 C16 10 8 15 0 15 C-9 15 -16 9 -16 0Z');
+ ctx.restore();
+ ctx.restore();
+ // The curled fingers and the thumb are parts of a single paw.
+ move(ax,ay,turn,scale);
+ const P=new Path2D();
+ P.moveTo(...A);
+ P.quadraticCurveTo(ix(-16,-34),ix(2.5,1),ix(-16,-34),ix(0,-6));
+ P.bezierCurveTo(ix(-16,-33),ix(-5,-11),ix(-14,-26),ix(-9,-16),ix(-11,-23),ix(-11,-24));
+ P.bezierCurveTo(ix(-10,-19),ix(-12,-27)-8*f,ix(-8,-23),ix(-14,-23)-30*f,ix(-5,-20),ix(-14,-24)-35*f);
+ P.bezierCurveTo(ix(-2,-16),ix(-15,-25)-43*f,ix(1,-6),ix(-15,-24)-43*f,ix(4,-2),ix(-14,-21)-34*f);
+ P.bezierCurveTo(ix(5,2),ix(-14,-19)-27*f,ix(7,3),ix(-13,-21)-14*f,ix(8,1.5),ix(-12,-22));
+
+ P.lineTo(ix(8,22),ix(-12,-22));
+ P.bezierCurveTo(ix(11,35),ix(-10,-22),ix(14,39),ix(-7,-10),ix(15,30),ix(-4,-4));
+ P.bezierCurveTo(ix(16,40),ix(-2,1),ix(16.4,38),ix(4,12),ix(15,29),ix(5,15));
+ P.bezierCurveTo(ix(12,36),ix(10,25),ix(7,24),ix(15,34),ix(1,7),ix(14.8,34));
+
+ const contour=new Path2D(P);
+ const fold=new Path2D();fold.moveTo(...B);
+ for(const part of [P,fold]){
+  part.bezierCurveTo(ix(-7,-11),ix(15,34),ix(-13.4,-28),ix(11.5,24),...A);
+ }
+ P.closePath();path(P,fur,0);
+ line(contour);
+ if(joint<1){
+  ctx.save();ctx.globalAlpha=1-joint;line(fold);ctx.restore();
+ }
+ if(joint>.01){
+  const j=joint;
+  ctx.save();ctx.globalAlpha=j;
+  const detail=new Path2D();
+  detail.moveTo(ix(15,30),ix(-4,-4));
+  detail.quadraticCurveTo(ix(13,25),ix(-4,-3),ix(10,19),ix(-4,-3));
+  detail.moveTo(ix(15,29),ix(5,15));
+  detail.quadraticCurveTo(ix(13,23),ix(5,16),ix(9,18),ix(5,16));
+  detail.moveTo(...B);detail.lineTo(B[0]-6*j,B[1]-.6*j);
+  line(detail,4.1);ctx.restore();
+ }
+ ctx.restore();
+ // Small marks fan out from the raised thumb, then stay clear of it.
+ const ticks=.70*smooth(354,519)+.32*bell(344,488,752)+.19*bell(746,869,1167);
+ if(ticks>.01){
+  const extension=4*bell(340,647,916);
+  move(ax-10+turn*.94,ay-64*scale);
+  for(const [rot,len] of [[-31,12],[3,16],[39,13]]){
+   const from=15+extension;
+   move(0,0,rot);
+   line('M0 '+(-from)+' v'+(-len*ticks),5.7*ticks,rot===3?amber:'#f9a327');
+   ctx.restore();
+  }
+  ctx.restore();
+ }
+ const rise=smooth(295,1370), sparkle=bell(342,561,1107);
+ heart(176-19*rise,180-90*rise,15*bell(295,618,1330),rose,-13-7*rise);
+ const rise2=smooth(587,1680);
+ heart(514+6*rise2,187-62*rise2,11*bell(593,936,1672),rose,10+12*rise2);
+ shine(488+3*lean,158-3*lean,12*lift+3*burst+3*after,'#ffb639',6+14*sparkle);
+ shine(134,95,8*after,'#fffefa',22*after);
+ shine(187,182,11*lift+2*after,'#fffefa',9);
+ shine(449,68,10*bell(559,843,1265),'#fffefa',5+6*after);
+ ctx.restore();
+}
+
+/* Sentence preview. An item points to the existing artwork. The four units carry
+   their particles with them. The suggested reading comes first in each item. */
+function makeSentenceDecks(){
+ const groups=[
+  [
+   [2,15,'나는 친구들하고 축구를 해요','free','2031','ฉันเล่นฟุตบอลกับเพื่อน ๆ','I play soccer with my friends.','友達とサッカーをします。','我和朋友们一起踢足球。','我和朋友們一起踢足球。','Tôi đá bóng với các bạn.'],
+   [0,5,'저는 집에서 책을 읽어요','free','1302','ฉันอ่านหนังสือที่บ้าน','I read a book at home.','家で本を読みます。','我在家看书。','我在家看書。','Tôi đọc sách ở nhà.'],
+   [0,9,'저는 아침에 물을 마셔요','free','3210','ฉันดื่มน้ำตอนเช้า','I drink water in the morning.','朝、水を飲みます。','我早上喝水。','我早上喝水。','Tôi uống nước vào buổi sáng.']
+  ],[
+   [1,11,'학생이 친구에게 선물을 줘요','free','1320','นักเรียนให้ของขวัญเพื่อน','A student gives a friend a present.','生徒が友達にプレゼントをあげます。','学生送礼物给朋友。','學生送禮物給朋友。','Một học sinh tặng quà cho bạn.'],
+   [1,10,'저는 호숫가에서 사진을 찍어요','free','3102','ฉันถ่ายรูปริมทะเลสาบ','I take pictures by the lake.','湖のほとりで写真を撮ります。','我在湖边拍照。','我在湖邊拍照。','Tôi chụp ảnh bên hồ.'],
+   [1,16,'저는 바다에서 수영을 해요','free','2310','ฉันว่ายน้ำในทะเล','I swim in the sea.','海で泳ぎます。','我在海里游泳。','我在海裡游泳。','Tôi bơi ở biển.']
+  ],[
+   [2,11,'저는 공원에서 그림을 그려요','free','3021','ฉันวาดรูปในสวนสาธารณะ','I draw a picture in the park.','公園で絵を描きます。','我在公园画画。','我在公園畫畫。','Tôi vẽ tranh ở công viên.'],
+   [2,8,'저는 수영장에서 수영을 배워요','free','2130','ฉันเรียนว่ายน้ำที่สระว่ายน้ำ','I learn to swim at the pool.','プールで水泳を習います。','我在游泳池学游泳。','我在游泳池學游泳。','Tôi học bơi ở hồ bơi.'],
+   [2,18,'학생들이 교실을 깨끗이 청소해요','adv','1302','นักเรียนช่วยกันทำความสะอาดห้องเรียนจนสะอาด','The students clean the classroom thoroughly.','生徒たちが教室をきれいに掃除します。','学生们把教室打扫得很干净。','學生們把教室打掃得很乾淨。','Các học sinh dọn lớp học thật sạch sẽ.']
+  ],[
+   [3,3,'이 호박은 아주 커요','noun','2130','ฟักทองลูกนี้ใหญ่มาก','This pumpkin is very big.','このカボチャはとても大きいです。','这个南瓜很大。','這個南瓜很大。','Quả bí ngô này rất to.'],
+   [3,4,'이 피자는 정말 맛있어요','noun','3012','พิซซ่านี้อร่อยจริง ๆ','This pizza is really delicious.','このピザは本当においしいです。','这个比萨饼真好吃。','這個披薩真好吃。','Bánh pizza này ngon thật.'],
+   [3,5,'이 책은 정말 재미있어요','noun','1203','หนังสือเล่มนี้สนุกจริง ๆ','This book is really interesting.','この本は本当に面白いです。','这本书真有趣。','這本書真有趣。','Cuốn sách này thật thú vị.']
+  ],[
+   [4,5,'저 가방은 너무 비싸요','noun','2301','กระเป๋าใบนั้นแพงเกินไป','That bag is too expensive.','あのかばんは高すぎます。','那个包太贵了。','那個包太貴了。','Chiếc túi kia đắt quá.'],
+   [4,11,'이 문제는 정말 어려워요','noun','1023','โจทย์ข้อนี้ยากจริง ๆ','This question is really difficult.','この問題は本当に難しいです。','这道题真难。','這道題真難。','Câu này thật khó.'],
+   [4,19,'이 음식은 너무 매워요','noun','3210','อาหารจานนี้เผ็ดเกินไป','This dish is too spicy.','この料理は辛すぎます。','这道菜太辣了。','這道菜太辣了。','Món ăn này cay quá.']
+  ],[
+   [5,5,'이 상자는 너무 무거워요','noun','3021','กล่องนี้หนักเกินไป','This box is too heavy.','この箱は重すぎます。','这个箱子太重了。','這個箱子太重了。','Cái hộp này nặng quá.'],
+   [5,10,'제 방은 아주 깨끗해요','noun','1032','ห้องของฉันสะอาดมาก','My room is very clean.','私の部屋はとてもきれいです。','我的房间很干净。','我的房間很乾淨。','Phòng của tôi rất sạch.'],
+   [5,16,'이 케이크는 정말 달아요','noun','2103','เค้กชิ้นนี้หวานจริง ๆ','This cake is really sweet.','このケーキは本当に甘いです。','这个蛋糕真甜。','這個蛋糕真甜。','Bánh kem này ngọt thật.']
+  ],[
+   [6,0,'오늘은 하늘이 아주 맑아요','adv','1320','วันนี้ท้องฟ้าแจ่มใสมาก','The sky is very clear today.','今日は空がとても澄んでいます。','今天天空很晴朗。','今天天空很晴朗。','Hôm nay trời rất trong.'],
+   [6,2,'지금 비가 많이 와요','adv','3201','ตอนนี้ฝนตกหนัก','It is raining heavily now.','今、雨がたくさん降っています。','现在雨下得很大。','現在雨下得很大。','Bây giờ trời mưa to.'],
+   [6,9,'겨울에는 눈이 많이 와요','adv','2031','ฤดูหนาวหิมะตกหนัก','It snows a lot in winter.','冬には雪がたくさん降ります。','冬天经常下大雪。','冬天經常下大雪。','Mùa đông tuyết rơi nhiều.']
+  ],[
+   [7,0,'고양이가 의자 위에 있어요','loc','3210','แมวอยู่บนเก้าอี้','The cat is on the chair.','猫が椅子の上にいます。','猫在椅子上。','貓在椅子上。','Con mèo ở trên ghế.'],
+   [7,1,'고양이가 의자 밑에 있어요','loc','2301','แมวอยู่ใต้เก้าอี้','The cat is under the chair.','猫が椅子の下にいます。','猫在椅子下。','貓在椅子下。','Con mèo ở dưới ghế.'],
+   [7,6,'고양이가 집 안에 있어요','loc','1302','แมวอยู่ในบ้าน','The cat is inside the house.','猫が家の中にいます。','猫在屋里。','貓在屋裡。','Con mèo ở trong nhà.']
+  ]
+ ];
+ return groups.map(g=>g.map(([deck,card,model,rule,order,th,en,ja,cn,tw,vi])=>({
+  img:data[0][deck].cards[card].img,model,words:model.split(' '),rule,order:[...order].map(Number),captions:[th,'',en,ja,cn,tw,vi]
+ })));
+}
+function acceptableOrder(q,placed){
+ if(placed.length!==4||new Set(placed).size!==4||placed[3]!==3)return false;
+ // Nonfinal phrase order in Korean is flexible. Keep determiner+noun and spatial units together.
+ if(q.rule==='loc')return placed.indexOf(1)+1===placed.indexOf(2);
+ if(q.rule==='noun')return placed.indexOf(0)+1===placed.indexOf(1);
+ if(q.rule==='adv')return placed[2]===2 || placed.join('')==='0213';
+ return true;
+}
+
+function sentenceCopy(lang){
+ const columns={
+ mode:['เรียงประโยค','문장 만들기','Sentences','文作り','组句','組句','Xếp câu'],
+ home:['แตะคำตามลำดับเพื่อสร้างประโยค','단어를 순서대로 눌러 문장을 만들어 보세요.','Tap the words in order to make a sentence.','単語を順番に押して文を作りましょう。','按顺序点选词语，组成句子。','依序點選詞語，組成句子。','Chạm vào các từ theo thứ tự để tạo câu.'],
+ task:['แตะคำตามลำดับ','단어를 순서대로 눌러 보세요.','Tap the words in order.','単語を順番に押しましょう。','请按顺序点选词语。','請依序點選詞語。','Chạm vào các từ theo đúng thứ tự.'],
+ retry:['เรียงใหม่','다시 놓기','Reset','やり直す','重排','重排','Xếp lại'],
+ check:['ตรวจคำตอบ','정답 확인','Check answer','答え合わせ','检查答案','檢查答案','Kiểm tra'],
+ remove:['แตะคำที่วางไว้เพื่อเอาออก','놓은 단어를 다시 누르면 취소할 수 있어요.','Tap a placed word to remove it.','選んだ単語をもう一度押すと戻せます。','再点一次就能取消选择。','再點一次就能取消選取。','Chạm lại vào từ đã chọn để bỏ từ đó.'],
+ end:['ลองวาง “%” ไว้ท้ายประโยค','‘%’를 맨 끝에 놓아 보세요.','Try putting “%” last.','「%」を最後に置きましょう。','试着把“%”放在最后。','試著把「%」放在最後。','Thử đặt “%” ở cuối câu.'],
+ pair:['ลองวาง “%” ติดกันตามลำดับนี้','‘%’ 순서로 붙여 보세요.','Try keeping “%” together in this order.','「%」の順に並べてみましょう。','试着按“%”的顺序放在一起。','試著照「%」的順序排在一起。','Hãy thử xếp “%” liền nhau theo thứ tự này.'],
+ yes:['ถูกต้องเลย!','정답이에요!','Correct!','正解です！','答对了！','答對了！','Đúng rồi!'],
+ next:['ข้อถัดไป','다음 문제','Next question','次の問題','下一题','下一題','Câu tiếp theo'],
+ finish:['ดูผล','결과 보기','See results','結果を見る','查看结果','查看結果','Xem kết quả'],
+ all:['เรียงครบทุกประโยคแล้ว!','모든 문장을 완성했어요!','All sentences complete!','すべての文が完成しました！','所有句子都完成了！','所有句子都完成了！','Đã hoàn thành tất cả các câu!'],
+ your:['ประโยคของฉัน','내 문장','My sentence','作った文','我的句子','我的句子','Câu của tôi'],
+ bank:['คำที่ให้มา','주어진 단어','Word bank','単語','词语','詞語','Các từ cho sẵn'],
+ other:['อีกแบบหนึ่ง','이렇게도 말해요','Another way to say it','別の言い方','也可以这样说','也可以這樣說','Cách nói khác']
+ };
+ return Object.fromEntries(Object.entries(columns).map(([k,v])=>[k,v[lang]]));
+}
+const sLine=s=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+s+'</svg>';
+const orderPen=sLine('<path d="m14.5 5.5 4 4M4 16l-.8 4.8L8 20 20.5 7.5a2.8 2.8 0 0 0-4-4Z M12 21h9"/>');
+const orderCheck=sLine('<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/>');
+const orderReset=sLine('<path d="M4 10a8.2 8.2 0 1 1 1.6 7.5M4 4v6h6"/>');
+const orderTick=sLine('<path d="m5 12 4 4 10-10"/>');
+const sSets=makeSentenceDecks();
+
 function run0({DECKS,L,lang,locale,same,target,bind,signal,state,initialMode}){let observer;
 const $=id=>document.getElementById(id); let deck=null,lessonSize=0,queue=[],miss=[],index=0,round=1,revealed=false,mode="memory",recognition=null,recognitionTimer=null,micPermission="unknown",permissionTask=null,screenGeneration=0, audioTimer=null, audioWatch=null;
 function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -590,7 +1006,8 @@ let lastState=null;
 const pendingBack=[];
 function copyState(){const item=snapshot();item.miss=miss.slice();return item}
 function snapshot(){
- return {target,vocab20:true,page,depth,mode,deckId:DECKS.indexOf(deck),lessonSize,queue,miss,index,round,revealed,
+ return {target,vocab20:true,arrangement:mode==="sentence"?{...arrangement,bank:arrangement.bank.slice(),picked:arrangement.picked.slice()}:null,page,depth,mode,deckId:DECKS.indexOf(deck),lessonSize,queue,miss,index,round,revealed,
+ baseDone:mode==='speech'&&page==='quiz'&&!revealed&&spokenBaseSaved(queue[index]),
  failures,heard:$('heard').textContent,grade:$('speechStatus').classList.contains('verdict')?$('speechStatus').classList.contains('wrong')?'wrong':'ok':''};
 }
 function savePage(){
@@ -616,12 +1033,19 @@ function restorePage(state){
  page=state.page;depth=state.depth;deck=DECKS[state.deckId];queue=state.queue.map(currentKoreanCard);miss=state.miss.map(currentKoreanCard);round=state.round;index=state.index;
  lessonSize=state.lessonSize??(round===1?queue.length:(data[target][state.deckId]?.cards.length||0));
  revealed=false;
+ if(mode==='sentence'&&page!=='home'){
+   if(page==='result')sentenceResult();else showSentence(false,state.arrangement);
+   return;
+ }
  if(page==='result')finish();
  else {
  screen(page);
  if(page==='quiz'){
  render();failures=state.failures||0;syncTries();transcript(state.heard);
  if(state.revealed)reveal(false);
+ else if(state.baseDone&&mode==='speech'&&requiredSpeechForms(queue[index])){
+  keepDictionaryForm(queue[index]);syncTries();speechStatus(L.continue);
+ }
  if(state.grade)verdict(state.grade==='ok');
  }
  }
@@ -664,8 +1088,8 @@ function showStage(learned,total){
  }
  resultFrame=requestAnimationFrame(tick);
 }
-function screen(name){clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
-function start(d){savePage();stopAudio();deck=d;round=1;queue=shuffle(d.cards);lessonSize=queue.length;miss=[];index=0;screen('quiz');render();enter('quiz')}
+function screen(name){stopPraise();clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
+function start(d){if(mode==="sentence")return beginSentences(d,page==="result");savePage();stopAudio();deck=d;round=1;queue=shuffle(d.cards);lessonSize=queue.length;miss=[];index=0;screen('quiz');render();enter('quiz')}
 function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);const prompt=$('thai');prompt.textContent=same?'':words[c.idx][lang];prompt.lang=locale;prompt.style.fontSize=prompt.textContent.length>16?'19px':'';$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
 prepareSolution(c.ko);if(mode==='speech'&&requiredSpeechForms(c)&&speechAPI())speechStatus(L.pair);
 syncTries()}
@@ -752,6 +1176,7 @@ function currentKoreanCard(c){
 
 function prepareSolution(value){
  const el=$('answer');
+ el.removeAttribute('data-spoken');
  el.setAttribute('aria-hidden','true');
  el.classList.toggle('masked',true);
  el.hidden=false;
@@ -810,7 +1235,7 @@ function settleSpeech(){if(voiceBox.classList.contains('listening'))transcript(h
 if(window.ResizeObserver)(observer=new ResizeObserver(fitSpeech)).observe(voiceBox);
 else bind(window,'resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
-function reveal(playNow=true){carry=null;if(revealed)return;revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
+function reveal(playNow=true){carry=null;if(revealed)return;$('answer').removeAttribute('data-spoken');revealed=true;$('answer').classList.toggle('masked',false);$('answer').setAttribute('aria-hidden','false');syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;$('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;$('micText').textContent=L.practice;speechStatus('');$('memoryActions').hidden=false;updateMissCount();if(!restoring)enter('quiz');if(playNow!==false&&autoVoice)speak(true)}
 function skipSpeech(){
  if(mode!=='speech'||revealed||$('quiz').hidden||!queue[index])return;
  stopRecognition();reveal();
@@ -825,12 +1250,201 @@ function finish(){stopAudio();screen('result');const total=lessonSize, learned=t
  $('resultTitle').textContent=miss.length?L.done:L.perfect;showStage(learned,total);$('retry').textContent=L.retry+' ('+miss.length+')';showResultText(L,lang,miss.length,justUnlocked);$('retry').hidden=!miss.length;if(!restoring)enter('result')}
 function retry(){if(!miss.length)return;savePage();queue=shuffle(miss);miss=[];index=0;round++;screen('quiz');render();enter('quiz')}
 function goHome(){if(page==='home')return;savePage();stopRecognition();stopAudio();revealed=false;screen('home');enter('home')}
+let praiseFrame=0;
+function stopPraise(){
+ if(praiseFrame)cancelAnimationFrame(praiseFrame);
+ praiseFrame=0;
+}
+function showPraise(done){
+ stopPraise();
+ const art=$('orderHappy');
+ art.hidden=!done;
+ if(!done)return;
+ const c=art.getContext('2d');
+ if(!c){art.hidden=true;return}
+ const end=1760;
+ if(restoring || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  drawSentencePraise(c,end);
+  return;
+ }
+ const start=performance.now();
+ function tick(now){
+  praiseFrame=0;
+  if(art.hidden || !art.isConnected || $('quiz').hidden)return;
+  const ms=Math.min(end,Math.max(0,now-start));
+  drawSentencePraise(c,ms);
+  if(ms<end)praiseFrame=requestAnimationFrame(tick);
+ }
+ tick(start);
+}
+signal.addEventListener('abort',stopPraise,{once:true});
+const labels=sentenceCopy(lang);
+const $q=document.querySelector.bind(document);
+let arrangement={bank:[],picked:[],status:'idle'};
+const modes=$q('#home .mode-picker');
+modes.classList.add('threeModes');
+modes.insertAdjacentHTML('beforeend','<button type="button" id="sentenceMode" aria-pressed="false">'+orderPen+labels.mode+'</button>');
+$('sentenceMode').onclick=()=>setMode('sentence');
+$('practiceHeader').querySelector('.rabbit').insertAdjacentHTML('beforebegin','<strong id="orderTitle">'+orderPen+labels.mode+'</strong>');
+$('photo').insertAdjacentHTML('afterend',`
+ <div class="sOnly" id="orderFace">
+  <div id="orderCaption"></div>
+  <div id="orderMessage" role="status" aria-live="polite"></div>
+  <div id="orderSlots" role="group" aria-label="${labels.your}" lang="ko"></div>
+  <div id="orderExample" hidden></div>
+ </div>`);
+$('controlGrid').insertAdjacentHTML('afterend',`
+ <div class="sOnly" id="orderTools">
+  <div id="orderBank" role="group" aria-label="${labels.bank}" lang="ko"></div>
+  <canvas id="orderHappy" aria-hidden="true" hidden width="1276" height="472"></canvas>
+  <div id="orderActions">
+   <button type="button" id="orderReset">${orderReset}${labels.retry}</button>
+   <button type="button" id="orderCheck">${orderCheck}${labels.check}</button>
+   <button type="button" id="orderNext" hidden></button>
+  </div>
+  <p id="orderHint">${labels.remove}</p>
+ </div>`);
+const sQuestion=()=>sSets[DECKS.indexOf(deck)][index];
+function updateSentenceTopics(){
+ const chosen=mode==='sentence';
+ $('sentenceMode').setAttribute('aria-pressed',String(chosen));
+ $('quiz').classList.toggle('arrange',chosen);
+ $('orderTitle').hidden=!chosen;
+ if(!chosen)$('photo').alt=L.topic;
+ if(chosen)$('homeHint').textContent=labels.home;
+ $q('#home .info').textContent=L.info.replace('%',chosen?sSets.flat().length:totalCards(DECKS));
+ $('menu').querySelectorAll('.deck small').forEach((el,i)=>el.textContent=L.count.replace('%',chosen?sSets[i].length:DECKS[i].cards.length));
+}
+function beginSentences(d,again=false){
+ savePage();stopAudio();stopRecognition();
+ deck=d;index=0;miss=[];queue=[];round=1;revealed=false;
+ lessonSize=sSets[DECKS.indexOf(deck)].length;
+ showSentence(again);
+ enter('quiz');
+}
+function showSentence(again=false,copied=null){
+ screen('quiz');
+ const q=sQuestion();
+ const bank=again?shuffle(q.order):q.order.slice();
+ if(acceptableOrder(q,bank))bank.reverse();
+ arrangement=copied?{...copied,picked:copied.picked.slice(),bank:copied.bank.slice()}:{bank,picked:[],status:'idle'};
+ $('quiz').classList.remove('speaking','koMulti');
+ $('practiceHeader').hidden=false;$('speechTitle').hidden=true;$('memoryTitle').hidden=true;
+ $('deckName').textContent=deck.name;
+ $('position').textContent=(index+1)+' / '+lessonSize;
+ $('progress').max=lessonSize;$('progress').value=index+1;
+ $('progress').setAttribute('aria-label',L.count.replace('%',lessonSize));
+ $('photo').alt=q.captions[lang]||[
+  ['운동장에서 친구들과 축구하는 학생','집에서 책을 읽는 학생','물을 마시는 학생'],
+  ['친구에게 선물을 주는 학생','호숫가에서 사진을 찍는 학생','바다에서 수영하는 학생'],
+  ['공원에서 그림을 그리는 사람','수영을 배우는 어린이','교실을 청소하는 학생들'],
+  ['커다란 호박','맛있게 피자를 먹는 사람','책을 보며 웃는 학생'],
+  ['비싼 가방','어려운 문제를 푸는 학생','매운 음식을 먹는 사람'],
+  ['무거운 상자를 든 학생','깨끗한 방','달콤한 케이크'],
+  ['맑은 하늘','비 오는 풍경','눈이 내리는 겨울'],
+  ['의자 위에 있는 고양이','의자 밑에 있는 고양이','집 안에 있는 고양이']
+ ][DECKS.indexOf(deck)][index];
+ $('photo').src=picture(q.img);
+ $('orderCaption').textContent=q.captions[lang];$('orderCaption').lang=locale;
+ $('orderCaption').hidden=!q.captions[lang];
+ $('orderBank').replaceChildren();
+ arrangement.bank.forEach((id,i)=>{
+  const btn=document.createElement('button');
+  btn.type='button';btn.dataset.tone=i;btn.className='orderTile';
+  btn.innerHTML='<span>'+q.words[id]+'</span>'+orderTick;
+  btn.onclick=()=>togglePiece(id);
+  $('orderBank').append(btn);
+ });
+ drawArrangement();
+}
+function togglePiece(id){
+ if(arrangement.status==='yes')return;
+ const picked=arrangement.picked,at=picked.indexOf(id);
+ if(at===-1)picked.push(id);else picked.splice(at,1);
+ arrangement.status='idle';drawArrangement();savePage();
+}
+function drawArrangement(){
+ const {bank,picked,status}=arrangement,q=sQuestion();
+ const done=status==='yes',bad=status==='no',full=picked.length===q.words.length;
+ $('quiz').dataset.order=status;
+ $('orderSlots').replaceChildren();
+ for(let k=0;k<q.words.length;k++){
+  const id=picked[k],empty=id===undefined;
+  const chip=document.createElement(empty||done?'span':'button');
+  chip.className=empty?'sBlank':'sFilled';
+  if(empty){
+   chip.textContent=k+1;
+   chip.setAttribute('aria-hidden','true');
+   if(k===picked.length)chip.classList.add('current');
+  }else{
+   chip.textContent=q.words[id]+(k===3&&done?'.':'');
+   chip.dataset.tone=bank.indexOf(id);
+   if(!done){
+    chip.type='button';chip.onclick=()=>togglePiece(id);
+    chip.setAttribute('aria-label',q.words[id]+' · '+labels.remove);
+   }
+  }
+  $('orderSlots').append(chip);
+ }
+ [...$('orderBank').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(picked.includes(bank[i]))));
+ $('orderBank').hidden=done;$('orderReset').hidden=done;$('orderCheck').hidden=done;
+ $('orderReset').disabled=!picked.length;
+ $('orderCheck').disabled=!full;
+ $('orderNext').hidden=!done;
+ $('orderNext').textContent=index+1===lessonSize?labels.finish:labels.next;
+ $('orderHint').hidden=done;
+ const msg=$('orderMessage');
+ if(done)msg.innerHTML=orderCheck+'<span>'+labels.yes+'</span>';
+ else if(bad){
+  const n=q.rule==='noun'?0:q.rule==='loc'?1:2;
+  msg.textContent=picked[3]!==3?labels.end.replace('%',q.words[3]):labels.pair.replace('%',q.words.slice(n,n+2).join(' '));
+ }else msg.textContent=labels.task;
+ $('orderExample').hidden=!done||picked.join('')==='0123';
+ if(!$('orderExample').hidden)$('orderExample').innerHTML=labels.other+'<b lang="ko">'+q.model+'.</b>';
+ showPraise(done);
+ fitArrangement();
+}
+function fitArrangement(){
+ if(mode!=='sentence'||$('quiz').hidden)return;
+ const row=$('orderSlots');
+ row.style.removeProperty('--fit');
+ row.classList.remove('twoLines');
+ const size=parseFloat(getComputedStyle(row).fontSize);
+ for(let n=size;n>13&&row.scrollWidth>row.clientWidth+1;n-=.5)row.style.setProperty('--fit',(n-.5)+'px');
+ if(row.scrollWidth>row.clientWidth+1){row.classList.add('twoLines');row.style.removeProperty('--fit')}
+}
+bind(window,'resize',fitArrangement);
+$('orderReset').onclick=()=>{
+ arrangement.picked=[];arrangement.status='idle';drawArrangement();savePage();
+};
+$('orderCheck').onclick=()=>{
+ if(arrangement.picked.length<4)return;
+ const byKey=$('orderCheck').matches(':focus-visible');
+ const ok=acceptableOrder(sQuestion(),arrangement.picked);
+ arrangement.status=ok?'yes':'no';drawArrangement();savePage();
+ if(ok&&byKey)$('orderNext').focus({preventScroll:true});
+};
+$('orderNext').onclick=()=>{
+ if(arrangement.status!=='yes'||page!=='quiz')return;
+ savePage();index++;
+ if(index===lessonSize){sentenceResult();enter('result')}
+ else {showSentence();enter('quiz')}
+};
+function sentenceResult(){
+ screen('result');$('result').classList.add('done');
+ $('resultDeck').textContent=deck.name+' · '+labels.mode;
+ $('resultTitle').textContent=labels.all;$('resultText').textContent='';
+ $('meter').replaceChildren();$('retry').hidden=true;
+ for(let i=0;i<lessonSize;i++)$('meter').append(document.createElement('i'));
+ showStage(lessonSize,lessonSize);
+}
+
 buildMenu(DECKS,L,start);
 const recordClear=trackTopics(target,DECKS,L,signal);
 $('quizPrev').onclick=$('resultPrev').onclick=previous;$('practiceBack').onclick=goHome;$('homeBtn').onclick=goHome;$('back').onclick=goHome;$('reveal').onclick=()=>reveal();$('listen').onclick=()=>{if(recognition||recognitionTimer!==null){stopRecognition();$('micText').textContent=L.practice;speechStatus('')}speak(false)};$('known').onclick=()=>mark(true);$('unknown').onclick=()=>mark(false);$('retry').onclick=retry;$('restart').onclick=()=>start(deck);
 
 
-function setMode(value){mode=value;showPermissionNotice('');hideSettings('home');$('memoryMode').setAttribute('aria-pressed',String(mode==='memory'));$('speechMode').setAttribute('aria-pressed',String(mode==='speech'));$('homeHint').textContent=mode==='memory'?L.hint:L.sHint;}
+function setMode(value){mode=value;showPermissionNotice('');hideSettings('home');$('memoryMode').setAttribute('aria-pressed',String(mode==='memory'));$('speechMode').setAttribute('aria-pressed',String(mode==='speech'));$('homeHint').textContent=mode==='memory'?L.hint:L.sHint;updateSentenceTopics();}
 function localFile(){return !window.isSecureContext||!['https:','http:'].includes(location.protocol);}
 function permissionMessage(){return localFile()?L.https:L.permit;}
 function showSettings(loc,expand=true){$(loc+'PermissionHelp').hidden=false;$(loc+'PermissionPanel').hidden=!expand;document.querySelectorAll('.local-warning').forEach(n=>n.hidden=!localFile());}
@@ -947,9 +1561,39 @@ function advanceCorrect(){
  answerTimer=setTimeout(waitForVoice,850);
  autoSpeak();
 }
-function stopRecognition(){clearPendingAnswer();settleSpeech();let r=recognition;if(r){$('micText').textContent=L.mic;speechStatus('')}recognition=null;clearRecognitionTimer();if(r)micGate.release(r);if($('mic')){$('mic').disabled=false;$('stopMic').hidden=true;$('skipSpeech').disabled=false;}}
+function stopRecognition(){clearPendingAnswer();settleSpeech();let r=recognition;if(r)displaySpokenForms(spokenBaseSaved(queue[index])?1:0);if(r){$('micText').textContent=L.mic;speechStatus('')}recognition=null;clearRecognitionTimer();if(r)micGate.release(r);if($('mic')){$('mic').disabled=false;$('stopMic').hidden=true;$('skipSpeech').disabled=false;}}
 function retryUI(message,permissionIssue=false){stopRecognition();syncTries();speechStatus(message,'bad');if(permissionIssue)showSettings('quiz');}
 let carry=null;
+// A transient hypothesis may light up a cell but never awards a point.
+// Only the existing end-of-turn evaluator can reveal or advance a card.
+function spokenBaseSaved(card){
+ return !!(card && carry?.card===card && carry.baseDone);
+}
+function displaySpokenForms(count){
+ const answer=$('answer');
+ if(mode!=='speech'||revealed||!answer?.classList.contains('twoForms'))return;
+ if(count===0)answer.removeAttribute('data-spoken');
+ else answer.dataset.spoken=count===2?'both':'base';
+}
+function containsBase(card,spoken){
+ const pair=requiredSpeechForms(card);
+ if(!pair||!spoken)return false;
+ const key=normalizeKorean(spoken);
+ // An utterance can be a base followed by a partly recognized ending,
+ // or a base plus an unrelated word. A fragment of the base never counts.
+ const tokens=String(spoken).trim().split(/[\s,.;!?，。]+/);
+ let prefix='';
+ for(const token of tokens){
+  prefix+=normalizeKorean(token);
+  if(pair[0].includes(prefix))return true;
+ }
+ return pair[0].some(base=>key.startsWith(base)&&
+   pair[1].some(now=>now.startsWith(key.slice(base.length))));
+}
+function keepDictionaryForm(card){
+ carry={card,text:card.ko.split('-')[0].trim(),baseDone:true};
+ displaySpokenForms(1);
+}
 function speechTargets(card){
  const pair=requiredSpeechForms(card);
  if(!pair)return [...acceptedAnswers(card)];
@@ -1047,7 +1691,7 @@ function deferMic(ms,automatic,retried){
 }
 function makeEvaluator(card,prior){
  const pair=requiredSpeechForms(card);
- let heardBase='';
+ let heardBase=spokenBaseSaved(card)?card.ko.split('-')[0].trim():'';
  return function(parts){
   const best=bestText(parts),key=normalizeKorean(best),combined=(prior+' '+best).trim();
   if(!key)return {};
@@ -1065,13 +1709,17 @@ function makeEvaluator(card,prior){
    const k=normalizeKorean(x);
    return k.length>=2&&targets.some(t=>t.length>=5&&t.startsWith(k)&&t.length>k.length);
   });
-  return {prefix,baseWord:result.baseWord,wrong:combined};
+  return {prefix,baseWord:result.baseWord,liveBase:!!heardBase,wrong:combined};
  };
 }
 function followPrefix(card,prefix,prior,automatic){
  const gen=screenGeneration;
- stopRecognition();carry={card,text:prefix};transcript(prefix);syncTries();
+ const baseDone=!revealed&&(spokenBaseSaved(card)||containsBase(card,prefix));
+ stopRecognition();
+ carry={card,text:prefix,baseDone};
+ displaySpokenForms(baseDone?1:0);transcript(prefix);syncTries();
  $('micText').textContent=L.continue;speechStatus(L.continue);
+ if(baseDone)savePage();
  if(automatic||prior||document.hidden)return;
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent=L.stop;
  speechStatus(L.wait);
@@ -1093,7 +1741,9 @@ function scoreAttempt(card,prior,outcome,complete,automatic){
  const prefix=complete?outcome.prefix:outcome.baseWord;
  if(prefix){followPrefix(card,prefix,prior,automatic);return true}
  if(!complete||!outcome.wrong)return false;
- carry=null;transcript(outcome.wrong);wrongAnswer();
+ if(!revealed&&(spokenBaseSaved(card)||containsBase(card,outcome.wrong)))keepDictionaryForm(card);
+ else carry=null;
+ transcript(outcome.wrong);wrongAnswer();
  if(target===1&&/^ฤดู.+?อากาศ/.test(card.th)&&!revealed)speechStatus(L.both,'bad');
  return true;
 }
@@ -1155,8 +1805,12 @@ function beginSpeech(automatic=false,retried=false){
    const best=bestText(parts);
    let display=(prior+' '+best).trim();
    if(target===0){
-    if(live)evaluate(parts,true);
     if(prior&&normalizeKorean(best).startsWith(normalizeKorean(prior)))display=best;
+    if(!revealed&&requiredSpeechForms(card)){
+     const result=evaluate(parts);
+     const baseSeen=spokenBaseSaved(card)||result.baseWord||result.liveBase||containsBase(card,display);
+     displaySpokenForms(result.answer?2:baseSeen?1:0);
+    }else if(live)evaluate(parts);
    }
    transcript(displayKoreanSpeech(card,display),live);
   },
@@ -1725,6 +2379,7 @@ function preference(key,max){
  try{const n=Number(localStorage.getItem('kt1.'+key));return Number.isInteger(n)&&n>=0&&n<max?n:0}catch{return 0}
 }
 function mount(target,lang,state=null,initialMode='memory'){
+ if(target===1&&initialMode==='sentence')initialMode='memory';
  controller?.abort();app?.dispose();
  controller=new AbortController();
  const {signal}=controller,bind=(el,ev,fn)=>el.addEventListener(ev,fn,{signal});
@@ -1733,9 +2388,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V22';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V23';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V22':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V23':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
