@@ -110,22 +110,26 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
 /* V28. Extra viewport space stays outside the study area. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.b{max-width:var(--study-width);margin-inline:auto}
-/* A ring is painted over each earned cell. It never changes its size or the
-   sizes measured to choose the row layout for longer expressions. */
-#quiz.speaking #answer.twoForms{position:relative}
+/* V29. Only the background of each earned form fades in. The text and
+   divider remain in place and fully visible throughout the transition. */
+#quiz.speaking #answer.twoForms[lang=ko]{
+ position:relative;isolation:isolate;overflow:hidden
+}
+#quiz.speaking #answer.twoForms[lang=ko]:not(.stackedForms) .pair small{
+ color:#997f76;opacity:1
+}
+#quiz.speaking #answer.twoForms[lang=ko]:not(.stackedForms) .pair>span+span{
+ border-color:#ebdbcf
+}
+#quiz.speaking #answer.twoForms:not(.stackedForms)>.pair>span:first-child{--mint-area:0 50% 0 0}
+#quiz.speaking #answer.twoForms:not(.stackedForms)>.pair>span:last-child{--mint-area:0 0 0 50%}
+#quiz.koMulti.speaking #answer.stackedForms>.pair>span{position:relative}
 #quiz.speaking #answer.twoForms[data-spoken]>.pair>span:first-child::after,
 #quiz.speaking #answer.twoForms[data-spoken="both"]>.pair>span:last-child::after{
- content:"";position:absolute;pointer-events:none;box-sizing:border-box;
- inset:0 calc(50% + 1px) 0 0;border-radius:11px;
- box-shadow:inset 0 0 0 2.5px #e3a008,inset 0 0 0 3.5px #ffedb5
+ content:"";position:absolute;inset:var(--mint-area,0);z-index:-1;pointer-events:none;
+ background:#cef4e2;animation:earnedMint 200ms cubic-bezier(.333333,0,.666667,1)
 }
-#quiz.speaking #answer.twoForms[data-spoken="both"]>.pair>span:last-child::after{
- inset:0 0 0 calc(50% + 1px)
-}
-#quiz.koMulti.speaking #answer.stackedForms>.pair>span{position:relative}
-#quiz.koMulti.speaking #answer.stackedForms[data-spoken]>.pair>span:nth-child(n)::after{
- inset:0;border-radius:10px
-}
+@keyframes earnedMint{from{opacity:0}to{opacity:1}}
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
  const split=str.indexOf(':'),size=Number(str.slice(0,split)),bytes=new Uint8Array(size);
@@ -1059,7 +1063,7 @@ function startVisiblePractice(){
  $('answer').removeAttribute('data-spoken');
  if(!restoring)savePage();
 }
-// Revealing text is independent of earning a gold ring. The practice
+// Revealing text is independent of earning the mint background. The practice
 // button gives no credit, and later repetitions cannot award credit.
 function reveal(playNow=true,credit=0){
  carry=null;
@@ -1213,7 +1217,12 @@ function advanceCorrect(){
  answerTimer=setTimeout(waitForVoice,850);
  autoSpeak();
 }
-function stopRecognition(){clearPendingAnswer();settleSpeech();let r=recognition;if(r)displaySpokenForms(spokenBaseSaved(queue[index])?1:0);if(r){$('micText').textContent=L.mic;speechStatus('')}recognition=null;clearRecognitionTimer();if(r)micGate.release(r);if($('mic')){$('mic').disabled=false;$('stopMic').hidden=true;$('skipSpeech').disabled=false;}}
+function stopRecognition({keepForms=false}={}){
+ clearPendingAnswer();settleSpeech();
+ const r=recognition;
+ // A confirmed result must not remove and recreate a live form's background.
+ if(r&&!keepForms)displaySpokenForms(spokenBaseSaved(queue[index])?1:0);
+ if(r){$('micText').textContent=L.mic;speechStatus('')}recognition=null;clearRecognitionTimer();if(r)micGate.release(r);if($('mic')){$('mic').disabled=false;$('stopMic').hidden=true;$('skipSpeech').disabled=false;}}
 function retryUI(message,permissionIssue=false){stopRecognition();syncTries();speechStatus(message,'bad');if(permissionIssue)showSettings('quiz');}
 let carry=null;
 // A transient hypothesis may light up a cell but never awards a point.
@@ -1367,7 +1376,7 @@ function makeEvaluator(card,prior){
 function followPrefix(card,prefix,prior,automatic){
  const gen=screenGeneration;
  const baseDone=!revealed&&(spokenBaseSaved(card)||containsBase(card,prefix));
- stopRecognition();
+ stopRecognition({keepForms:true});
  carry={card,text:prefix,baseDone};
  displaySpokenForms(baseDone?1:0);transcript(prefix);syncTries();
  $('micText').textContent=L.continue;speechStatus(L.continue);
@@ -1386,7 +1395,7 @@ function followPrefix(card,prefix,prior,automatic){
 function scoreAttempt(card,prior,outcome,complete,automatic){
  if(outcome.answer){
   const practice=revealed;
-  stopRecognition();carry=null;transcript(displayKoreanSpeech(card,outcome.answer,true));
+  stopRecognition({keepForms:true});carry=null;transcript(displayKoreanSpeech(card,outcome.answer,true));
   if(!practice)reveal(false,2);
   verdict(true);
   if(practice){syncTries();autoSpeak()}else advanceCorrect();
@@ -2073,9 +2082,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V28';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V29';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V28':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V29':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
