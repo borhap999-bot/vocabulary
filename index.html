@@ -186,6 +186,13 @@ body.b{max-width:var(--study-width);margin-inline:auto}
 #quiz.speaking #answer[lang=ko]:not(.twoForms)[data-spoken=single]{
  background-color:#cef4e2
 }
+/* The earned color is on the overlay, above the ordinary playback fill.
+   Match each spoken form separately even while the other one is hidden. */
+#quiz.speaking #answer[lang=ko].twoForms:is([data-spoken="base"],[data-spoken="both"])>.pair>span.playing:first-child::after,
+#quiz.speaking #answer[lang=ko].twoForms:is([data-spoken="present"],[data-spoken="both"])>.pair>span.playing:last-child::after,
+#quiz.speaking #answer[lang=ko]:not(.twoForms)[data-spoken=single].playing{
+ background-color:#84dfb6
+}
 @media(prefers-reduced-motion:reduce){
  #quiz #answer[lang=ko] .pair>span[role=button],
  #quiz #answer[lang=ko]:not(.twoForms){transition:none!important}
@@ -1233,14 +1240,17 @@ function startVisiblePractice(){
  if(!restoring)savePage();
 }
 // Showing text does not count as saying it. Practice never auto-advances.
-function reveal(playNow=true,credit=0){
- carry=null;
+function reveal(playNow=true,credit=earnedForms){
  if(revealed)return;
+ carry=null;
  keyboard.hide();
  const answer=$('answer');
  earnedForms=mode==='speech'?credit:0;
  revealed=true;
- displaySpokenForms(earnedForms);
+ // Keep the confirmed word for practice, never an unfinished transcript.
+ if(!restoring&&answer.classList.contains('twoForms')&&(earnedForms===1||earnedForms===2)){
+  rememberForm(queue[index],earnedForms);
+ }else displaySpokenForms(earnedForms);
  answer.classList.remove('masked');answer.setAttribute('aria-hidden','false');
  syncTries();$('answerArea').hidden=false;$('reveal').hidden=true;
  $('speechBox').hidden=mode!=='speech';$('skipSpeech').hidden=true;
@@ -2236,9 +2246,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V33';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V34';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V33':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V34':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
