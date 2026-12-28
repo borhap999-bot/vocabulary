@@ -166,9 +166,26 @@ body.b{max-width:var(--study-width);margin-inline:auto}
 #quiz #answer[lang=ko] .pair>span[role=button]:focus-visible{
  outline:2px solid var(--a);outline-offset:-3px
 }
-#quiz #answer[lang=ko] .pair>span[role=button].playing,
+/* V32. The playing form uses the same warm fill and press feedback as the
+   Japanese cards. The mint layer above the fill stays visible on a match. */
+#quiz #answer[lang=ko] .pair>span[role=button],
+#quiz #answer[lang=ko]:not(.twoForms){
+ transition:background-color 100ms ease-out,filter 100ms ease-out
+}
 #quiz #answer[lang=ko] .pair>span[aria-disabled=false]:active{
- box-shadow:inset 0 0 0 2px #bd573849
+ background-color:#f9eee2;filter:brightness(.91);transition:none
+}
+#quiz #answer[lang=ko] .pair>span[role=button].playing,
+#quiz #answer[lang=ko]:not(.twoForms).playing{
+ background-color:#fff3e3;filter:brightness(.91);transition-duration:60ms
+}
+#quiz.speaking #answer[lang=ko]:not(.twoForms)[data-spoken=single]{
+ background-color:#cef4e2
+}
+@media(prefers-reduced-motion:reduce){
+ #quiz #answer[lang=ko] .pair>span[role=button],
+ #quiz #answer[lang=ko]:not(.twoForms){transition:none!important}
+ #quiz.speaking #answer[lang=ko].twoForms[data-spoken]>.pair>span::after{animation:none!important}
 }
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
@@ -470,12 +487,13 @@ if(appleMobile)document.addEventListener('click',event=>{
 function lessonClip(){
  if(!appleMobile||!lessonContext)return new Audio();
  const ctx=lessonContext;
- let source=null,seq=0,watch;
+ let source=null,seq=0,watch,startedAt=0;
  const clip={
   pause(){
    ++seq;clearTimeout(watch);
    if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
   },
+  get currentTime(){return source?Math.max(0,ctx.currentTime-startedAt):0},
   setPacked(key,packed){this.key=key;this.packed=packed},
   removeAttribute(){this.packed=null},load(){},
   async play(){
@@ -494,7 +512,9 @@ function lessonClip(){
      if(id!==seq)return;
      clearTimeout(watch);source.disconnect();source=null;clip.onended?.()
     };
+    startedAt=ctx.currentTime;
     source.start();
+    clip.onplaying?.();
    }catch(err){if(id===seq){clearTimeout(watch);throw err}}
   }
  };
@@ -847,7 +867,10 @@ let koreanClip=null,playingCell=null;
 function stopAudio(){
  playingCell?.classList.remove('playing');playingCell=null;
  const c=koreanClip;koreanClip=null;
- if(c){micGate.played();c.onended=c.onerror=null;c.pause();c.removeAttribute('src');c.load()}
+ if(c){
+  micGate.played();c.onended=c.onerror=c.onplaying=c.onpause=c.onwaiting=c.ontimeupdate=null;
+  c.pause();c.removeAttribute('src');c.load();
+ }
  clearAudioTimers();}
 // Initialize speech output in a real user click, without giving away the answer.
 const voiceKey='koreanVocabulary.autoVoice';
@@ -877,6 +900,7 @@ function copyState(){const item=snapshot();item.miss=miss.slice();return item}
 function snapshot(){
  return {target,vocab20:true,page,depth,mode,deckId:DECKS.indexOf(deck),lessonSize,queue,miss,index,round,revealed,
  formMask:page==='quiz'&&mode==='speech'?earnedForms:0,
+ practicePending:page==='quiz'&&revealed&&!!(carry?.card===queue[index]&&carry?.mask&&earnedForms),
  failures,heard:$('heard').textContent,grade:$('speechStatus').classList.contains('verdict')?$('speechStatus').classList.contains('wrong')?'wrong':'ok':''};
 }
 function savePage(){
@@ -908,7 +932,12 @@ function restorePage(state){
  if(page==='quiz'){
  render();failures=state.failures||0;syncTries();transcript(state.heard);
  const mask=state.formMask??(state.revealed?(state.earnedForms===2?3:state.earnedForms||0):state.baseDone?1:0);
- if(state.revealed)reveal(false,mask);
+ if(state.revealed){
+  reveal(false,mask);
+  if(state.practicePending&&(mask===1||mask===2)&&requiredSpeechForms(queue[index])){
+   rememberForm(queue[index],mask);syncTries();speechStatus(remainingForm());
+  }
+ }
  else if((mask===1||mask===2)&&mode==='speech'&&requiredSpeechForms(queue[index])){
   rememberForm(queue[index],mask);syncTries();speechStatus(remainingForm());
  }
@@ -984,6 +1013,43 @@ function koreanFormAudio(key,which){
  for(const offset of [0,frame])part.fill(0,offset+4,offset+13);
  return part;
 }
+// The original full recording has both words. The same frame boundaries
+// used for the two individual clips bracket the quiet gap between them.
+function followKoreanAudio(clip,key,which){
+ const answer=$('answer'),cells=answer.querySelectorAll('.pair>span');
+ const pair=which===null&&cells.length===2&&koreanSections[key];
+ let quietFrom=0,secondFrom=0,running=false;
+ if(pair){
+  const [start,end,next,bytesPerFrame]=pair;
+  // 576 samples per MP3 frame at 24 kHz.
+  quietFrom=(end-start)*24/bytesPerFrame;
+  secondFrom=(next-start)*24/bytesPerFrame;
+ }
+ function paint(cell){
+  if(playingCell===cell)return;
+  playingCell?.classList.remove('playing');
+  playingCell=cell;
+  playingCell?.classList.add('playing');
+ }
+ function sync(){
+  if(clip!==koreanClip||!running)return;
+  if(!pair){paint(which===null?answer:cells[which]);return}
+  clearTimeout(audioWatch);audioWatch=null;
+  const ms=clip.currentTime*1000;
+  if(ms>=secondFrom){paint(cells[1]);return}
+  const first=ms<quietFrom;
+  paint(first?cells[0]:null);
+  const left=(first?quietFrom:secondFrom)-ms;
+  // Use the media clock on every transition, even after a buffering pause.
+  audioWatch=setTimeout(sync,Math.max(25,Math.ceil(left)));
+ }
+ clip.onplaying=()=>{if(clip===koreanClip){running=true;sync()}};
+ clip.ontimeupdate=sync;
+ clip.onpause=clip.onwaiting=()=>{
+  if(clip!==koreanClip)return;
+  running=false;clearTimeout(audioWatch);audioWatch=null;paint(null);
+ };
+}
 function playEmbedded(key,notice,which){
  const clip=koreanClip=lessonClip();
  const finish=failed=>{
@@ -996,10 +1062,7 @@ function playEmbedded(key,notice,which){
  if(!audio)return finish(true);
  setSound(clip,'ko:'+key+(which===null?'':':'+which),audio);
  clip.preservesPitch=true;clip.defaultPlaybackRate=1;clip.playbackRate=1;
- if(which!==null){
-  playingCell=$('answer').querySelectorAll('.pair>span')[which];
-  playingCell?.classList.add('playing');
- }
+ followKoreanAudio(clip,key,which);
  try{clip.play()?.catch(clip.onerror)}catch{finish(true)}
 }
 function canPlayForm(which){
@@ -1158,22 +1221,20 @@ function settleSpeech(){if(voiceBox.classList.contains('listening'))transcript(h
 if(window.ResizeObserver)(observer=new ResizeObserver(fitSpeech)).observe(voiceBox);
 else bind(window,'resize',fitSpeech);
 document.fonts?.ready.then(fitSpeech);
-// A restored result or a final miss may still show an earned form. Starting
-// another attempt with the solution visible always starts unmarked practice.
+// A new read-aloud starts clear. Preserve the first match when the
+// recognizer restarts for the second word or the learner resumes it.
 function startVisiblePractice(){
- if(!revealed||!earnedForms)return;
- earnedForms=0;
- $('answer').removeAttribute('data-spoken');
+ if(!revealed||!earnedForms||carry?.card===queue[index])return;
+ earnedForms=0;displaySpokenForms(0);
  if(!restoring)savePage();
 }
-// Revealing text is independent of earning the mint background. The practice
-// button gives no credit, and later repetitions cannot award credit.
+// Showing text does not count as saying it. Practice never auto-advances.
 function reveal(playNow=true,credit=0){
  carry=null;
  if(revealed)return;
  keyboard.hide();
  const answer=$('answer');
- earnedForms=mode==='speech'&&answer.classList.contains('twoForms')?credit:0;
+ earnedForms=mode==='speech'?credit:0;
  revealed=true;
  displaySpokenForms(earnedForms);
  answer.classList.remove('masked');answer.setAttribute('aria-hidden','false');
@@ -1328,8 +1389,13 @@ let carry=null;
 // can paint a word but cannot enable its recording before confirmation.
 function displaySpokenForms(mask){
  const answer=$('answer');
- if(!answer?.classList.contains('twoForms'))return;
- const shown=mode==='speech'?(revealed?earnedForms:mask):0;
+ if(!answer)return;
+ const shown=mode==='speech'?mask:0;
+ if(!answer.classList.contains('twoForms')){
+  if(revealed&&shown)answer.dataset.spoken='single';
+  else answer.removeAttribute('data-spoken');
+  return;
+ }
  if(shown)answer.dataset.spoken=['','base','present','both'][shown];
  else answer.removeAttribute('data-spoken');
  answer.querySelectorAll('.pair>span').forEach((cell,i)=>{
@@ -1344,7 +1410,7 @@ function rememberForm(card,mask,fragment=''){
  const forms=card.ko.split('-');
  const accepted=mask?forms[mask===1?0:1].trim():'';
  carry={card,mask,fragment,text:(accepted+' '+fragment).trim()};
- if(!revealed)earnedForms=mask;
+ if(!revealed||!keyboard.active())earnedForms=mask;
  displaySpokenForms(earnedForms);
 }
 function remainingForm(){
@@ -1471,7 +1537,7 @@ function followPrefix(card,outcome,prior,automatic){
  rememberForm(card,outcome.mask||0,outcome.fragment||'');
  transcript(outcome.prefix);syncTries();
  $('micText').textContent=L.continue;speechStatus(remainingForm());
- if(!revealed)savePage();
+ if(!revealed||!keyboard.active())savePage();
  if(automatic||prior||previous||document.hidden||keyboard.active())return;
  deferMic(300,true,false);
 }
@@ -1479,7 +1545,11 @@ function scoreAttempt(card,prior,outcome,complete,automatic){
  if(outcome.answer){
   const practice=revealed;
   stopRecognition({keepForms:true});carry=null;transcript(displayKoreanSpeech(card,outcome.answer,true));
-  if(!practice)reveal(false,3);
+  if(!practice)reveal(false,outcome.mask||0);
+  else if(!keyboard.active()){
+   earnedForms=outcome.mask||1;
+   displaySpokenForms(earnedForms);
+  }
   verdict(true);
   if(practice){syncTries();autoSpeak()}else advanceCorrect();
   return true;
@@ -1488,7 +1558,7 @@ function scoreAttempt(card,prior,outcome,complete,automatic){
   followPrefix(card,outcome,prior,automatic);return true;
  }
  if(!complete||!outcome.wrong)return false;
- if(!revealed&&outcome.mask)rememberForm(card,outcome.mask);
+ if(outcome.mask&&(!revealed||!keyboard.active()))rememberForm(card,outcome.mask);
  else carry=null;
  transcript(outcome.wrong);wrongAnswer();
  return true;
@@ -1555,9 +1625,9 @@ function beginSpeech(automatic=false,retried=false){
    let display=(prior+' '+best).trim();
    if(target===0){
     if(prior&&normalizeKorean(best).startsWith(normalizeKorean(prior)))display=best;
-    if(!revealed&&requiredSpeechForms(card)){
+    if(revealed||requiredSpeechForms(card)){
      const result=evaluate(parts);
-     displaySpokenForms(result.mask||earnedForms);
+     displaySpokenForms(result.mask||(result.answer?1:earnedForms));
     }
    }
    transcript(displayKoreanSpeech(card,display),live);
@@ -1596,7 +1666,7 @@ const keyboard=attachAnswerInput({
   transcript(carry?.card===queue[index]?carry.text:'');syncTries();
  }
 });
-$('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',stopRecognition);
+$('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',()=>{stopRecognition();stopAudio()});
 
 
  setMode(initialMode);if(state)restorePage(state);else savePage();
@@ -2162,9 +2232,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V31';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V32';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V31':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V32':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
