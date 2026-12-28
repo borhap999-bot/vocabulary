@@ -165,11 +165,9 @@ body.b{max-width:var(--study-width);margin-inline:auto}
  --meaning-height:clamp(49px,calc(14.5 * var(--study-vw)),64px);
  --solution-height:clamp(76px,calc(20 * var(--study-vw)),92px);
  --form-title:21px;
- /* Reserve the complete four-row speaking layout in both modes. The width
-    cap depends on the window only, never on the word or the decoded image. */
+ /* Size every picture from the same width as the answer. Short screens
+    can scroll without changing the picture or hiding an action. */
  --button-height:clamp(44px,calc(12 * var(--study-vw)),50px);
- --window-space:calc(100 * var(--study-vh) - env(safe-area-inset-bottom,0px));
- --picture-cap:calc(1.5 * (var(--window-space) - max(10px,env(safe-area-inset-top,0px)) - 190px - var(--meaning-height) - var(--solution-height) - 4 * var(--button-height)));
 }
 body.b main:has(#quiz:not([hidden])){padding-bottom:0}
 body.b:has(#quiz:not([hidden])){padding-top:max(10px,env(safe-area-inset-top,0px))}
@@ -179,7 +177,7 @@ body.b:has(#quiz:not([hidden])){padding-top:max(10px,env(safe-area-inset-top,0px
 #quiz #deckName{min-width:0;white-space:nowrap}
 #quiz #position{white-space:nowrap;flex:none}
 #quiz .panel #photo.photo{
- display:block;aspect-ratio:3 / 2;width:100%;max-width:clamp(111px,var(--picture-cap),100%);
+ display:block;aspect-ratio:3 / 2;width:100%;max-width:100%;
  min-width:0;height:auto;max-height:none;margin:0 auto;object-fit:cover;
  object-position:center;border-radius:17px
 }
@@ -240,7 +238,6 @@ body.b:has(#quiz:not([hidden])){padding-top:max(10px,env(safe-area-inset-top,0px
 :where(html[data-fit~="h700"]) #quiz{
  --meaning-height:44px;--solution-height:72px;--form-title:19px;
  --button-height:42px;padding-top:2px;
- --picture-cap:calc(1.5 * (var(--window-space) - max(5px,env(safe-area-inset-top,0px)) - 454px))
 }
 :where(html[data-fit~="h700"]) #quiz .panel #thai.thai{font-size:24px}
 :where(html[data-fit~="h700"]) #quiz #answer.answer[lang=ko]>.pair>span>span{font-size:22px}
@@ -258,7 +255,6 @@ html[data-wide-study] body.b main:has(#quiz:not([hidden])){max-width:940px;paddi
 html[data-wide-study] #quiz{
  display:grid;max-width:none;min-width:0;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
  grid-template-rows:auto auto auto minmax(0,1fr);column-gap:12px;align-items:start;padding:0!important;
- --picture-cap:calc(1.5 * (var(--window-space) - max(5px,env(safe-area-inset-top,0px)) - 176px));
  --solution-height:72px;--meaning-height:44px
 }
 html[data-wide-study] #quiz .panel{grid-area:1/1/5/2;min-width:0;margin-bottom:0!important;padding-inline:11px!important}
@@ -277,6 +273,21 @@ html[data-wide-study] #quiz #practiceHeader .navPair button,html[data-wide-study
  font-size:clamp(12px,calc(3.55 * var(--study-vw)),14px);
  line-height:1.4;text-wrap:balance;word-break:keep-all
 }
+
+/* The card width is stable on phones when a page becomes scrollable. */
+@media (max-width:940px) {
+ html:has(#quiz:not([hidden])){scrollbar-width:none}
+ html:has(#quiz:not([hidden]))::-webkit-scrollbar{width:0;height:0}
+}
+
+/* Do not leave an empty fourth button row below a revealed answer. */
+html:not([data-wide-study]) #quiz.speaking #controlGrid:has(#speechStatus[hidden]):has(#audioNotice[hidden]){
+ grid-template-rows:repeat(3,var(--row))
+}
+html[data-fit~="h650"]:not([data-wide-study]) #quiz#quiz .panel{
+ padding-block:5px;margin-bottom:5px
+}
+html[data-fit~="h650"]:not([data-wide-study]) #quiz.speaking #controlGrid{gap:4px}
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
  if(str instanceof Uint8Array)return str;
@@ -2483,9 +2494,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const locale=locales[lang],same=target===1-lang;
  document.documentElement.toggleAttribute('data-study-same',same);
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V35';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V36';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V35':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V36':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
