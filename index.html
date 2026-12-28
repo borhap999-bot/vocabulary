@@ -50,10 +50,10 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
   grid-template-columns:31% minmax(0,1fr);align-items:center;align-content:center;
   padding:2px 0;min-height:39px;border:0;line-height:1.25
 }
-#quiz.koMulti #answer.stackedForms .pair>span+span {border-top:1px solid #efe1d6}
+#quiz.koMulti #answer.stackedForms .pair>span+span {border-top:1px solid #ebddce}
 #quiz.koMulti #answer.stackedForms .pair small {
   margin:0;padding:0 2px;font-size:13px;line-height:1.4;word-break:normal;
-  color:#805f54;opacity:1;overflow-wrap:anywhere
+  color:#846359;opacity:1;overflow-wrap:anywhere
 }
 #quiz.koMulti #answer.stackedForms .pair>span>span {
   text-align:left;padding:0 5px;min-width:0;word-break:keep-all;overflow-wrap:anywhere
@@ -72,7 +72,7 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
 #quiz.speaking #answer.masked.twoForms:is([data-spoken="base"],[data-spoken="both"])>.pair>span:first-child>span,
 #quiz.speaking #answer.masked.twoForms:is([data-spoken="present"],[data-spoken="both"])>.pair>span:last-child>span {
  visibility:visible;
- color:var(--a)
+ color:#ae3c23
 }
 /* V25. Keep the idle dash and the live waveform centred beside the input switch. */
 #quiz.speaking #transcript{position:relative;padding-inline:44px}
@@ -112,16 +112,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.b{max-width:var(--study-width);margin-inline:auto}
 /* V31. The two playback controls own the frame and all the space inside it. */
 #quiz #answer.twoForms[lang=ko]{
- --rim:1px solid #dedbd7;--curve:13px;
+ --rim:1px solid #e2d1c0;--curve:13px;
  border:0;overflow:hidden;isolation:isolate
 }
 #quiz.speaking #answer.twoForms[lang=ko]{
- --rim:1px solid #eee6dd;--curve:12px;position:relative
+ --curve:12px;position:relative
 }
 #quiz #answer.twoForms[lang=ko]>.pair{
  width:100%;align-self:stretch;align-items:stretch;padding:0;gap:0
 }
-#quiz #answer[lang=ko].twoForms::after{pointer-events:none}
+#quiz #answer[lang=ko].twoForms::after{pointer-events:none;background-color:#ebddce}
 #quiz #answer.twoForms[lang=ko]>.pair>span[role=button]{
  position:relative;isolation:isolate;overflow:hidden;touch-action:manipulation;
  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
@@ -139,11 +139,11 @@ body.b{max-width:var(--study-width);margin-inline:auto}
 #quiz #answer.twoForms[lang=ko]:not(.stackedForms)>.pair>span:last-child{
  border-right:var(--rim);border-radius:0 var(--curve) var(--curve) 0
 }
-#quiz.speaking #answer.twoForms[lang=ko]:not(.stackedForms) .pair small{
- color:#997f76;opacity:1
+#quiz #answer.twoForms[lang=ko]:not(.stackedForms) .pair small{
+ color:#846359;opacity:1
 }
 #quiz.speaking #answer.twoForms[lang=ko]:not(.stackedForms) .pair>span+span{
- border-left-color:#ebdbcf
+ border-left-color:#ebddce
 }
 /* Longer expressions use the actual height of each row, including wrapped lines. */
 #quiz #answer.twoForms[lang=ko].stackedForms>.pair>span{
@@ -166,18 +166,22 @@ body.b{max-width:var(--study-width);margin-inline:auto}
 #quiz #answer[lang=ko] .pair>span[role=button]:focus-visible{
  outline:2px solid var(--a);outline-offset:-3px
 }
-/* V32. The playing form uses the same warm fill and press feedback as the
-   Japanese cards. The mint layer above the fill stays visible on a match. */
+/* V33. Match the Japanese card. A press ends when playback starts, so
+   the playback fill and text are not dimmed by the touch filter. */
+#quiz #answer[lang=ko]:not(.masked){
+ background-color:#fffdf9;color:#ae3c23
+}
+#quiz #answer[lang=ko]:not(.twoForms){border-color:#e2d1c0}
 #quiz #answer[lang=ko] .pair>span[role=button],
 #quiz #answer[lang=ko]:not(.twoForms){
- transition:background-color 100ms ease-out,filter 100ms ease-out
+ transition:background-color 100ms ease-out
 }
-#quiz #answer[lang=ko] .pair>span[aria-disabled=false]:active{
+#quiz #answer[lang=ko] .pair>span[aria-disabled=false]:active:not(.playing){
  background-color:#f9eee2;filter:brightness(.91);transition:none
 }
 #quiz #answer[lang=ko] .pair>span[role=button].playing,
 #quiz #answer[lang=ko]:not(.twoForms).playing{
- background-color:#fff3e3;filter:brightness(.91);transition-duration:60ms
+ background-color:#fff3e3;filter:none;transition:none
 }
 #quiz.speaking #answer[lang=ko]:not(.twoForms)[data-spoken=single]{
  background-color:#cef4e2
@@ -2232,9 +2236,9 @@ function mount(target,lang,state=null,initialMode='memory'){
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V32';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V33';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V32':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V33':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
