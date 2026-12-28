@@ -37,35 +37,6 @@ header:has(.list) .picker{border-color:#b74429;color:#b74429}
 :where(html[data-fit~="h820"]) body.b{padding-top:10px}:where(html[data-fit~="h820"]) #appHeader,:where(html[data-fit~="h820"]) .study{margin-bottom:10px}
 
 #result #resultText.addedWords{color:#106d54;font-size:15px;line-height:1.5;font-weight:650;text-wrap:balance} #resultText.addedWords:lang(ko){word-break:keep-all}
-/* V19 Korean expressions. Test both words at the original size before choosing a layout. */
-#quiz.koMulti #answer.twoForms {grid-template-columns:minmax(0,1fr); min-width:0}
-#quiz.koMulti #answer .pair>span {min-width:0}
-#quiz.koMulti #answer.probeForms .pair>span>span,
-#quiz.koMulti #answer.probeForms .pair>span>small {width:max-content; white-space:nowrap}
-#quiz.koMulti #answer.stackedForms::after {display:none}
-#quiz.koMulti #answer.stackedForms .pair {
-  display:grid;grid-template-columns:minmax(0,1fr);padding:0;border:0;width:100%
-}
-#quiz.koMulti #answer.stackedForms .pair>span {
-  grid-template-columns:31% minmax(0,1fr);align-items:center;align-content:center;
-  padding:2px 0;min-height:39px;border:0;line-height:1.25
-}
-#quiz.koMulti #answer.stackedForms .pair>span+span {border-top:1px solid #ebddce}
-#quiz.koMulti #answer.stackedForms .pair small {
-  margin:0;padding:0 2px;font-size:13px;line-height:1.4;word-break:normal;
-  color:#846359;opacity:1;overflow-wrap:anywhere
-}
-#quiz.koMulti #answer.stackedForms .pair>span>span {
-  text-align:left;padding:0 5px;min-width:0;word-break:keep-all;overflow-wrap:anywhere
-}
-#quiz.koMulti .panel #photo.photo {width:auto;max-width:100%;height:auto;max-height:var(--phrase-image-limit,none);margin:0 auto}
-#quiz.koMulti {padding-bottom:6px!important}
-
-:where(html[data-fit~="h700"]) #quiz.koMulti #answer.stackedForms .pair>span{min-height:35px}:where(html[data-fit~="h700"]) #quiz.koMulti #answer.stackedForms .pair small{font-size:12px}:where(html[data-fit~="h700"]) #quiz.koMulti.speaking #controlGrid{grid-template-rows:repeat(3,var(--row,44px)) 34px;gap:5px}:where(html[data-fit~="h700"]) #quiz.koMulti.speaking #controlGrid #speechStatus:not(.verdict){font-size:13px;line-height:1.25;padding:0 4px!important;align-content:center}:where(html[data-fit~="h700"]) #quiz.koMulti.speaking #transcript{height:36px;margin-top:3px}:where(html[data-fit~="h700"]) #quiz.koMulti.speaking .panel #thai.thai{padding:.25em .1em .08em;line-height:1.45}
-
-
-
-:where(html[data-fit~="h650"]) body.b:has(#quiz.koMulti.speaking:not([hidden])){padding-top:max(6px,env(safe-area-inset-top,0px))}:where(html[data-fit~="h650"]) main:has(#quiz.koMulti.speaking:not([hidden])){padding-bottom:2px}:where(html[data-fit~="h650"]) #quiz.koMulti.speaking{padding-top:2px;padding-bottom:2px!important}:where(html[data-fit~="h650"]) #quiz.koMulti.speaking #controlGrid{grid-template-rows:repeat(3,var(--row,44px)) 33px}
 
 
 /* Keep both cells laid out while the recognizer fills the answer one form at a time. */
@@ -127,35 +98,25 @@ body.b{max-width:var(--study-width);margin-inline:auto}
  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
 }
 /* Move the original outer padding to the cells. Preserve text and panel sizes. */
-#quiz #answer.twoForms[lang=ko]:not(.stackedForms)>.pair>span{
+#quiz #answer.twoForms[lang=ko]>.pair>span{
  border-top:var(--rim);border-bottom:var(--rim);padding-top:5px;padding-bottom:5px
 }
-#quiz.speaking #answer.twoForms[lang=ko]:not(.stackedForms)>.pair>span{
+#quiz.speaking #answer.twoForms[lang=ko]>.pair>span{
  padding-top:4px;padding-bottom:1px
 }
-#quiz #answer.twoForms[lang=ko]:not(.stackedForms)>.pair>span:first-child{
+#quiz #answer.twoForms[lang=ko]>.pair>span:first-child{
  border-left:var(--rim);border-radius:var(--curve) 0 0 var(--curve)
 }
-#quiz #answer.twoForms[lang=ko]:not(.stackedForms)>.pair>span:last-child{
+#quiz #answer.twoForms[lang=ko]>.pair>span:last-child{
  border-right:var(--rim);border-radius:0 var(--curve) var(--curve) 0
 }
-#quiz #answer.twoForms[lang=ko]:not(.stackedForms) .pair small{
+#quiz #answer.twoForms[lang=ko] .pair small{
  color:#846359;opacity:1
 }
-#quiz.speaking #answer.twoForms[lang=ko]:not(.stackedForms) .pair>span+span{
+#quiz.speaking #answer.twoForms[lang=ko] .pair>span+span{
  border-left-color:#ebddce
 }
-/* Longer expressions use the actual height of each row, including wrapped lines. */
-#quiz #answer.twoForms[lang=ko].stackedForms>.pair>span{
- border-left:var(--rim);border-right:var(--rim);min-height:40px
-}
-:where(html[data-fit~="h700"]) #quiz #answer.twoForms[lang=ko].stackedForms>.pair>span{min-height:36px}
-#quiz #answer.twoForms[lang=ko].stackedForms>.pair>span:first-child{
- border-top:var(--rim);border-radius:var(--curve) var(--curve) 0 0
-}
-#quiz #answer.twoForms[lang=ko].stackedForms>.pair>span:last-child{
- border-bottom:var(--rim);border-radius:0 0 var(--curve) var(--curve)
-}
+
 #quiz.speaking #answer.twoForms:is([data-spoken="base"],[data-spoken="both"])>.pair>span:first-child::after,
 #quiz.speaking #answer.twoForms:is([data-spoken="present"],[data-spoken="both"])>.pair>span:last-child::after{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -197,6 +158,124 @@ body.b{max-width:var(--study-width);margin-inline:auto}
  #quiz #answer[lang=ko] .pair>span[role=button],
  #quiz #answer[lang=ko]:not(.twoForms){transition:none!important}
  #quiz.speaking #answer[lang=ko].twoForms[data-spoken]>.pair>span::after{animation:none!important}
+}
+/* All decks use the same picture, prompt and answer tracks. Image space
+   is reserved before decoding. Text is fitted inside its own track. */
+#quiz{
+ --meaning-height:clamp(49px,calc(14.5 * var(--study-vw)),64px);
+ --solution-height:clamp(76px,calc(20 * var(--study-vw)),92px);
+ --form-title:21px;
+ /* Reserve the complete four-row speaking layout in both modes. The width
+    cap depends on the window only, never on the word or the decoded image. */
+ --button-height:clamp(44px,calc(12 * var(--study-vw)),50px);
+ --window-space:calc(100 * var(--study-vh) - env(safe-area-inset-bottom,0px));
+ --picture-cap:calc(1.5 * (var(--window-space) - max(10px,env(safe-area-inset-top,0px)) - 190px - var(--meaning-height) - var(--solution-height) - 4 * var(--button-height)));
+}
+body.b main:has(#quiz:not([hidden])){padding-bottom:0}
+body.b:has(#quiz:not([hidden])){padding-top:max(10px,env(safe-area-inset-top,0px))}
+#quiz:not(.typingView){padding-bottom:7px!important}
+#quiz .meta{min-width:0;align-items:center;height:24.7px}
+#quiz.speaking #controlGrid,#quiz:not(.speaking) #controlGrid{--row:var(--button-height)}
+#quiz #deckName{min-width:0;white-space:nowrap}
+#quiz #position{white-space:nowrap;flex:none}
+#quiz .panel #photo.photo{
+ display:block;aspect-ratio:3 / 2;width:100%;max-width:clamp(111px,var(--picture-cap),100%);
+ min-width:0;height:auto;max-height:none;margin:0 auto;object-fit:cover;
+ object-position:center;border-radius:17px
+}
+/* Position diagrams have a different aspect ratio and need the whole drawing. */
+#quiz .panel #photo.diagram{
+ object-fit:contain;background:var(--scene) center / 100% 100% no-repeat
+}
+#quiz .panel #thai.thai{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ place-items:center;width:100%;height:var(--meaning-height);min-height:0;
+ margin:0;padding:0 2px;line-height:1.32;contain:none;overflow:visible;
+ text-align:center;font-size:clamp(25px,calc(8 * var(--study-vw)),34px)
+}
+#quiz .panel #thai .meaning{
+ display:block;width:100%;min-width:0;line-height:1.26;text-wrap:balance;overflow-wrap:anywhere
+}
+#quiz .panel #thai .meaning:lang(th){line-height:1.42}
+#quiz .panel #thai .meaning:lang(ko){word-break:keep-all}
+#quiz .panel #answer.answer{
+ display:grid;position:relative;align-items:center;justify-items:stretch;
+ width:100%;min-width:0;height:var(--solution-height);min-height:0;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ margin:1px 0 3px;padding:0;line-height:1.3
+}
+#quiz .panel #answer.answer:not(.twoForms){text-align:center;font-size:clamp(20px,calc(6.6 * var(--study-vw)),31px)}
+#quiz #answer.answer.twoForms>.pair{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+ height:100%;min-height:0;padding:0;margin:0;gap:0;align-items:stretch
+}
+#quiz #answer.answer.twoForms>.pair>span{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ height:100%;min-width:0;min-height:0;align-items:center;justify-content:center;
+ padding:3px 5px;text-align:center;line-height:1.28
+}
+#quiz #answer.answer.twoForms[lang=ko]>.pair>span[role=button]{
+ grid-template-rows:var(--form-title) minmax(0,1fr);
+ padding:4px 4px 5px;row-gap:1px
+}
+#quiz #answer.answer[lang=ko]>.pair small{
+ margin:0;line-height:1.38;min-width:0;white-space:nowrap;
+ font-size:clamp(12px,calc(3.7 * var(--study-vw)),15px)
+}
+#quiz #answer.answer[lang=ko]>.pair>span>span{
+ display:block;min-width:0;text-wrap:balance;word-break:keep-all;
+ overflow-wrap:anywhere;line-height:1.24;letter-spacing:-.025em;
+ font-size:clamp(22px,calc(7 * var(--study-vw)),31px)
+}
+#quiz #answer.answer[lang=th]>.pair>span>span{
+ min-width:0;max-width:100%;line-height:1.42;text-wrap:balance;overflow-wrap:anywhere
+}
+#quiz #answer.answer[lang=th]>.pair>span>span[lang=ko]{line-height:1.32}
+#quiz #answer.answer .choice{line-height:1.34}
+#quiz #answer.answer .choice:before{line-height:1.34}
+#quiz.speaking #transcript{margin-top:4px}
+#quiz.speaking #transcript.listening:not(.hasSpeech) .voiceBars i{
+ animation:none;opacity:.45;height:4px
+}
+:where(html[data-fit~="h700"]) #quiz{
+ --meaning-height:44px;--solution-height:72px;--form-title:19px;
+ --button-height:42px;padding-top:2px;
+ --picture-cap:calc(1.5 * (var(--window-space) - max(5px,env(safe-area-inset-top,0px)) - 454px))
+}
+:where(html[data-fit~="h700"]) #quiz .panel #thai.thai{font-size:24px}
+:where(html[data-fit~="h700"]) #quiz #answer.answer[lang=ko]>.pair>span>span{font-size:22px}
+:where(html[data-fit~="h700"]) #quiz.speaking #transcript{height:36px;margin-top:3px}
+:where(html[data-fit~="h700"]) #quiz.speaking #controlGrid{gap:5px;grid-template-rows:repeat(3,var(--row,44px)) 40px}
+:where(html[data-fit~="h700"]) body.b:has(#quiz:not([hidden])){padding-top:max(5px,env(safe-area-inset-top,0px))}
+/* The prompt is intentionally blank when interface and study languages
+   match. The same compact gap applies to every single and paired answer. */
+html[data-study-same] #quiz .panel #thai.thai{height:24px}
+html[data-study-same] #quiz .panel #answer.answer{height:63px;margin:5px 0;--form-title:19px}
+html[data-study-same] #quiz.speaking #transcript{margin-top:6px}
+html[data-study-same] #quiz #answer.answer[lang=ko]>.pair>span>span{font-size:clamp(19px,calc(5.9 * var(--study-vw)),25px)}
+/* In short landscape windows keep all controls next to the card. */
+html[data-wide-study] body.b main:has(#quiz:not([hidden])){max-width:940px;padding:0 12px}
+html[data-wide-study] #quiz{
+ display:grid;max-width:none;min-width:0;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+ grid-template-rows:auto auto auto minmax(0,1fr);column-gap:12px;align-items:start;padding:0!important;
+ --picture-cap:calc(1.5 * (var(--window-space) - max(5px,env(safe-area-inset-top,0px)) - 176px));
+ --solution-height:72px;--meaning-height:44px
+}
+html[data-wide-study] #quiz .panel{grid-area:1/1/5/2;min-width:0;margin-bottom:0!important;padding-inline:11px!important}
+html[data-wide-study] #quiz:not(.typingView){padding-bottom:0!important}
+html[data-wide-study] #quiz #practiceHeader{grid-area:1/2;width:100%;min-width:0}
+html[data-wide-study] #quiz .meta{grid-area:2/2;min-width:0}
+html[data-wide-study] #quiz #progress{grid-area:3/2}
+html[data-wide-study] #quiz #controlGrid{grid-area:4/2;gap:5px;--row:40px;min-width:0;align-self:center}
+html[data-wide-study] #quiz #quizPermissionHelp{grid-column:1/-1}
+html[data-wide-study] #quiz #practiceHeader strong{font-size:14px}
+html[data-wide-study] #quiz #practiceHeader strong svg{display:none}
+html[data-wide-study] #quiz #deckName{font-size:16px}
+html[data-wide-study] #quiz #controlGrid button{font-size:14px;padding-inline:3px}
+html[data-wide-study] #quiz #practiceHeader .navPair button,html[data-wide-study] #quiz #practiceHeader .rabbit{width:34px;height:36px;min-height:36px}
+#quiz.speaking #controlGrid #speechStatus:lang(ko):not(.verdict){
+ font-size:clamp(12px,calc(3.55 * var(--study-vw)),14px);
+ line-height:1.4;text-wrap:balance;word-break:keep-all
 }
 </style></head><body class="b notranslate" translate="no"><script>const digit=new Uint8Array(128);"!#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~".split("").forEach((c,i)=>digit[c.charCodeAt(0)]=i);
 function unpackMedia(str){
@@ -357,6 +436,33 @@ function showResultText(L,lang,missed,justUnlocked){
  node.textContent=unlockMessages[lang];
  wordNoticeTimer=setTimeout(()=>{wordNoticeTimer=0;normal()},3000);
 }
+// Map every exact, colloquial and repeated dictation to the printed option.
+// For a card with two alternatives the second answer stays the second answer.
+const moreThai={
+ 'ไป':['ไปนะ','ไปสิ'],'ดู':['ดูสิ','ดูหน่อย','ดูนะ','ดูซิ'],'เจอ':['เจอกัน','เจอครับ'],
+ 'ดื่ม':['ดื่มน้ำ'],'เรียน':['เรียนหนังสือ'],
+ 'มี':['มีอยู่'],'ไม่มี':['ไม่มีเลย'],'ไม่อยู่':['ไม่ได้อยู่'],
+ 'เที่ยว':['ไปเที่ยว'],'เล่น':['เล่นกัน'],'รอ':['รออยู่'],
+ 'วาดรูป':['วาดภาพ'],'โทร':['โทรหา'],'ทำอาหาร':['ทำกับข้าว'],
+ 'เล่นฟุตบอล':['เล่นบอล','เตะฟุตบอล'],'เดินเล่น':['ไปเดินเล่น'],
+ 'ทำความสะอาด':['ทำความสอาด'],'คุย':['คุยกัน','สนทนา'],
+ 'เยอะ':['มาก','เยอะมาก'],'ราคาถูก':['ถูก','ราคาไม่แพง'],'แพง':['ราคาแพง'],
+ 'สวย':['สวยงาม'],'อร่อย':['อร่อยมาก'],'ไม่อร่อย':['ไม่อร่อยเลย'],
+ 'หิว':['หิวข้าว'],'อิ่ม':['อิ่มแล้ว'],'สบาย':['สบายดี'],'ไม่สบาย':['ไม่ค่อยสบาย'],
+ 'ไม่สะดวก':['ไม่สะดวกเลย'],'เจ็บ':['เจ็บอยู่'],'ป่วย':['ป่วยอยู่'],
+ 'เงียบ':['เงียบสงบ'],'เหนื่อย':['เหนื่อยมาก'],
+ 'อากาศดี':['อากาศดีมาก'],'ลมพัด':['มีลมพัด'],
+ 'ข้างๆ':['ข้างข้าง','ด้านข้าง'],'ข้างขวา':['ด้านขวา','ทางขวา'],'ข้างซ้าย':['ด้านซ้าย','ทางซ้าย'],
+ 'เล่นเกม':['เล่นเกมส์'],'ปีนเขา':['ปีนภูเขา','ขึ้นเขา'],
+ 'ขึ้นรถเมล์':['ขึ้นรถเมล','ขึ้นรถบัส','ขึ้นรถโดยสาร','นั่งรถเมล์'],
+ 'ขึ้นเครื่องบิน':['ขึ้นเครื่อง','นั่งเครื่องบิน'],'เล่นสกี':['เล่นสกี้','เล่นสกีหิมะ'],
+ 'ใช้เวลา':['ใช้เวลานาน'],'ขี่จักรยาน':['ปั่นจักรยาน','ขี่จักยาน','ขี่รถจักรยาน'],
+ 'เต้น':['เต้นรำ'],'แย่':['ไม่ดี'],'ผอมเพรียว':['หุ่นเพรียว','เพรียว'],
+ 'หน้าตาไม่ดี':['หน้าตาไม่ดีเลย'],'มีชื่อเสียง':['โด่งดัง'],'ง่วง':['ง่วงนอน']
+};
+function thaiPrint(value){
+ return value.trim().replace(/^(ฤดู.+?)(อากาศ)/,'$1 $2');
+}
 const shortThai=new Map();
 const spellingOwners=new Map();
 for(const [phrase,labels] of Object.entries(thaiRoman)){
@@ -455,21 +561,21 @@ function repairDuuTranscript(raw,card){
  const fixed=text.replace(/true|ทรู/g,'ดู');
  return shortMatch(fixed,['ดู']);
 }
+const speechCandidateLimit=100;
 const cueTasks=new WeakMap();
 const turnTasks=new WeakMap();
+// iOS can skip whitespace-only utterances altogether. Use a muted local
+// syllable as the handover, then let Safari start on the native end event.
 function primeAppleSpeech(r,lang,start){
- // Keep the iOS warm-up silent, independent of the lesson audio setting.
  let synth,u;
  try{
   synth=window.speechSynthesis;
   if(!synth||!window.SpeechSynthesisUtterance)return start();
   if(synth.pending||synth.speaking)synth.cancel();
-  u=new window.SpeechSynthesisUtterance('\u00a0');
-  u.lang=['th-TH','ko-KR','en-US','ja-JP','zh-CN','zh-TW','vi-VN'][lang];
-  u.volume=0;
-  u.rate=1.25;
+  u=new window.SpeechSynthesisUtterance(r.lang==='th-TH'?'อา':'아');
+  u.lang=r.lang;u.volume=0;u.rate=1.4;
  }catch{return start()}
- let active=true;
+ let active=true,timer;
  function clear(cancel){
   if(!active)return false;
   active=false;clearTimeout(timer);cueTasks.delete(r);
@@ -477,59 +583,93 @@ function primeAppleSpeech(r,lang,start){
   if(cancel)try{synth.cancel()}catch{}
   return true;
  }
- const timer=setTimeout(()=>{if(clear(true))start()},4000);
+ timer=setTimeout(()=>{if(clear(true))start()},2600);
  cueTasks.set(r,()=>clear(true));
  u.onend=u.onerror=()=>{if(clear(false))start()};
  try{synth.speak(u)}catch{if(clear(false))start()}
 }
-// Keep native media elements out of the iOS speech loop. Reuse the original MP3 bytes.
+// Keep the embedded recordings on Web Audio on iOS. Reuse a healthy context,
+// and replace one that stays interrupted or whose playback clock stops.
 let lessonContext;
 function unlockLessonAudio(){
  if(!appleMobile)return;
  try{
-  lessonContext??=new (window.AudioContext||window.webkitAudioContext)();
+  if(!lessonContext||lessonContext.state==='closed')
+   lessonContext=new (window.AudioContext||window.webkitAudioContext)();
   if(lessonContext.state!=='running')lessonContext.resume().catch(()=>{});
  }catch{}
 }
 if(appleMobile)document.addEventListener('click',event=>{
  if(event.target.closest?.('#mic,#stopMic,#quizRequest,#homeRequest'))return;
- if(!lessonContext||lessonContext.state==='suspended')unlockLessonAudio()
+ if(!lessonContext||lessonContext.state!=='running')unlockLessonAudio();
 },true);
 function lessonClip(){
- if(!appleMobile||!lessonContext)return new Audio();
- const ctx=lessonContext;
- let source=null,seq=0,watch,startedAt=0;
+ if(!appleMobile||!(window.AudioContext||window.webkitAudioContext))return new Audio();
+ let source=null,seq=0,watch,clock,startedAt=0,playingContext;
+ function detach(){
+  clearTimeout(watch);clearTimeout(clock);
+  if(!source)return;
+  source.onended=null;
+  try{source.stop()}catch{}
+  try{source.disconnect()}catch{}
+  source=null;
+ }
  const clip={
-  pause(){
-   ++seq;clearTimeout(watch);
-   if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
-  },
-  get currentTime(){return source?Math.max(0,ctx.currentTime-startedAt):0},
+  get currentTime(){return source&&playingContext?Math.max(0,playingContext.currentTime-startedAt):0},
+  pause(){++seq;detach()},
   setPacked(key,packed){this.key=key;this.packed=packed},
   removeAttribute(){this.packed=null},load(){},
-  async play(){
+  play(){
    this.pause();
-   const id=seq;
-   watch=setTimeout(()=>{if(id===seq)clip.onerror?.()},6500);
-   try{
-    if(ctx.state!=='running')await ctx.resume();
-    if(id!==seq)return;
-    const key=this.key;
-    const task=cached(soundCache,key,4,()=>ctx.decodeAudioData(unpackMedia(this.packed).buffer));
-    const buffer=await task.catch(err=>{if(soundCache.get(key)===task)soundCache.delete(key);throw err});
-    if(id!==seq)return;
-    source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);
-    source.onended=()=>{
-     if(id!==seq)return;
-     clearTimeout(watch);source.disconnect();source=null;clip.onended?.()
+   const key=this.key,packed=this.packed;
+   function attempt(retried){
+    const id=++seq;
+    if(!lessonContext||lessonContext.state==='closed')unlockLessonAudio();
+    const ctx=lessonContext;
+    const valid=()=>id===seq;
+    const fail=()=>{
+     if(!valid())return;
+     const guard=++seq;
+     clip.onwaiting?.();detach();soundCache.delete(key);
+     if(lessonContext===ctx&&ctx){
+      lessonContext=null;
+      try{ctx.close().catch(()=>{})}catch{}
+     }
+     if(retried||document.hidden){clip.onerror?.();return}
+     watch=setTimeout(()=>{if(seq===guard)attempt(true)},220);
     };
-    startedAt=ctx.currentTime;
-    source.start();
-    clip.onplaying?.();
-   }catch(err){if(id===seq){clearTimeout(watch);throw err}}
+    async function decodeAndPlay(){
+     if(!ctx)return fail();
+     watch=setTimeout(fail,1800);
+     if(ctx.state!=='running')await ctx.resume();
+     if(!valid())return;
+     if(ctx.state!=='running')return fail();
+     const task=cached(soundCache,key,4,()=>ctx.decodeAudioData(unpackMedia(packed).buffer));
+     const buffer=await task.catch(err=>{if(soundCache.get(key)===task)soundCache.delete(key);throw err});
+     if(!valid())return;
+     if(ctx.state!=='running')return fail();
+     source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);
+     const finished=()=>{
+      if(!valid())return;
+      ++seq;detach();clip.onended?.();
+     };
+     const t=ctx.currentTime;startedAt=t;playingContext=ctx;
+     source.onended=finished;source.start();clearTimeout(watch);
+     clock=setTimeout(()=>{
+      if(valid()&&(ctx.state!=='running'||ctx.currentTime<=t+.01))fail();
+     },520);
+     watch=setTimeout(()=>{
+      if(!valid())return;
+      if(ctx.currentTime-t>=buffer.duration-.02)finished();else fail();
+     },buffer.duration*1000+790);
+     clip.onplaying?.();
+    }
+    decodeAndPlay().catch(fail);
+   }
+   attempt(false);
   }
  };
- return clip
+ return clip;
 }
 const micGate=(()=>{
  const ended=new WeakSet();
@@ -566,7 +706,7 @@ function bestText(parts){
 function snapshotSpeech(results){
  // Some engines mutate the result list or remove all interim text at end.
  return Array.from(results||[],part=>{
-  const alts=Array.from(part).slice(0,60)
+  const alts=Array.from(part).slice(0,speechCandidateLimit)
    .filter(x=>typeof x?.transcript==='string'&&x.transcript.trim())
    .map(x=>({transcript:x.transcript.trim()}));
   alts.isFinal=part.isFinal===true;
@@ -576,15 +716,20 @@ function snapshotSpeech(results){
 function asFinal(parts){
  return parts.map(p=>Object.assign(p.slice(),{isFinal:true}));
 }
+const reconnectingLabel=[
+ 'กำลังเชื่อมต่อไมค์อีกครั้ง…','마이크를 다시 연결하는 중…','Reconnecting the microphone…','マイクを再接続しています…','正在重新连接麦克风…','正在重新連接麥克風…','Đang kết nối lại micrô…'
+];
+const noInputLabel=[
+ 'ยังไม่ได้รับเสียง หยุดสักครู่แล้วแตะเริ่มพูดอีกครั้ง','음성 입력이 없어요. 잠시 후 말하기를 다시 눌러 주세요.','No speech received. Wait a moment and tap Speak again.','音声が届きません。少し待ってから、もう一度話してください。','未收到语音。请稍等片刻后再次点击说话。','未收到語音。請稍候再點一下說話。','Chưa nhận được giọng nói. Hãy đợi một chút rồi nhấn Nói lần nữa.'
+];
 function driveRecognition(r,opts){
- const {current,lang,onReady,preview,finishTurn,processing,onError}=opts;
+ const {current,lang,onReady,preview,finishTurn,processing,onError,onSpeech}=opts;
  let ready=false,activity=false,audioEnded=false,settled=false,started=0;
- let last=[],complete=false,issue='',watch,readyFallback;
+ let last=[],complete=false,issue='',watch;
  const active=()=>!settled&&current();
  function cleanup(){
-  settled=true;
-  clearTimeout(watch);clearTimeout(readyFallback);turnTasks.delete(r);
-  r.onstart=r.onaudiostart=r.onspeechstart=r.onaudioend=r.onspeechend=null;
+  settled=true;clearTimeout(watch);turnTasks.delete(r);
+  r.onstart=r.onsoundstart=r.onaudiostart=r.onspeechstart=r.onaudioend=r.onspeechend=null;
   r.onresult=r.onnomatch=r.onerror=r.onend=null;
  }
  turnTasks.set(r,cleanup);
@@ -593,8 +738,7 @@ function driveRecognition(r,opts){
   cleanup();
   if(ended)micGate.finish(r);
   const fast=!activity&&performance.now()-started<1900;
-  // Only a confirmed match can be recovered from an interim result.
-  // A partial or missing transcript is never counted as a wrong answer.
+  // No transcript, timeout and network failures never subtract a try.
   if(issue&&(!last.length||!['no-speech','aborted','network','audio-capture','nomatch'].includes(issue)))
    return onError(issue,fast,ready);
   finishTurn(last,complete,fast,ready);
@@ -602,33 +746,35 @@ function driveRecognition(r,opts){
  function wait(ms){
   if(!active())return;
   clearTimeout(watch);
-  const left=20000-(performance.now()-started);
+  const left=22000-(performance.now()-started);
   watch=setTimeout(()=>settle(false),Math.max(1,Math.min(left,ms)));
  }
  function listening(){
   if(!active()||ready||audioEnded||issue)return;
-  clearTimeout(readyFallback);
   ready=true;
-  wait(appleMobile?9500:13000);
+  wait(appleMobile?8200:13000);
   onReady();
  }
  r.onstart=()=>{
-  if(!active()||ready)return;
-  if(!('onaudiostart' in Object.getPrototypeOf(r)))return listening();
-  readyFallback=setTimeout(listening,450);
+  if(!active()||ready||audioEnded||issue)return;
+  // Safari can send start while the previous audio input is still unavailable.
+  // Never animate the bars after a fixed delay.
+  if(!appleMobile&&!('onaudiostart' in Object.getPrototypeOf(r)))return listening();
+  wait(appleMobile?4900:6500);
  };
- r.onaudiostart=listening;
+ r.onaudiostart=r.onsoundstart=listening;
  r.onspeechstart=()=>{
   if(!active()||audioEnded||issue)return;
-  listening();activity=true;wait(10000);
+  listening();activity=true;onSpeech(true);wait(11500);
  };
  r.onspeechend=()=>{
-  if(active()&&!audioEnded&&!issue)wait(appleMobile?6500:4500);
+  if(!active()||audioEnded||issue)return;
+  onSpeech(false);wait(appleMobile?6400:4500);
  };
  r.onaudioend=()=>{
   if(!active())return;
-  audioEnded=true;processing();
-  if(!issue)wait(appleMobile?5000:3500);
+  audioEnded=true;onSpeech(false);processing();
+  if(!issue)wait(appleMobile?4500:3500);
  };
  r.onresult=event=>{
   if(!active()||complete)return;
@@ -638,46 +784,46 @@ function driveRecognition(r,opts){
   if(issue)return;
   listening();activity=true;
   last=parts;complete=parts.every(p=>p.isFinal);
-  preview(parts,!audioEnded&&!complete);
-  if(complete||audioEnded)processing();
-  // iOS can become deaf for the rest of a visit if we stop it as soon as
-  // onresult fires. Let WebKit end the session. Only time out a stuck one.
+  const live=!audioEnded&&!complete;
+  preview(parts,live);onSpeech(live);
+  if(!live)processing();
+  // Wait for the native end on iOS, even after a successful final result.
+  // Interrupting a healthy session can break subsequent attempts in WebKit.
   if(complete&&!appleMobile)return settle(false);
-  wait(complete||audioEnded?5000:7500);
+  wait(complete||audioEnded?4800:7800);
  };
  r.onnomatch=()=>{
   if(!active()||complete)return;
-  issue='nomatch';processing();wait(appleMobile?3500:1500);
+  issue='nomatch';processing();wait(appleMobile?2700:1500);
  };
  r.onerror=e=>{
   if(!active())return;
-  issue=e.error||'unknown';processing();
-  // Wait briefly for native end even on an error. No stop/start collision.
-  wait(appleMobile?2000:900);
+  if(!complete)issue=e.error||'unknown';
+  processing();wait(appleMobile?1800:900);
  };
  r.onend=()=>settle(true);
  function startNative(){
   if(!active())return;
   started=performance.now();
   if(document.hidden){issue='hidden';return settle(true)}
-  wait(appleMobile?8500:6500);
+  wait(appleMobile?9500:6500);
   try{r.start()}catch(err){
    issue=['NotAllowedError','SecurityError'].includes(err.name)?'not-allowed':
      err.name==='NotSupportedError'?'language-not-supported':'start-failed';
    settle(true);
   }
  }
- if(appleMobile)primeAppleSpeech(r,lang,startNative);
+ if(appleMobile&&!opts.retried)primeAppleSpeech(r,lang,startNative);
  else startNative();
 }
 function relaxedCandidates(parts,prior){
  if(!parts.length||parts.some(r=>r.isFinal===false))return [];
  let list=prior?[prior,'']:[''];
  for(const part of parts){
-  const pieces=Array.from(part).slice(0,60).map(x=>x.transcript?.trim()).filter(Boolean);
+  const pieces=Array.from(part).slice(0,speechCandidateLimit).map(x=>x.transcript?.trim()).filter(Boolean);
   const next=new Set();
-  for(let rank=0;rank<list.length+pieces.length-1&&next.size<180;rank++){
-   for(let j=0;j<=rank&&next.size<180;j++){
+  for(let rank=0;rank<list.length+pieces.length-1&&next.size<320;rank++){
+   for(let j=0;j<=rank&&next.size<320;j++){
     const i=rank-j;
     if(i<list.length&&j<pieces.length)next.add((list[i]+' '+pieces[j]).trim());
    }
@@ -869,7 +1015,82 @@ function attachAnswerInput({$,L,lang,target,bind,signal,turn,interrupt,scoreAtte
  return {reset,hide,voice,active:()=>!form.hidden};
 }
 
+function bindCardLayout(signal,bind){
+ const id=x=>document.getElementById(x);
+ const quiz=id('quiz'),photo=id('photo'),prompt=id('thai'),answer=id('answer'),controls=id('controlGrid');
+ const px=v=>parseFloat(v)||0;
+ let frame=0;
+ function fit(node,space,min,preferOne=false){
+  if(!node||!node.textContent||!node.clientWidth)return;
+  node.style.fontSize='';node.style.whiteSpace='';
+  const max=px(getComputedStyle(node).fontSize);
+  // Keep a phrase on one line when it remains legible. Otherwise use the
+  // word breaks already in the card, keeping Thai tone marks with their units.
+  const fits=()=>node.scrollWidth<=node.clientWidth+.5&&
+   Math.max(node.scrollHeight,node.getBoundingClientRect().height)<=space+.75;
+  if(preferOne){
+   node.style.whiteSpace='nowrap';
+   if(fits())return;
+   const size=Math.floor(2*max*(node.clientWidth-1)/Math.max(node.scrollWidth,1))/2;
+   if(size>=Math.min(17,max)){
+    node.style.fontSize=size+'px';if(fits())return;
+   }
+   node.style.whiteSpace='';node.style.fontSize='';
+  }
+  if(fits())return;
+  let a=Math.round(min*2),b=Math.floor(max*2),best=a;
+  while(a<=b){
+   const mid=(a+b)>>1;node.style.fontSize=mid/2+'px';
+   if(fits()){best=mid;a=mid+1}else b=mid-1;
+  }
+  node.style.fontSize=best/2+'px';
+ }
+ function layout(){
+  if(signal.aborted||quiz.hidden||!answer.clientWidth)return;
+  const deck=id('deckName');
+  fit(deck,30,11,true);
+  fit(prompt.firstElementChild,prompt.clientHeight-2,11,true);
+  const ko=answer.lang==='ko';
+  for(const cell of answer.querySelectorAll('.pair>span')){
+   const css=getComputedStyle(cell);
+   const title=cell.querySelector('small');
+   const th=title?px(css.gridTemplateRows.split(' ')[0]):0;
+   const usable=cell.clientHeight-px(css.paddingTop)-px(css.paddingBottom)-px(css.rowGap)-th;
+   if(title)fit(title,th,9.5);
+   const text=cell.lastElementChild;
+   const shortThai=text.lang==='th'&&!text.querySelector('br')&&!text.textContent.includes(' ');
+   fit(text,usable-1,10,ko||shortThai);
+  }
+ }
+ function schedule(){
+  if(signal.aborted||frame)return;
+  frame=requestAnimationFrame(()=>{frame=0;layout()});
+ }
+ for(const ev of ['resize','pageshow'])bind(window,ev,schedule);
+ bind(document,'fullscreenchange',schedule);
+ bind(document,'webkitfullscreenchange',schedule);
+ if(document.fonts?.addEventListener)bind(document.fonts,'loadingdone',schedule);
+ document.fonts?.ready.then(schedule);
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(schedule);
+  for(const box of [prompt,answer,controls,id('practiceHeader')])observer.observe(box);
+  signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
+ }
+ signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
+ return function update(card,text,locale){
+  const diagram=card.idx>=91&&card.idx<=96;
+  photo.classList.toggle('diagram',diagram);
+  // Only the side margins show the backdrop. Keep the complete original
+  // in front so neither the chair nor the cat is cropped or stretched.
+  if(diagram)photo.style.setProperty('--scene','url("'+photo.src+'")');
+  else photo.style.removeProperty('--scene');
+  const label=document.createElement('span');label.className='meaning';label.textContent=text;
+  prompt.lang=locale;prompt.replaceChildren(label);
+  layout();schedule();
+ };
+}
 function run0({DECKS,L,lang,locale,same,target,bind,signal,state,initialMode}){let observer;
+ const fitStudyCard=bindCardLayout(signal,bind);
 const $=id=>document.getElementById(id); let deck=null,lessonSize=0,queue=[],miss=[],index=0,round=1,revealed=false,mode="memory",recognition=null,recognitionTimer=null,micPermission="unknown",permissionTask=null,screenGeneration=0, audioTimer=null, audioWatch=null;
 function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function audioSession(type){if(appleMobile)return;try{if(navigator.audioSession)navigator.audioSession.type=type;}catch(e){}}
@@ -996,9 +1217,9 @@ function showStage(learned,total){
 }
 function screen(name){keyboard.reset();clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
 function start(d){savePage();stopAudio();deck=d;round=1;queue=shuffle(d.cards);lessonSize=queue.length;miss=[];index=0;screen('quiz');render();enter('quiz')}
-function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);const prompt=$('thai');prompt.textContent=same?'':words[c.idx][lang];prompt.lang=locale;prompt.style.fontSize=prompt.textContent.length>16?'19px':'';$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
+function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
 prepareSolution(c.ko);if(mode==='speech'&&requiredSpeechForms(c)&&speechAPI())speechStatus(L.pair);
-syncTries();keyboard.reset()}
+syncTries();keyboard.reset();fitStudyCard(c,same?'':words[c.idx][lang],locale)}
 function syncTries(){
  const t=$('tries');t.hidden=mode!=='speech'||revealed;
  t.setAttribute('data-used',String(Math.min(3,failures)));
@@ -1104,51 +1325,7 @@ function playFromCard(which=null){
  }
  speak(false,which);
 }
-// Only Korean two-part expressions use the adaptive layout. Measure the masked
-// answer and the revealed answer alike so a tap cannot move the controls.
-let phraseFrame=0;
-function fitKoreanPhrase(){
- const root=$('quiz'),answer=$('answer');
- if(signal.aborted||!root||root.hidden||!root.classList.contains('koMulti')||!answer.clientWidth)return;
- answer.classList.remove('stackedForms');
- answer.classList.add('probeForms');
- const needsRows=Array.from(answer.querySelectorAll('.pair>span')).some(cell=>{
-   const usable=cell.clientWidth-8;
-   return Array.from(cell.children).some(node=>node.getBoundingClientRect().width+5>usable);
- });
- answer.classList.remove('probeForms');
- answer.classList.toggle('stackedForms',needsRows);
- const photo=$('photo');
- if(!photo.complete||!photo.naturalWidth)return;
- // Keep the same image limit in fullscreen and while the keyboard is open.
- const height=studySize.height;
- const bottomSpace=(studySize.height<=650&&root.classList.contains('speaking')?2:6)
-   +(parseFloat(getComputedStyle(root.parentElement).paddingBottom)||0)
-   +(parseFloat(getComputedStyle(document.body).paddingBottom)||0);
- const imageH=photo.getBoundingClientRect().height;
- const used=$('controlGrid').getBoundingClientRect().bottom+window.scrollY-imageH+bottomSpace;
- const limit=Math.max(84,Math.floor(height-used-2));
- const value=limit+'px';
- if(root.style.getPropertyValue('--phrase-image-limit')!==value)root.style.setProperty('--phrase-image-limit',value);
-}
-function schedulePhraseFit(){
- if(phraseFrame||signal.aborted)return;
- phraseFrame=requestAnimationFrame(()=>{phraseFrame=0;if(!signal.aborted)fitKoreanPhrase()});
-}
-bind($('photo'),'load',schedulePhraseFit);
-bind(window,'resize',schedulePhraseFit);
-bind(window,'pageshow',schedulePhraseFit);
-if(window.visualViewport)bind(window.visualViewport,'resize',schedulePhraseFit);
-if(document.fonts){
- document.fonts.ready.then(schedulePhraseFit);
- if(document.fonts.addEventListener)bind(document.fonts,'loadingdone',schedulePhraseFit);
-}
-if(window.ResizeObserver){
- const geometry=new ResizeObserver(schedulePhraseFit);
- for(const id of ['thai','progress','controlGrid'])geometry.observe($(id));
- signal.addEventListener('abort',()=>geometry.disconnect(),{once:true});
-}
-signal.addEventListener('abort',()=>cancelAnimationFrame(phraseFrame),{once:true});
+
 // A history entry may come from an older file published at the same address.
 function currentKoreanCard(c){
  const m=c.ko.match(/^((.+?[이가은는을를])\s+[^-]+)-([^\s-]+)$/);
@@ -1166,10 +1343,7 @@ function prepareSolution(value){
  el.classList.toggle('masked',true);
  el.hidden=false;
  const forms=value.split('-');
- const multi=forms.length===2&&/^.+?[이가은는을를]\s+/.test(forms[0]);
- $('quiz').classList.toggle('koMulti',multi);
- $('quiz').style.removeProperty('--phrase-image-limit');
- el.classList.remove('stackedForms','probeForms');
+
  el.classList.toggle('twoForms',forms.length===2);
  el.textContent=value;
  if(forms.length!==2)return;
@@ -1188,7 +1362,7 @@ function prepareSolution(value){
  });
  el.append(pair);displaySpokenForms(0);
  el.removeAttribute('aria-hidden');
- if(multi){fitKoreanPhrase();schedulePhraseFit()}
+
 }
 const voiceBox=$('transcript'),heardNode=$('heard');
 const wave=document.createElement('span');
@@ -1222,6 +1396,7 @@ function transcript(text='',live=false){
  const b=voiceBox;
  b.hidden=mode!=='speech';
  b.classList.toggle('listening',live);
+ if(!live)b.classList.remove('hasSpeech');
  b.classList.toggle('waiting',live&&!text);
 
  heardNode.textContent=text||(live?'':'—');
@@ -1313,22 +1488,64 @@ function heardBaseAlias(card){
  if(card.ko==='듣다-들어요')return '됐다';
  return '';
 }
-function displayKoreanSpeech(card,raw,accepted=false){
- if(card.ko==='읽다-읽어요'){
-  const text=normalizeKorean(raw);
-  if(readCardForms[1].some(p=>readCardForms[0].some(b=>p+b===text)))return '읽어요 읽다';
-  if(accepted||readCardForms[0].some(a=>readCardForms[1].some(b=>a+b===text)))return '읽다 읽어요';
-  return raw;
+// Each variant has a specific form. Do not accept an isolated verb in place
+// of a required subject, season, or object. Written answers use evaluateTyped.
+function spokenFormsOf(card,mask){
+ return card.ko.split('-').filter((_,i)=>mask&(1<<i)).map(s=>s.trim()).join(' ');
+}
+const kSounds={
+ '가요':['가용'],'봐요':['봐여','바여'],'사요':['사여'],'만나다':['만나따'],
+ '만나요':['만나여'],'먹다':['먹따'],'먹어요':['머거여'],'읽어요':['일거요','일거여','익어요'],
+ '있다':['잇다','읻다'],'있어요':['이서요'],'없다':['업다'],'없어요':['업써여'],
+ '듣다':['듯다'],'들어요':['드러여'],
+ '자다':['자따'],'줘요':['줘여','주어여'],'쓰다':['쓰따'],'쉬어요':['셔요'],
+ '배워요':['배워여'],'알다':['알따'],'알아요':['아라여'],'모르다':['모르따'],'몰라요':['몰라여'],
+ '일하다':['일하따'],'공부해요':['공부헤요'],'좋아하다':['조아하다'],'좋아해요':['조아해요','조아헤요'],
+ '싫어하다':['시러하다'],'싫어해요':['시러해요','시러헤요'],'산책하다':['산채카다'],'산책해요':['산채캐요'],
+ '수영하다':['수영하따'],'이야기하다':['얘기하다'],'이야기해요':['얘기해요'],
+ '찍다':['찍따','직따'],'찍어요':['찌거요'],'그려요':['그리어요'],
+ '좋다':['조타'],'좋아요':['조아요'],'많다':['만타'],'많아요':['마나요'],
+ '작다':['작따'],'작아요':['자가요'],'맛있다':['마시따','마싯따','마딛따'],'맛있어요':['마시써요','마디써요'],
+ '맛없다':['마덥따','맛업따'],'맛없어요':['맛업써요','마덥서요'],
+ '재미있다':['재밌다','재미이따'],'재미있어요':['재밌어요','재미이써요'],
+ '재미없다':['재미업따'],'재미없어요':['재미업써요'],
+ '예쁘다':['이쁘다'],'예뻐요':['이뻐요'],'덥다':['덥따'],'춥다':['춥따'],
+ '따뜻하다':['따뜨타다','따듯하다'],'따뜻해요':['따뜨태요','따듯해요'],
+ '싫다':['실타'],'싫어요':['시러요'],'쉽다':['쉽따'],'짧다':['짤따'],'짧아요':['짤바요'],
+ '맑다':['막따'],'맑아요':['말가요'],'흐려요':['흐리어요'],'깨끗하다':['깨끄타다'],'깨끗해요':['깨끄태요'],
+ '바쁘다':['바뿌다'],'배고파요':['배고파여'],'피곤하다':['피곤하따'],
+ '타다':['타따'],'타요':['타여'],'등산해요':['등산헤요'],
+ '걸리다':['걸리따'],'걸려요':['걸리어요'],'춤춰요':['춤추어요'],
+ '날씬하다':['날신하다'],'날씬해요':['날신해요'],
+ '못생기다':['몯쌩기다','모쌩기다'],'못생겼어요':['못생겨써요','몯쌩겨써요','모쌩겨써요'],
+ '졸려요':['졸리어요'],'유명해요':['유명헤요'],
+ '위':['위예요','위에요'],'아래':['아래에','아래예요'],'밑':['미테','밋'],'옆':['여페','엽'],
+ '오른쪽':['오른쪽에','오른쪼게'],'왼쪽':['왼쪽에','왼쪼게'],'앞':['아페','압'],'안':['아네'],'밖':['바께','박']
+};
+const kNouns={
+ 사진을:['사진을','사지늘'],그림을:['그림을','그리믈'],비가:['비가'],눈이:['눈이','누니'],
+ 바람이:['바람이','바라미'],날씨가:['날씨가','날시가'],봄은:['봄은','보믄'],여름은:['여름은','여르믄'],
+ 가을은:['가을은','가으른'],겨울은:['겨울은','겨우른'],버스를:['버스를'],비행기를:['비행기를'],
+ 스키를:['스키를'],시간이:['시간이','시가니'],자전거를:['자전거를']
+};
+function speechVariants(value){
+ const prefix=Object.keys(kNouns).find(k=>value.startsWith(k));
+ const body=prefix?value.slice(prefix.length):value;
+ const set=new Set([body,...(kSounds[body]||[])]);
+ if(body.endsWith('하다')){
+  const stem=body.slice(0,-2);
+  if(['공부','운동','수영','여행','산책','구경','청소','요리','축구','게임','노래','등산'].includes(stem)){
+   const last=stem.charCodeAt(stem.length-1)-0xAC00;
+   set.add(stem+(last%28?'을':'를')+'하다');
+  }
  }
- const alias=heardBaseAlias(card);
- if(!alias)return raw;
- const normalized=normalizeKorean(raw);
- if(!normalized.includes(alias))return raw;
- const [base,present]=card.ko.split('-');
- const other=card.ko==='있다-있어요'?'이써요':'드러요';
- if(normalized===present+alias||normalized===other+alias)return present+' '+base;
- if(normalized===alias+present||normalized===alias+other||accepted)return base+' '+present;
- return raw;
+ if(body.endsWith('해요')){
+  const stem=body.slice(0,-2);
+  for(const variant of speechVariants(stem+'하다')){
+   if(variant.endsWith('하다'))set.add(variant.slice(0,-2)+'해요');
+  }
+ }
+ return (prefix?kNouns[prefix]:['']).flatMap(subject=>[...set].map(t=>subject+t));
 }
 function requiredSpeechForms(c){
   if(c.ko==='읽다-읽어요')return readCardForms;
@@ -1431,12 +1648,12 @@ function remainingForm(){
  if(!carry?.mask)return L.continue;
  return (carry.mask===1?L.present:L.base)+' · '+L.continue;
 }
-const speechCandidateLimit=60;
+
 function deferMic(ms,automatic,retried){
  const gen=screenGeneration,card=queue[index];
  clearRecognitionTimer();
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent=L.stop;
- speechStatus(L.wait);
+ speechStatus(retried?reconnectingLabel[lang]:L.wait);
  recognitionTimer=setTimeout(()=>{
   recognitionTimer=null;
   if(signal.aborted||gen!==screenGeneration||card!==queue[index]||$('quiz').hidden)return;
@@ -1464,7 +1681,7 @@ function makeEvaluator(card,prior){
  const form=(values,present=false)=>{
   const opts=new Set();
   for(const v of values){
-   for(const x of [v,...(alternatives[v]||[])]){
+   for(const x of [...speechVariants(v),...(alternatives[v]||[])]){
     opts.add(x);
     if(present&&x.endsWith('요'))opts.add(x.slice(0,-1)+'여');
     if(!present&&x.endsWith('다'))opts.add(x.slice(0,-1)+'따');
@@ -1517,29 +1734,34 @@ function makeEvaluator(card,prior){
  }
  return function(parts){
   const best=bestText(parts),key=normalizeKorean(best);
-  if(!key)return {};
+
   // Do not let a less likely alternative supply an omitted subject or object.
   if(!held&&!fragment&&shortPair(key))return {wrong:best,mask:0};
   const seen=new Set();
-  let incomplete=null;
+  let incomplete=null,oneForm=null;
   for(const raw of relaxedCandidates(asFinal(parts),fragment)){
    const k=normalizeKorean(raw);
    if(!k||k.length>90||seen.has(k))continue;
    seen.add(k);
-   if(together.test(k))return {answer:raw,mask:pair?3:0};
+   if(together.test(k))return {answer:pair?spokenFormsOf(card,3):card.ko,mask:pair?3:0};
    if(!pair)continue;
    const got=dictionary.test(k)?1:present.test(k)?2:0;
    if(got){
     const mask=held|got;
-    if(mask===3)return {answer:combined(raw),mask};
-    return {prefix:raw,mask};
+    if(mask===3)return {answer:spokenFormsOf(card,mask),mask};
+    // Keep alternatives separate. A single full hypothesis can improve
+    // a partial hypothesis but two guesses for one utterance never combine.
+    if(!oneForm)oneForm={prefix:spokenFormsOf(card,mask),mask};
+    continue;
    }
    if(!incomplete){
     const item=partial(k);
-    if(item)incomplete={prefix:raw,...item};
+    if(item)incomplete={prefix:[spokenFormsOf(card,item.mask),item.fragment].filter(Boolean).join(" "),...item};
    }
   }
+  if(oneForm)return oneForm;
   if(incomplete)return incomplete;
+  if(!key)return {};
   const got=firstCompleteWord(best);
   // A correct first word followed by an error keeps that word only.
   return {wrong:combined(best),mask:held||got};
@@ -1558,7 +1780,7 @@ function followPrefix(card,outcome,prior,automatic){
 function scoreAttempt(card,prior,outcome,complete,automatic){
  if(outcome.answer){
   const practice=revealed;
-  stopRecognition({keepForms:true});carry=null;transcript(displayKoreanSpeech(card,outcome.answer,true));
+  stopRecognition({keepForms:true});carry=null;transcript(outcome.answer);
   if(!practice)reveal(false,outcome.mask||0);
   else if(!keyboard.active()){
    earnedForms=outcome.mask||1;
@@ -1605,12 +1827,12 @@ function beginSpeech(automatic=false,retried=false){
  let r;
  try{
   r=new API();r.lang=target?'th-TH':'ko-KR';r.continuous=false;r.interimResults=true;
-  try{r.maxAlternatives=speechCandidateLimit}catch{try{r.maxAlternatives=20}catch{}}
+  try{r.maxAlternatives=retried?20:speechCandidateLimit}catch{try{r.maxAlternatives=20}catch{}}
  }catch{retryUI(L.connectFail);return}
  const hinted=short&&addThaiHints(r,deck);
  recognition=r;transcript(prior,false);
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent=L.stop;
- speechStatus(L.wait);
+ speechStatus(retried?reconnectingLabel[lang]:L.wait);
  const current=()=>!signal.aborted&&recognition===r&&gen===screenGeneration&&
   queue[index]===card&&mode==='speech'&&!$('quiz').hidden;
  function missed(message=L.fail){
@@ -1619,12 +1841,14 @@ function beginSpeech(automatic=false,retried=false){
  }
  function reconnect(message=L.connectFail){
   if(!current())return;
-  if(retried||document.hidden)return missed(message);
+  if(document.hidden)return missed(L.stopped);
+  if(retried)return missed(message);
   stopRecognition();
-  deferMic(appleMobile?700:550,automatic,true);
+  deferMic(appleMobile?1050:550,automatic,true);
  }
  driveRecognition(r,{
-  current,lang,
+  current,lang,retried,
+  onSpeech(active){if(current())voiceBox.classList.toggle('hasSpeech',active)},
   onReady(){
    transcript(prior,true);hideSettings('quiz');
    $('stopMic').textContent=L.stop;$('micText').textContent=L.live;
@@ -1635,21 +1859,17 @@ function beginSpeech(automatic=false,retried=false){
    speechStatus(L.process);
   },
   preview(parts,live){
-   const best=bestText(parts);
-   let display=(prior+' '+best).trim();
-   if(target===0){
-    if(prior&&normalizeKorean(best).startsWith(normalizeKorean(prior)))display=best;
-    if(revealed||requiredSpeechForms(card)){
-     const result=evaluate(parts);
-     displaySpokenForms(result.mask||(result.answer?1:earnedForms));
-    }
-   }
-   transcript(displayKoreanSpeech(card,display),live);
+   const best=bestText(parts),result=evaluate(asFinal(parts));
+   const raw=prior&&normalizeKorean(best).startsWith(normalizeKorean(prior))?best:(prior+' '+best).trim();
+   const display=result.answer||result.prefix||raw;
+   if(revealed||requiredSpeechForms(card))displaySpokenForms(result.mask||(result.answer?1:earnedForms));
+   transcript(display,live);
   },
   finishTurn(parts,complete,fast,ready){
    if(!current())return;
    if(parts.length&&scoreAttempt(card,prior,evaluate(asFinal(parts),true),complete,automatic))return;
-   if(!parts.length&&fast&&(!ready||appleMobile))return reconnect(L.fail);
+   if(!parts.length&&(appleMobile||fast&&!ready))
+    return reconnect(appleMobile?noInputLabel[lang]:L.fail);
    missed();
   },
   onError(error,fast,ready){
@@ -1659,9 +1879,9 @@ function beginSpeech(automatic=false,retried=false){
     return reconnect(L.fail);
    }
    if(['not-allowed','service-not-allowed'].includes(error))micPermission='unknown';
-   if(['audio-capture','aborted','network','start-failed'].includes(error)&&(!ready||fast))
+   if(['audio-capture','aborted','network','start-failed'].includes(error)&&(appleMobile||!ready||fast))
     return reconnect(error==='network'?L.network:L.connectFail);
-   if(error==='no-speech'||error==='nomatch')return appleMobile&&fast?reconnect(L.fail):missed();
+   if(error==='no-speech'||error==='nomatch')return appleMobile?reconnect(noInputLabel[lang]):missed();
    const messages={'not-allowed':permissionMessage(),'service-not-allowed':localFile()?L.https:L.unsupported,'audio-capture':L.connectFail,'network':L.network,'language-not-supported':L.unsupported,'aborted':L.stopped,'hidden':L.stopped};
    retryUI(messages[error]||L.fail,['not-allowed','service-not-allowed','audio-capture'].includes(error));
   }
@@ -1687,6 +1907,7 @@ $('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpee
  return {dispose(){clearStage();stopRecognition();stopAudio();observer?.disconnect()},getMode:()=>mode,restore(s){pendingBack.length=0;restorePage(s)}}
 }
 function run1({DECKS,L,lang,locale,same,target,bind,signal,state,initialMode}){let observer;
+ const fitStudyCard=bindCardLayout(signal,bind);
 const $=id=>document.getElementById(id); let deck=null,lessonSize=0,queue=[],miss=[],index=0,round=1,revealed=false,utterance=null,mode="memory",recognition=null,recognitionTimer=null,micPermission="unknown",permissionTask=null,screenGeneration=0, audioTimer=null, audioWatch=null, audioPrimed=false;
 function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function audioSession(type){if(appleMobile)return;try{if(navigator.audioSession)navigator.audioSession.type=type;}catch(e){}}
@@ -1795,10 +2016,10 @@ function showStage(learned,total){
 }
 function screen(name){keyboard.reset();clearStage();$('appHeader').hidden=name==='quiz';screenGeneration++;stopRecognition();for(const id of ['home','quiz','result'])$(id).hidden=id!==name;$('resultNav').hidden=name!=='result';document.getElementById('appHeader').classList.toggle('summaryHeader',name==='result');window.scrollTo(0,0)}
 function start(d){savePage();stopAudio();deck=d;round=1;queue=shuffle(d.cards);lessonSize=queue.length;miss=[];index=0;screen('quiz');render();enter('quiz')}
-function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);const prompt=$('thai');prompt.textContent=same?'':words[c.idx][lang];prompt.lang=locale;prompt.style.fontSize=prompt.textContent.length>16?'19px':'';$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
+function render(){carry=null;$('practiceHeader').hidden=false;$('memoryTitle').hidden=mode!=='memory';$('speechTitle').hidden=mode!=='speech';$('quiz').classList.toggle('speaking',mode==='speech');screenGeneration++;stopRecognition();stopAudio();revealed=false;let c=queue[index];$('deckName').textContent=deck.name;$('round').textContent=L.round.replace('%',round);$('position').textContent=(index+1)+' / '+queue.length;$('missCount').hidden=false;updateMissCount();$('progress').max=queue.length;$('progress').setAttribute('aria-label',L.count.replace('%',queue.length));$('progress').value=index+1;$('photo').src=picture(c.img);$('answer').hidden=true;$('answer').textContent='';$('skipSpeech').hidden=false;$('answerArea').hidden=true;$('reveal').hidden=mode==='speech';$('audioNotice').hidden=true;$('speechBox').hidden=mode!=='speech';$('memoryActions').hidden=false;failures=0;resetSpeechUI();
 prepareSolution(c.th);
 if(mode==='speech'&&speechAPI()){checkThaiHints(speechAPI());if(shortWords(c).length)speechStatus(shortHints[lang])}
-syncTries();keyboard.reset()}
+syncTries();keyboard.reset();fitStudyCard(c,same?'':words[c.idx][lang],locale)}
 function syncTries(){
  const t=$('tries');t.hidden=mode!=='speech'||revealed;
  t.setAttribute('data-used',String(Math.min(3,failures)));
@@ -1877,7 +2098,7 @@ function prepareSolution(value){
    row.append(unit)})}
  else row.append(v.replace(/^(ฤดู.+?)(อากาศ)/,'$1 $2'));
  });
- if(!numbered&&form.length>12)word.className='long';
+
  box.append(word);pair.append(box)
  });el.append(pair);
 }
@@ -1913,6 +2134,7 @@ function transcript(text='',live=false){
  const b=voiceBox;
  b.hidden=mode!=='speech';
  b.classList.toggle('listening',live);
+ if(!live)b.classList.remove('hasSpeech');
  b.classList.toggle('waiting',live&&!text);
 
  heardNode.textContent=text||(live?'':'—');
@@ -2002,7 +2224,7 @@ function wrongAnswer(){
  syncTries();verdict(false);
 }
 function clearRecognitionTimer(){if(recognitionTimer!==null){clearTimeout(recognitionTimer);recognitionTimer=null;}}
-const speechCandidateLimit=60;
+
 let advanceTimer=null;
 function cancelAdvance(){
  if(advanceTimer===null)return;
@@ -2037,18 +2259,29 @@ function relaxedThai(candidates,card,targets){
   'ข้างบน':['ด้านบน'],'ข้างล่าง':['ด้านล่าง'],'ข้างหน้า':['ด้านหน้า'],
   'ข้างหลัง':['ด้านหลัง'],'ข้างใน':['ด้านใน'],'ข้างนอก':['ด้านนอก']
  };
- const valid=new Set(targets.map(fold));
- for(const word of card.th.split('/'))for(const alias of aliases[word.trim()]||[])valid.add(fold(alias));
+ const choices=card.th.split('/').map(t=>t.trim());
+ const valid=new Map();
+ for(const word of choices){
+  const correct=thaiPrint(word);
+  for(const t of [word,...(aliases[word]||[]),...(moreThai[word]||[])])valid.set(fold(t),correct);
+ }
+ if(choices.length===1)for(const t of targets)valid.set(fold(t),thaiPrint(choices[0]));
  for(const raw of candidates){
-  const text=normalizeThai(raw).replace(/^(?:เอ่อ|อืม|เออ|อ่า|อื้ม)/,'').replace(endings,'').replace(/ๆ+$/,'');
-  if(!text||text.length>140)continue;
-  const v=fold(text);
-  if(valid.has(v))return raw;
-  const short=fold(text.replace(/(?:เลย|หน่อย|ด้วย|สิ|ซิ|อะ|อ่ะ|นะ)$/,''));
-  if(short&&valid.has(short))return raw;
-  for(let n=2;n<=4;n++){
-   const one=text.slice(0,text.length/n);
-   if(one&&one.repeat(n)===text&&valid.has(fold(one)))return raw;
+  // Check the intact phrase before stripping particles. อ่าน begins with อ่า.
+  const phrase=normalizeThai(raw);
+  if(!phrase||phrase.length>140)continue;
+  for(const start of new Set([phrase,phrase.replace(/^(?:เอ่อ|อืม|เออ|อ่า|อื้ม)/,'')])){
+   const bare=start.replace(/^(?:คำว่า|คำตอบคือ|พูดว่า)/,'').replace(endings,'');
+   for(const text of new Set([start,bare,bare.replace(/(?:เลย|หน่อย|ด้วย|สิ|ซิ|อะ|อ่ะ|นะ)$/,'')])){
+    const k=fold(text.replace(/ๆ+$/,''));
+    if(!k)continue;
+    if(valid.has(k))return valid.get(k);
+    for(let n=2;n<=4;n++){
+     if(k.length%n)continue;
+     const one=k.slice(0,k.length/n);
+     if(one.repeat(n)===k&&valid.has(one))return valid.get(one);
+    }
+   }
   }
  }
  return '';
@@ -2068,7 +2301,11 @@ function thaiMatch(parts,card,prior,fromMic=true){
   paths=next;
  }
  // Prefer a real Thai result, even when it is far down the alternatives list.
- for(const [key,phrase] of paths)if(targets.includes(key))return phrase;
+ const options=card.th.split('/').map(v=>v.trim());
+ for(const key of paths.keys())if(targets.includes(key)){
+  const selected=options.find(t=>normalizeThai(t)===key);
+  return thaiPrint(selected||options[0]);
+ }
  const candidates=relaxedCandidates(parts,prior);
  if(short.length){
   for(const raw of candidates){
@@ -2085,9 +2322,10 @@ function thaiMatch(parts,card,prior,fromMic=true){
 }
 function evaluateThai(parts,card,prior,fromMic){
  const best=bestText(parts),combined=(prior+' '+best).trim();
- if(!normalizeThai(best))return {};
+
  const matched=thaiMatch(parts,card,prior,fromMic);
  if(matched)return {answer:matched};
+ if(!normalizeThai(best))return {};
  const targets=thaiTargets(card);
  const prefix=[combined,best].find(x=>{
   const key=normalizeThai(x);
@@ -2099,7 +2337,7 @@ function deferMic(ms,automatic,retried){
  const gen=screenGeneration,card=queue[index];
  clearRecognitionTimer();
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent=L.stop;
- speechStatus(L.wait);
+ speechStatus(retried?reconnectingLabel[lang]:L.wait);
  recognitionTimer=setTimeout(()=>{
   recognitionTimer=null;
   if(signal.aborted||gen!==screenGeneration||card!==queue[index]||$('quiz').hidden)return;
@@ -2156,12 +2394,12 @@ function beginSpeech(automatic=false,retried=false){
  let r;
  try{
   r=new API();r.lang=target?'th-TH':'ko-KR';r.continuous=false;r.interimResults=true;
-  try{r.maxAlternatives=speechCandidateLimit}catch{try{r.maxAlternatives=20}catch{}}
+  try{r.maxAlternatives=retried?20:speechCandidateLimit}catch{try{r.maxAlternatives=20}catch{}}
  }catch{retryUI(L.connectFail);return}
  const hinted=short&&addThaiHints(r,deck);
  recognition=r;transcript(prior,false);
  $('mic').disabled=true;$('stopMic').hidden=false;$('stopMic').textContent=L.stop;
- speechStatus(L.wait);
+ speechStatus(retried?reconnectingLabel[lang]:L.wait);
  const current=()=>!signal.aborted&&recognition===r&&gen===screenGeneration&&
   queue[index]===card&&mode==='speech'&&!$('quiz').hidden;
  function missed(message=L.fail){
@@ -2170,12 +2408,14 @@ function beginSpeech(automatic=false,retried=false){
  }
  function reconnect(message=L.connectFail){
   if(!current())return;
-  if(retried||document.hidden)return missed(message);
+  if(document.hidden)return missed(L.stopped);
+  if(retried)return missed(message);
   stopRecognition();
-  deferMic(appleMobile?700:550,automatic,true);
+  deferMic(appleMobile?1050:550,automatic,true);
  }
  driveRecognition(r,{
-  current,lang,
+  current,lang,retried,
+  onSpeech(active){if(current())voiceBox.classList.toggle('hasSpeech',active)},
   onReady(){
    transcript(prior,true);hideSettings('quiz');
    $('stopMic').textContent=L.stop;$('micText').textContent=L.live;
@@ -2186,18 +2426,14 @@ function beginSpeech(automatic=false,retried=false){
    speechStatus(L.process);
   },
   preview(parts,live){
-   const best=bestText(parts);
-   let display=(prior+' '+best).trim();
-   if(short){
-    const repair=repairDuuTranscript(best,card);
-    if(repair)display=repair;
-   }
-   transcript(display,live);
+   const graded=evaluate(asFinal(parts),true);
+   transcript(graded.answer||(prior+' '+bestText(parts)).trim(),live);
   },
   finishTurn(parts,complete,fast,ready){
    if(!current())return;
    if(parts.length&&scoreAttempt(card,prior,evaluate(asFinal(parts),true),complete,automatic))return;
-   if(!parts.length&&fast&&(!ready||appleMobile))return reconnect(L.fail);
+   if(!parts.length&&(appleMobile||fast&&!ready))
+    return reconnect(appleMobile?noInputLabel[lang]:L.fail);
    missed();
   },
   onError(error,fast,ready){
@@ -2207,9 +2443,9 @@ function beginSpeech(automatic=false,retried=false){
     return reconnect(L.fail);
    }
    if(['not-allowed','service-not-allowed'].includes(error))micPermission='unknown';
-   if(['audio-capture','aborted','network','start-failed'].includes(error)&&(!ready||fast))
+   if(['audio-capture','aborted','network','start-failed'].includes(error)&&(appleMobile||!ready||fast))
     return reconnect(error==='network'?L.network:L.connectFail);
-   if(error==='no-speech'||error==='nomatch')return appleMobile&&fast?reconnect(L.fail):missed();
+   if(error==='no-speech'||error==='nomatch')return appleMobile?reconnect(noInputLabel[lang]):missed();
    const messages={'not-allowed':permissionMessage(),'service-not-allowed':localFile()?L.https:L.unsupported,'audio-capture':L.connectFail,'network':L.network,'language-not-supported':L.unsupported,'aborted':L.stopped,'hidden':L.stopped};
    retryUI(messages[error]||L.fail,['not-allowed','service-not-allowed','audio-capture'].includes(error));
   }
@@ -2227,7 +2463,7 @@ const keyboard=attachAnswerInput({
   transcript(carry?.card===queue[index]?carry.text:'');syncTries();
  }
 });
-$('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',stopRecognition);
+$('memoryMode').onclick=()=>setMode('memory');$('speechMode').onclick=selectSpeechMode;$('mic').onclick=beginSpeech;$('stopMic').onclick=()=>retryUI(L.stopped);$('skipSpeech').onclick=skipSpeech;bind(document,'visibilitychange',()=>{if(document.hidden&&(recognition||recognitionTimer!==null))retryUI(L.stopped);});bind(window,'pagehide',()=>{stopRecognition();stopAudio()});
 
 
  setMode(initialMode);if(state)restorePage(state);else savePage();
@@ -2245,10 +2481,11 @@ function mount(target,lang,state=null,initialMode='memory'){
  try{localStorage.setItem('kt1.target',target);localStorage.setItem('kt1.lang',lang)}catch{}
  const L=Object.fromEntries(Object.entries(translations).map(([k,v])=>[k,v[lang]]));
  const locale=locales[lang],same=target===1-lang;
+ document.documentElement.toggleAttribute('data-study-same',same);
  const DECKS=data[target].map((d,j)=>({...d,name:j<6?(j<3?L.verb:L.adj)+' '+(j%3?L.level.replace('%',j%3):L.basic):j===6?L.weather:L.where}));
- document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V34';
+ document.documentElement.lang=locale;document.title=(target?L.tt:L.kt)+' · V35';
  document.getElementById('base').textContent=styles[target];
- document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V34':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
+ document.body.innerHTML=templates[target].replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='version'?'V35':k==='info'?L.info.replace('%',totalCards(DECKS)):k==='count'?L.topic:L[k]);
  document.querySelectorAll('#quiz, #photo, #thai, #answer, #answerArea, #transcript, #heard').forEach(el=>{
   el.setAttribute('translate','no');
   el.classList.add('notranslate');
@@ -2286,13 +2523,17 @@ const studySize=(()=>{
  const root=document.documentElement,windows=new Map(),size={width:0,height:0};
  const maxWidths=[345, 359, 365, 380, 460],minWidths=[720, 760],maxHeights=[650, 690, 700, 710, 740, 780, 810, 820];
  function sync(){
-  const angle=Math.abs(window.orientation??window.screen?.orientation?.angle??0)%180;
-  const width=root.clientWidth||innerWidth,height=root.clientHeight||innerHeight;
+  const physical=window.orientation??window.screen?.orientation?.angle;
+  const angle=physical==null?(root.clientWidth>root.clientHeight?90:0):Math.abs(physical)%180;
+  const width=innerWidth||root.clientWidth,height=root.clientHeight||innerHeight;
   if(!width||!height)return;
-  if(!windows.has(angle))windows.set(angle,{width,height});
+  if(document.activeElement?.id==='typedAnswer'&&width===size.width)return;
+  const desktop=!window.matchMedia?.('(pointer: coarse)').matches;
+  if(!windows.has(angle)||desktop&&!document.fullscreenElement&&!document.webkitFullscreenElement)windows.set(angle,{width,height});
   const reference=windows.get(angle),w=Math.min(width,reference.width),h=reference.height;
   if(size.width===w&&size.height===h)return;
   size.width=w;size.height=h;
+  root.toggleAttribute('data-wide-study',w>=510&&w>h&&h<=550);
   root.style.setProperty('--study-width',w+'px');
   root.style.setProperty('--study-vw',w/100+'px');
   root.style.setProperty('--study-vh',h/100+'px');
